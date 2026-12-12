@@ -236,3 +236,108 @@ def contextual_conjectures(idx, kinds: Dict[str, str], rule: Optional[dict]) -> 
         stops = [sc for sc in rule["excluded"] if in_scope(sc, x, z, ys, kinds)]
         out[(x, z)] = {"conjecture": bool(inside) and not stops, "via": sorted(ys), "inside": inside, "stopped_by": stops}
     return out
+
+
+# ---------------------------------------------------------------- context bearer (logbook 207, sandbox)
+def bearer_values(role: str, attr: str, x: str, z: str, ys: Set[str], attrs: Dict[str, Dict[str, str]]) -> Set[Optional[str]]:
+    """The values of the bearer(s) of a pair: one value for x or z, the values of all intermediates for y (None = unknown)."""
+    people = [x] if role == "x" else [z] if role == "z" else sorted(ys)
+    return {attrs.get(p, {}).get(attr) for p in people}
+
+
+def bearer_table(worlds, attrs_list, body, candidates) -> Dict[tuple, dict]:
+    """Per candidate (role, attr): per value, pure support / counter (pairs whose bearers all have that value) and the
+    'at least one' counts; plus the number of mixed pairs. Logbook 207: only pure pairs attribute a scope."""
+    bps = [body_pairs_via(idx, body) for idx, _g in worlds]
+    out = {}
+    for role, attr in candidates:
+        vals: Dict[Optional[str], dict] = defaultdict(lambda: {"pure_s": 0, "pure_c": 0, "any_s": 0, "any_c": 0})
+        mixed = {"s": 0, "c": 0}
+        for (idx, gold), attrs, bp in zip(worlds, attrs_list, bps):
+            for (x, z), ys in bp.items():
+                V = bearer_values(role, attr, x, z, ys, attrs)
+                pos = (x, z) in gold
+                for v in V:
+                    vals[v]["any_s" if pos else "any_c"] += 1
+                if len(V) == 1:
+                    vals[next(iter(V))]["pure_s" if pos else "pure_c"] += 1
+                else:
+                    mixed["s" if pos else "c"] += 1
+        for v, d in vals.items():
+            n = d["pure_s"] + d["pure_c"]
+            d["lower"], d["upper"] = wilson_lower(d["pure_s"], n), wilson_upper(d["pure_s"], n)
+        out[(role, attr)] = {"values": dict(vals), "mixed": mixed}
+    return out
+
+
+def bearer_learn(worlds, attrs_list, target: str, roles=("x", "y", "z"), min_support: int = 5, threshold: float = 0.3,
+                 min_excl: int = 20) -> Optional[dict]:
+    """Best body (best lower bound over 'all' and every pure scope), then the bearer: the candidate with one proposed
+    and one excluded value and the largest separation. None: nothing proposed."""
+    attrs_names = sorted({a for at in attrs_list for d in at.values() for a in d})
+    cands = [(r, a) for r in roles for a in attrs_names]
+    verbs = set().union(*(idx.verbs() for idx, _g in worlds)) - {target}
+    best = None
+    for body in all_bodies(verbs):
+        s, c = count(worlds, body)
+        if s < min_support:
+            continue
+        lows = [wilson_lower(s, s + c)] if wilson_lower(s, s + c) >= threshold else []
+        table = bearer_table(worlds, attrs_list, body, cands)
+        for cd in table.values():
+            for v, d in cd["values"].items():
+                if v is not None and d["pure_s"] >= min_support and d["lower"] >= threshold:
+                    lows.append(d["lower"])
+        if lows and (best is None or (max(lows), s) > best[0]):
+            best = ((max(lows), s), body, table, s, c)
+    if best is None:
+        return None
+    _k, body, table, s, c = best
+    choice, sep = None, 0.0
+    for cand, cd in table.items():
+        prop = [(v, d) for v, d in cd["values"].items() if v is not None and d["pure_s"] >= min_support and d["lower"] >= threshold]
+        excl = [(v, d) for v, d in cd["values"].items() if v is not None and d["pure_s"] + d["pure_c"] >= min_excl and d["upper"] < threshold]
+        for vp, dp in prop:
+            for ve, de in excl:
+                if dp["lower"] - de["upper"] > sep:
+                    choice, sep = (cand, vp, ve), dp["lower"] - de["upper"]
+    rule = {"body": body, "target": target, "support": s, "counter": c, "table": table, "separation": round(sep, 4)}
+    if choice:
+        (role, attr), vp, ve = choice
+        rule.update({"role": role, "attr": attr, "admitted": vp, "excluded": ve})
+    else:
+        rule.update({"role": None})
+    return rule
+
+
+def bearer_decide(idx, attrs: Dict[str, Dict[str, str]], rule: Optional[dict]) -> Dict[Tuple[str, str], dict]:
+    """Logbook 207 semantics, pair by pair (each pair once): {"conjecture", "cite" (intermediates of the paths cited),
+    "reason"}."""
+    out = {}
+    if rule is None:
+        return out
+    for (x, z), ys in body_pairs_via(idx, rule["body"]).items():
+        if rule["role"] is None:
+            out[(x, z)] = {"conjecture": True, "cite": sorted(ys), "reason": "rule without context"}
+            continue
+        role, attr, ok, no = rule["role"], rule["attr"], rule["admitted"], rule["excluded"]
+        if role in ("x", "z"):
+            p = x if role == "x" else z
+            v = attrs.get(p, {}).get(attr)
+            if v == ok:
+                out[(x, z)] = {"conjecture": True, "cite": sorted(ys), "reason": f"{p} is {ok}"}
+            elif v is None:
+                out[(x, z)] = {"conjecture": False, "cite": [], "reason": f"information missing: {attr} of {p}"}
+            else:
+                out[(x, z)] = {"conjecture": False, "cite": [], "reason": f"excluded: {p} is {v}"}
+            continue
+        adm = sorted(y for y in ys if attrs.get(y, {}).get(attr) == ok)
+        unk = sorted(y for y in ys if attrs.get(y, {}).get(attr) is None)
+        exc = sorted(y for y in ys if y not in adm and y not in unk)
+        if adm:
+            out[(x, z)] = {"conjecture": True, "cite": adm, "reason": "admissible path via " + ", ".join(f"{y} ({ok})" for y in adm)}
+        elif unk:
+            out[(x, z)] = {"conjecture": False, "cite": [], "reason": "information missing: " + ", ".join(f"{attr} of {y}" for y in unk)}
+        else:
+            out[(x, z)] = {"conjecture": False, "cite": [], "reason": "excluded: " + ", ".join(f"{y} is {attrs[y][attr]}" for y in exc)}
+    return out
