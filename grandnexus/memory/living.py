@@ -114,9 +114,15 @@ def reach_idx(graph, a: str, depth: int) -> list:
 class Structured:
     """The three structured pipelines, fed with the same extracted items."""
 
-    def __init__(self) -> None:
+    REACH_DEPTH = 6                                             # as Memory.REACH_DEPTH (logbook 120)
+
+    def __init__(self, reach: bool = False) -> None:
+        """reach (logbook 197, opt-in, off by default): an "is" question retrieves every item reachable from the person
+        in the graph (Memory's retrieval by reach, logbook 120) instead of the paths of at most 3 links to the name
+        asked. False: the retrieval of logbook 79-196, unchanged."""
         from grandnexus.graph.graph_engine import InMemoryGraphEngine
         from grandnexus.memory import semantic as S
+        self.reach = reach
         from grandnexus.memory.episodic import EpisodicMemory, EpisodicMemoryConfig
         self.S = S
         self.items: list = []                                   # every extracted item, by index
@@ -185,8 +191,9 @@ class Structured:
         return [self.items[i] for i in self.path_graph_idx(a, b)]
 
     def path_graph_idx(self, a: str, b: str) -> list:
-        """The indices of the items path_graph returns, in the same order (logbook 130); shared retrieval (logbook 197)."""
-        return path_idx(self.graph, a, b)
+        """The indices of the items path_graph returns, in the same order (logbook 130); shared retrieval (logbook 197),
+        by reach when the option is on."""
+        return reach_idx(self.graph, a, self.REACH_DEPTH) if self.reach else path_idx(self.graph, a, b)
 
     def path_semantic(self, a: str, b: str) -> list:
         parent, frontier = {a: None}, [a]

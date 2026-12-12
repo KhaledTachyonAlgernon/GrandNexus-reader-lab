@@ -1,0 +1,101 @@
+{
+ "case": "F_chain4_neg",
+ "told": [
+  "Lucas is a pilot.",
+  "Every pilot is a traveler.",
+  "Every traveler is curious.",
+  "No curious is lazy."
+ ],
+ "question": "Is Lucas lazy?",
+ "off": {
+  "answer": "unknown",
+  "retrieved": 0,
+  "support": [],
+  "requests": [
+   [
+    "Luca is a curious."
+   ],
+   [
+    "Luca is a traveler."
+   ],
+   [
+    "Every pilot is lazy.",
+    "No pilot is lazy."
+   ],
+   [
+    "Every pilot is a curious."
+   ],
+   [
+    "Every traveler is lazy.",
+    "No traveler is lazy."
+   ]
+  ]
+ },
+ "on": {
+  "answer": "no",
+  "retrieved": 4,
+  "support": [
+   "Lucas is a pilot.",
+   "Every pilot is a traveler.",
+   "Every traveler is curious.",
+   "No curious is lazy."
+  ],
+  "requests": []
+ },
+ "requests_option_off": [
+  {
+   "statements": [
+    "Luca is a curious."
+   ],
+   "still_asked_option_on": false,
+   "verdict_if_added": [
+    "no"
+   ],
+   "useless": true
+  },
+  {
+   "statements": [
+    "Luca is a traveler."
+   ],
+   "still_asked_option_on": false,
+   "verdict_if_added": [
+    "no"
+   ],
+   "useless": true
+  },
+  {
+   "statements": [
+    "Every pilot is lazy.",
+    "No pilot is lazy."
+   ],
+   "still_asked_option_on": false,
+   "verdict_if_added": [
+    "contradictory",
+    "no"
+   ],
+   "useless": true
+  },
+  {
+   "statements": [
+    "Every pilot is a curious."
+   ],
+   "still_asked_option_on": false,
+   "verdict_if_added": [
+    "no"
+   ],
+   "useless": true
+  },
+  {
+   "statements": [
+    "Every traveler is lazy.",
+    "No traveler is lazy."
+   ],
+   "still_asked_option_on": false,
+   "verdict_if_added": [
+    "contradictory",
+    "no"
+   ],
+   "useless": true
+  }
+ ]
+}

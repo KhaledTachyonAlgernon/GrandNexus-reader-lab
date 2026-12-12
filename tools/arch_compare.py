@@ -22,6 +22,7 @@ Paths:
   python -W ignore tools/arch_compare.py run --ref 61b5e2d --grammar-reach    # R3, option on
   python -W ignore tools/arch_compare.py run --ref 61b5e2d --candidate REF    # R0: reference vs itself
   python -W ignore tools/arch_compare.py selftest --ref 61b5e2d               # R1: six mutants must be flagged
+  python -W ignore tools/arch_compare.py chain4                               # R3: the 4-link chain, option off / on
   python -W ignore tools/arch_compare.py trace --code <root> --out <file.json> [--grammar-reach]
 """
 from __future__ import annotations
@@ -341,6 +342,55 @@ def r3_allowed(path: str, field: str) -> bool:
     return False
 
 
+# ------------------------------------------------------------------------------------------------ the 4-link chain
+def chain4(case: str = CHAIN4) -> dict:
+    """Logbook 197, option on: on the hand-written 4-link chain, the statements that justify the verdict, and for each
+    request the option off makes, whether it becomes useless: the question is decided without it; what adding it to
+    what was told would give (same verdict: redundant; contradictory: it would contradict what is told)."""
+    sys.path.insert(0, str(ROOT))
+    import logging
+    import warnings
+    logging.disable(logging.INFO)
+    warnings.filterwarnings("ignore")
+    from grandnexus.cognition.living import LivingMemory
+    from grandnexus.memory.living import verdict
+    c = F_CASES[case]
+    q = c["ask"][0]
+    out = {"case": case, "told": [t for t, _p, _s in c["tell"]], "question": q}
+    for reach in (False, True):
+        lm = LivingMemory(reader="grammar")
+        lm.grammar_reach = reach
+        for t, _p, s in c["tell"]:
+            lm.tell(t, session=s)
+        d = lm.ask(q, detail=True)
+        out["on" if reach else "off"] = {"answer": d["answer"], "retrieved": d["facts"],
+                                        "support": [u["sentence"] for u in d["support"]],
+                                        "requests": [m["statements"] for m in d.get("missing", [])], "lm": lm}
+    lm = out["on"].pop("lm")
+    out["off"].pop("lm")
+    goal = lm.extractor.extract(q).goals[0]
+    base = list(lm.lab.items)
+    out["requests_option_off"] = []
+    for sts in out["off"]["requests"]:
+        after = sorted({verdict(base + lm._items_of(x), goal) for x in sts})
+        out["requests_option_off"].append({"statements": sts, "still_asked_option_on": sts in out["on"]["requests"],
+                                           "verdict_if_added": after,
+                                           "useless": out["on"]["answer"] in ("yes", "no") and sts not in out["on"]["requests"]})
+    return out
+
+
+def show_chain4(r: dict) -> None:
+    print(f"== {r['case']}: " + " ".join(r["told"]) + f"  / {r['question']}")
+    for k in ("off", "on"):
+        x = r[k]
+        print(f"  grammar_reach {k:3s}: {x['answer']:8s} retrieved {x['retrieved']}  justified by: {x['support'] or '-'}  "
+              f"requests: {len(x['requests'])}")
+    for i, e in enumerate(r["requests_option_off"], 1):
+        print(f"  request {i}: {' / '.join(e['statements'])}  -> option on: "
+              f"{'useless, not asked' if e['useless'] else 'still asked' if e['still_asked_option_on'] else 'not asked'}; "
+              f"if told: {', '.join(e['verdict_if_added'])}")
+
+
 # ------------------------------------------------------------------------------------------------ driver
 def worktree(ref: str) -> pathlib.Path:
     sha = subprocess.run(["git", "-C", str(ROOT), "rev-parse", ref], capture_output=True, text=True, check=True).stdout.strip()
@@ -400,7 +450,16 @@ def main(argv=None) -> int:
     r.add_argument("--save", help="write the summary to this JSON file")
     s = sub.add_parser("selftest")
     s.add_argument("--ref", default="61b5e2d")
+    ch = sub.add_parser("chain4")
+    ch.add_argument("--case", default=CHAIN4)
+    ch.add_argument("--save")
     a = ap.parse_args(argv)
+    if a.cmd == "chain4":
+        r = chain4(a.case)
+        show_chain4(r)
+        if a.save:
+            pathlib.Path(a.save).write_text(json.dumps(r, indent=1), encoding="utf-8")
+        return 0
     if a.cmd == "trace":
         trace(a.code, a.out, a.grammar_reach)
         return 0

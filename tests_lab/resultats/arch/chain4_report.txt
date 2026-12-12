@@ -1,0 +1,8 @@
+== F_chain4_neg: Lucas is a pilot. Every pilot is a traveler. Every traveler is curious. No curious is lazy.  / Is Lucas lazy?
+  grammar_reach off: unknown  retrieved 0  justified by: -  requests: 5
+  grammar_reach on : no       retrieved 4  justified by: ['Lucas is a pilot.', 'Every pilot is a traveler.', 'Every traveler is curious.', 'No curious is lazy.']  requests: 0
+  request 1: Luca is a curious.  -> option on: useless, not asked; if told: no
+  request 2: Luca is a traveler.  -> option on: useless, not asked; if told: no
+  request 3: Every pilot is lazy. / No pilot is lazy.  -> option on: useless, not asked; if told: contradictory, no
+  request 4: Every pilot is a curious.  -> option on: useless, not asked; if told: no
+  request 5: Every traveler is lazy. / No traveler is lazy.  -> option on: useless, not asked; if told: contradictory, no

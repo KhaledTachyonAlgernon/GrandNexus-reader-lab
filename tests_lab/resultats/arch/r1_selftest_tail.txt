@@ -1,0 +1,51 @@
+  MISMATCH F   .q.miss                                 4 in 4 paths; first: F_chain4_neg_grammar step 3
+  mismatches 659, allowed 0, paths whose final answers differ 0
+== mutant grammar_depth2
+  MISMATCH A   .q.a                                  711 in 6 paths; first: A_s11_w0 step 30
+  MISMATCH A   .q.el                                 448 in 6 paths; first: A_s11_w0 step 33
+  MISMATCH A   .q.miss                               263 in 5 paths; first: A_s11_w0 step 30
+  MISMATCH A   .q.n                                  790 in 6 paths; first: A_s11_w0 step 30
+  MISMATCH A   .q.sup                                263 in 5 paths; first: A_s11_w0 step 30
+  MISMATCH F   .q.a                                    2 in 2 paths; first: F_chain3_neg_grammar step 2
+  MISMATCH F   .q.miss                                 2 in 2 paths; first: F_chain3_neg_grammar step 2
+  MISMATCH F   .q.n                                    2 in 2 paths; first: F_chain3_neg_grammar step 2
+  MISMATCH F   .q.sup                                  2 in 2 paths; first: F_chain3_neg_grammar step 2
+  mismatches 2483, allowed 0, paths whose final answers differ 8
+== mutant one_city_removed
+  MISMATCH D   .q.a                                   16 in 16 paths; first: D_175_after_S01 step 0
+  MISMATCH D   .q.n                                   16 in 16 paths; first: D_175_after_S01 step 0
+  MISMATCH D   .q.sup                                 16 in 16 paths; first: D_175_after_S01 step 0
+  MISMATCH E1  .q.a                                    2 in 2 paths; first: E1_one_city_llm_legacy step 0
+  MISMATCH E1  .q.n                                    2 in 2 paths; first: E1_one_city_llm_legacy step 0
+  MISMATCH E1  .q.sup                                  2 in 2 paths; first: E1_one_city_llm_legacy step 0
+  mismatches 54, allowed 0, paths whose final answers differ 18
+== mutant cases_negations_dropped
+  MISMATCH B   .hyps                                 307 in 11 paths; first: B_p0.1_s11_w0_rev0 step 80
+  MISMATCH B   .hyps.counter                        2481 in 12 paths; first: B_p0.1_s11_w0_rev0 step 30
+  MISMATCH B   .hyps.counter_people                 2481 in 12 paths; first: B_p0.1_s11_w0_rev0 step 30
+  MISMATCH B   .hyps.kind                           2031 in 12 paths; first: B_p0.1_s11_w0_rev0 step 30
+  MISMATCH B   .hyps.people                         3942 in 12 paths; first: B_p0.1_s11_w0_rev0 step 30
+  MISMATCH B   .hyps.polarity                       1308 in 12 paths; first: B_p0.1_s11_w0_rev0 step 9
+  MISMATCH B   .hyps.score                          2704 in 12 paths; first: B_p0.1_s11_w0_rev0 step 30
+  MISMATCH B   .hyps.support                        2602 in 12 paths; first: B_p0.1_s11_w0_rev0 step 30
+  MISMATCH B   .pre.conj                              86 in 11 paths; first: B_p0.1_s11_w0_rev0 step 82
+  MISMATCH B   .pre.conj.answer                      412 in 12 paths; first: B_p0.1_s11_w0_rev0 step 12
+  MISMATCH B   .pre.conj.hypotheses                  815 in 12 paths; first: B_p0.1_s11_w0_rev0 step 12
+  MISMATCH C   .after.answer                          17 in 7 paths; first: C_s11_w0_rev0
+  MISMATCH C   .before.answer                          2 in 1 paths; first: C_s5_w0_rev0
+  MISMATCH C   .hypotheses_after                      22 in 12 paths; first: C_s11_w0_rev0
+  MISMATCH C   .trace.answer                          14 in 6 paths; first: C_s11_w0_rev0
+  MISMATCH C   .trace.hypotheses_before               42 in 10 paths; first: C_s11_w0_rev0
+  MISMATCH C   .trace.hypotheses_changed              24 in 10 paths; first: C_s11_w0_rev0
+  MISMATCH C   .trace.next_if.no                      24 in 10 paths; first: C_s11_w0_rev0
+  MISMATCH C   .trace.next_if.yes                     24 in 10 paths; first: C_s11_w0_rev0
+  MISMATCH C   .trace.question                        24 in 6 paths; first: C_s11_w0_rev0
+  MISMATCH C   .trace.why                             26 in 10 paths; first: C_s11_w0_rev0
+  mismatches 19388, allowed 0, paths whose final answers differ 7
+R1: 6/6 mutants flagged -> PASS
+
+real	13m43.037s
+user	13m38.970s
+sys	0m3.384s
+
+[exited with code 0]
