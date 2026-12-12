@@ -212,7 +212,7 @@ def print_summary(seed, sha, n, S):
     print(f"strict answers unknown {S['strict_unknown']}/{S['strict_questions']}; memory cases = structured facts {S['cases_match']}/{S['steps']}")
     print("stable roles, right / wrong / abstentions: " + ", ".join(
         f"{m} {S[m]['right_stable']} / {S[m]['wrong_stable']} / {S[m]['abstain_stable']}" for m in METHODS))
-    print("criteria PROPOSED in logbook 190 (not yet validated): " + ", ".join(
+    print("criteria of logbook 190 (M1-M4): " + ", ".join(
         f"{k} {'PASS' if v else 'FAIL'}" for k, v in S["criteria_proposed_190"].items()))
     for k in ("delay_rev_vs_current", "useless_stable_rev_vs_window3", "useless_stable_rev_vs_current", "wrong_rev_vs_current", "wrong_rev_vs_window3"):
         v = S[k]
