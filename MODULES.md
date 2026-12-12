@@ -96,6 +96,7 @@ Generated from `grandnexus/module_status.py` (v7.3.0, logbook 64-65). core: the 
 | `grandnexus.kernel` | experimental | 2025 ground: runs, not demonstrated |
 | `grandnexus.kernel.kernel_bridge` | experimental | 2025 ground: runs, not demonstrated |
 | `grandnexus.memory.memory_manager` | experimental | not loaded by any profile |
+| `grandnexus.memory.path_mining` | experimental | typed two-relation path mining, sandbox (logbook 199-200), not loaded by any profile |
 | `grandnexus.memory.semantic_v2` | experimental | variant of semantic, not loaded by any profile |
 | `grandnexus.memory.working` | experimental | 2025 ground: runs, not demonstrated |
 | `grandnexus.memory.working_v2` | experimental | variant of working, not loaded by any profile |
