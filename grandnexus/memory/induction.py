@@ -59,13 +59,25 @@ def _key_hypothesis(seq: list, kind: str, quality: str, threshold: float, min_ca
     return hs[0] if hs else None
 
 
+def held_counts(seq: list, kind: str, quality: str, polarity: bool) -> dict:
+    """Logbook 192: the counts of a HELD hypothesis on its epoch, for its own polarity only (its sign never changes
+    here; support, counter and score may fall below the adoption threshold until 3 contradictions in a row retire it)."""
+    yes = [p for p, v in seq if v == polarity]
+    no = [p for p, v in seq if v != polarity]
+    return {"kind": kind, "quality": quality, "polarity": polarity, "support": len(yes), "counter": len(no),
+            "people": sorted(yes), "counter_people": sorted(no), "score": round(wilson_lower(len(yes), len(yes) + len(no)), 4)}
+
+
 def induce_revising(kinds: dict, ordered: list, threshold: float, min_cases: int = MIN_CASES) -> list:
     """Logbook 187-189 (sandbox, opt-in): the induction above applied, for each (kind r, quality a), to the cases of
     the current EPOCH, in the order their quality was told. While a hypothesis is held, a case that agrees with it
     clears any doubt; min_cases contradictions IN A ROW retire it into "revised" (with the people that caused it) and
     open a new epoch at the first case of the run. kinds: person -> set of kinds; ordered: [(person, quality, polarity)]
     in the order told. Same fields as induce(), plus "revised" and "hesitating" (the current run of contradictions).
-    A revised hypothesis is a conjecture like any other: it never reaches the strict engine."""
+    A revised hypothesis is a conjecture like any other: it never reaches the strict engine.
+    Logbook 192 (Dot's counter-example): once adopted, the held hypothesis keeps its sign until it is retired; only its
+    counts follow the epoch (held_counts). Before n°192 it was refreshed with induce(), which could return the opposite
+    sign silently."""
     seqs: dict = defaultdict(list)
     for person, a, v in ordered:
         for r in kinds.get(person, ()):
@@ -80,11 +92,11 @@ def induce_revising(kinds: dict, ordered: list, threshold: float, min_cases: int
                 continue
             if v == held["polarity"]:
                 run = []
-                held = _key_hypothesis(seq[epoch:i + 1], r, a, threshold, min_cases) or held
+                held = held_counts(seq[epoch:i + 1], r, a, held["polarity"])     # n°192: the sign holds
                 continue
             run.append(p)
             if len(run) < min_cases:
-                held = _key_hypothesis(seq[epoch:i + 1], r, a, threshold, min_cases) or held
+                held = held_counts(seq[epoch:i + 1], r, a, held["polarity"])     # n°192: the sign holds
                 continue
             hist.append({"kind": r, "quality": a, "polarity": held["polarity"], "support": held["support"],
                          "counter": held["counter"], "because_of": list(run)})

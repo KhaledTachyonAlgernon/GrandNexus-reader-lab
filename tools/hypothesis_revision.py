@@ -99,6 +99,10 @@ class Prototype:
         hs = [h for h in induce(cases, LivingMemory.HYP_T) if h["kind"] == ROLE and h["quality"] == QUALITY]
         return hs[0] if hs else None
 
+    def _held(self):
+        from grandnexus.memory.induction import held_counts
+        return held_counts(self.cases[self.epoch:], ROLE, QUALITY, self.held["polarity"])
+
     def predict(self):
         return yn(self.held["polarity"]) if self.held else None
 
@@ -115,12 +119,12 @@ class Prototype:
             if self.run:
                 ev.append(("doubt cleared", list(self.run)))
             self.run = []
-            self.held = self._induce() or self.held      # refresh its counts on the epoch
+            self.held = self._held()                     # n°192: refresh its counts, never its sign
             ev.append(("confirm", None))
             return ev
         self.run.append(person)
         if len(self.run) < self.k:
-            self.held = self._induce() or self.held
+            self.held = self._held()                     # n°192
             ev.append(("hesitate", list(self.run)))
             return ev
         old = dict(self.held)
