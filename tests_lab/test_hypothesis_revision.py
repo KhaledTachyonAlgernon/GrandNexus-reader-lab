@@ -93,5 +93,7 @@ bad = sum((lambda r: r["flips"] + r["bad_retirements"])(RR.check_sequence(mod, l
 check("every Y/n sequence of length 10: both invariants hold", bad == 0)
 pp, _ = feed(dot[:12])
 check("prototype = memory on Dot's case (sign held)", pp.predict() == "yes" and pp.history == [])
+import revision_multirole as RMT                                  # noqa: E402
+check("n°194 self-test of the M4 and M5 checks", RMT.selftest() == 0)
 print("ALL OK" if not FAIL else f"FAIL {len(FAIL)}: {FAIL}")
 sys.exit(1 if FAIL else 0)
