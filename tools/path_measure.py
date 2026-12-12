@@ -279,14 +279,19 @@ def run_rule(seed: int, ri: int, rule: dict, dev: list, held: list, strict_check
 
 # ---------------------------------------------------------------- verdict
 def verdict(rule_rows: list) -> dict:
+    """S1-S6 of logbook 201 as amended by logbook 203."""
     W = [w for r in rule_rows for w in r["worlds"]]
     mean = lambda xs: sum(xs) / len(xs) if xs else 0.0                                         # noqa: E731
 
     def comp(a_minus_b):
+        """Logbook 203: per-rule mean gain over its held-out worlds; sign test over the rules; global mean gain."""
+        gains = [mean([a_minus_b(w) for w in r["worlds"]]) for r in rule_rows]
+        won, lost = sum(g > 0 for g in gains), sum(g < 0 for g in gains)
         ds = [a_minus_b(w) for w in W]
-        won, lost = sum(d > 0 for d in ds), sum(d < 0 for d in ds)
-        return {"mean_gain": round(mean(ds), 4), "won": won, "lost": lost, "tied": len(ds) - won - lost, "p": sign(won, lost),
-                "rules_with_mean_gain_ge_G": sum(mean([a_minus_b(w) for w in r["worlds"]]) >= G for r in rule_rows)}
+        return {"mean_gain": round(mean(ds), 4), "rule_gains": [round(g, 4) for g in gains],
+                "rules_won": won, "rules_lost": lost, "rules_tied": len(gains) - won - lost, "p": sign(won, lost),
+                "rules_with_gain_ge_G": [i for i, g in enumerate(gains) if g >= G],
+                "worlds_won": sum(d > 0 for d in ds), "worlds_lost": sum(d < 0 for d in ds)}
     out = {"worlds": len(W), "rules": len(rule_rows)}
     out["S1_planted_found"] = sum(r["planted_found"] for r in rule_rows)
     out["S2_vs_target_shuffle"] = comp(lambda w: w["body"] - w["tshuf"])
@@ -301,12 +306,15 @@ def verdict(rule_rows: list) -> dict:
     s6c = sum(r["s6"]["checked"] for r in rule_rows)
     s6b = sum(r["s6"]["bad"] for r in rule_rows)
     out["S6_strict"] = {"checked": s6c, "bad": s6b}
-    ok = lambda c: c["mean_gain"] >= G and c["p"] < 0.05 and c["won"] > c["lost"]                # noqa: E731
+    ok = lambda c: c["mean_gain"] >= G and c["p"] < 0.05 and c["rules_won"] > c["rules_lost"]    # noqa: E731
     out["S1"] = out["S1_planted_found"] >= 18
     out["S2"] = ok(out["S2_vs_target_shuffle"])
     out["S3"] = ok(out["S3_vs_D"])
     out["S4"] = ok(out["S4_vs_K1"])
-    out["S5"] = all(out[k]["rules_with_mean_gain_ge_G"] >= 16 for k in ("S2_vs_target_shuffle", "S3_vs_D", "S4_vs_K1"))
+    sets = [set(out[k]["rules_with_gain_ge_G"]) for k in ("S2_vs_target_shuffle", "S3_vs_D", "S4_vs_K1")]
+    out["S5_counts"] = {"all_three": len(sets[0] & sets[1] & sets[2]), "vs_target_shuffle": len(sets[0]),
+                        "vs_D": len(sets[1]), "vs_K1": len(sets[2])}
+    out["S5"] = out["S5_counts"]["all_three"] >= 16
     out["S6"] = s6b == 0
     out["ESTABLISHED"] = all(out[k] for k in ("S1", "S2", "S3", "S4", "S5", "S6"))
     return out
@@ -394,7 +402,10 @@ def main() -> None:
         print(f"{v}: worlds {vd['worlds']}, rules {vd['rules']}, planted found {vd['S1_planted_found']}")
         print(f"  mean F1 {vd['mean_f1']}")
         for k in ("S2_vs_target_shuffle", "S3_vs_D", "S4_vs_K1"):
-            print(f"  {k}: {vd[k]}")
+            c = vd[k]
+            print(f"  {k}: mean gain {c['mean_gain']}, rules {c['rules_won']}-{c['rules_lost']}-{c['rules_tied']} p {c['p']:.3g}, "
+                  f"worlds {c['worlds_won']}-{c['worlds_lost']}, min rule gain {min(c['rule_gains']):.3f}")
+        print(f"  S5 counts (rules with gain >= G): {vd['S5_counts']}")
         print(f"  learn on shuffled dev: {vd['learn_on_shuffled']}; historical bar F1<=0.15 on K2a/K2b: {vd['historical_bar_0.15']}")
         print(f"  S6 strict: {vd['S6_strict']}")
         print("  " + "  ".join(f"{k} {'PASS' if vd[k] else 'FAIL'}" for k in ("S1", "S2", "S3", "S4", "S5", "S6"))
@@ -406,3 +417,9 @@ EST_S_PER_RULE_VARIANT = 5.0       # measured on the development seeds (logbook 
 
 if __name__ == "__main__":
     main()
+
+
+def reverdict(path: str) -> dict:
+    """Recompute the verdict from an archived result (development check of logbook 203)."""
+    r = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    return {v: verdict(x["rules"]) for v, x in r["variants"].items()}

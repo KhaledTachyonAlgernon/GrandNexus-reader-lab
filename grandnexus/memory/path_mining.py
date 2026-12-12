@@ -145,3 +145,94 @@ def conjectures(idx, body, target: str) -> List[dict]:
         via = sorted(y for y in idx.step(x, r1, d1) if y not in (x, z) and z in idx.step(y, r2, d2))
         out.append({"conjecture": (target, x, z), "via": via})
     return out
+
+
+# ---------------------------------------------------------------- context (logbook 205, sandbox)
+ROLES = ("x", "y", "z")
+
+
+def wilson_upper(k: int, n: int) -> float:
+    return 1.0 if n == 0 else 1.0 - wilson_lower(n - k, n)
+
+
+def body_pairs_via(idx, body) -> Dict[Tuple[str, str], Set[str]]:
+    """Distinct pairs carrying the body, each with its intermediates."""
+    r1, d1, r2, d2 = body
+    out: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
+    for x in idx.people:
+        for y in idx.step(x, r1, d1):
+            if y == x:
+                continue
+            for z in idx.step(y, r2, d2):
+                if z != x and z != y:
+                    out[(x, z)].add(y)
+    return out
+
+
+def in_scope(scope, x: str, z: str, ys: Set[str], kinds: Dict[str, str]) -> bool:
+    if scope == "all":
+        return True
+    role, value = scope
+    if role == "x":
+        return kinds.get(x) == value
+    if role == "z":
+        return kinds.get(z) == value
+    return any(kinds.get(y) == value for y in ys)
+
+
+def scope_table(worlds, kinds_list, body, values) -> list:
+    """worlds: [(index, told target pairs)]; kinds_list: [{person: kind}]; one row per scope."""
+    scopes = ["all"] + [(r, v) for r in ROLES for v in values]
+    bps = [body_pairs_via(idx, body) for idx, _g in worlds]
+    rows = []
+    for sc in scopes:
+        s = c = 0
+        for (idx, gold), kinds, bp in zip(worlds, kinds_list, bps):
+            for (x, z), ys in bp.items():
+                if in_scope(sc, x, z, ys, kinds):
+                    if (x, z) in gold:
+                        s += 1
+                    else:
+                        c += 1
+        rows.append({"scope": sc, "support": s, "counter": c, "lower": wilson_lower(s, s + c), "upper": wilson_upper(s, s + c)})
+    return rows
+
+
+def contextual(worlds, kinds_list, target: str, min_support: int = 5, threshold: float = 0.3, min_excl: int = 20) -> Optional[dict]:
+    """Learn where a body applies: the best body over all scopes; proposed scopes (support >= min_support, Wilson lower
+    >= threshold) and excluded scopes (support + counter >= min_excl, Wilson upper < threshold). None: nothing proposed."""
+    values = sorted({k for ks in kinds_list for k in ks.values()})
+    verbs = set().union(*(idx.verbs() for idx, _g in worlds)) - {target}
+    best = None
+    for body in all_bodies(verbs):
+        s, c = count(worlds, body)
+        if s < min_support:
+            continue
+        table = scope_table(worlds, kinds_list, body, values)
+        prop = [r for r in table if r["support"] >= min_support and r["lower"] >= threshold]
+        if not prop:
+            continue
+        key = (max(r["lower"] for r in prop), s)
+        if best is None or key > best[0]:
+            best = (key, body, table)
+    if best is None:
+        return None
+    _k, body, table = best
+    for r in table:
+        r["proposed"] = r["support"] >= min_support and r["lower"] >= threshold
+        r["excluded"] = r["support"] + r["counter"] >= min_excl and r["upper"] < threshold
+    return {"body": body, "target": target, "table": table,
+            "proposed": [r["scope"] for r in table if r["proposed"]], "excluded": [r["scope"] for r in table if r["excluded"]]}
+
+
+def contextual_conjectures(idx, kinds: Dict[str, str], rule: Optional[dict]) -> Dict[Tuple[str, str], dict]:
+    """Pairs conjectured by a contextual rule, each with its reasons; pairs carrying the body but held back are returned
+    with conjecture False and the excluded scope that stops them (for the explanation)."""
+    out = {}
+    if rule is None:
+        return out
+    for (x, z), ys in body_pairs_via(idx, rule["body"]).items():
+        inside = [sc for sc in rule["proposed"] if in_scope(sc, x, z, ys, kinds)]
+        stops = [sc for sc in rule["excluded"] if in_scope(sc, x, z, ys, kinds)]
+        out[(x, z)] = {"conjecture": bool(inside) and not stops, "via": sorted(ys), "inside": inside, "stopped_by": stops}
+    return out
