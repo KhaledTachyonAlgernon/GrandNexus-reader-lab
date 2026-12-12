@@ -137,10 +137,10 @@ def describe_rule(r) -> str:
 
 
 # ---------------------------------------------------------------- one situation
-def run_situation(seed: int, si: int, sit: dict) -> dict:
+def run_situation(seed: int, si: int, sit: dict, offsets=(3500, 3700)) -> dict:
     tgt = sit["target"]
-    dev = [make_world(sit, seed * 100000 + si * 1000 + w + 3500) for w in range(N_DEV)]
-    held = [make_world(sit, seed * 100000 + si * 1000 + w + 3700) for w in range(N_HELD)]
+    dev = [make_world(sit, seed * 100000 + si * 1000 + w + offsets[0]) for w in range(N_DEV)]
+    held = [make_world(sit, seed * 100000 + si * 1000 + w + offsets[1]) for w in range(N_HELD)]
     mem, attrs_list, mismatch = [], [], 0
     for w in dev:
         gn = tell(w, tgt, mask=False)
@@ -155,7 +155,7 @@ def run_situation(seed: int, si: int, sit: dict) -> dict:
     rows = PM.mine(mem, tgt, B.MIN_SUPPORT, B.T)
     glob = next((r["body"] for r in rows if r["proposed"]), None)
     per, j9_bad, j9_checked = [], 0, 0
-    trace = {"cited": 0, "cited_ok": 0, "mixed_conjectured": 0, "mixed_cite_ok": 0}
+    trace = {"cited": 0, "cited_ok": 0, "mixed_conjectured": 0, "mixed_cite_ok": 0, "mixed_evaluated": 0}
     example = None
     for wi, w in enumerate(held):
         gn = tell(w, tgt, mask=True)
@@ -175,10 +175,13 @@ def run_situation(seed: int, si: int, sit: dict) -> dict:
         j9_checked += len(before)
         j9_bad += sum(x != "unknown" for x in before[:n] + after[:n]) + sum(x != "yes" for x in before[n:] + after[n:])
         gn.shutdown()
-        if sit["type"] == "intermediate" and r1 and r1["role"] == "y":
+        if sit["type"] == "intermediate" and r1:                  # logbook 209: mixed pairs of the learnt body evaluated
+            trace["mixed_evaluated"] += sum(1 for p, ys in PM.body_pairs_via(idx, r1["body"]).items()
+                                            if len({at[y][sit["attr"]] for y in ys}) > 1)
+        if sit["type"] == "intermediate" and r1:                  # every L1 conjecture (logbook 209: whatever the bearer)
             for p in l1:
                 ys = d1[p]["cite"]
-                good = all(at[y][sit["attr"]] == sit["value"] for y in ys)
+                good = bool(ys) and all(at[y][sit["attr"]] == sit["value"] for y in ys)
                 trace["cited"] += 1
                 trace["cited_ok"] += good
                 vals = {at[y][sit["attr"]] for y in w["via"].get(p, ())}
@@ -201,10 +204,12 @@ def run_situation(seed: int, si: int, sit: dict) -> dict:
         per.append(row)
     truth = {"source": ("x", sit["attr"]), "intermediate": ("y", sit["attr"])}.get(sit["type"])
     got = (r1["role"], r1.get("attr")) if r1 and r1["role"] else None
+    got_s = (r1s["role"], r1s.get("attr")) if r1s and r1s["role"] else None
     return {"situation": si, "type": sit["type"], "sit": sit, "reader_mismatch_dev": mismatch,
             "L1_rule": describe_rule(r1), "L1s_rule": describe_rule(r1s), "global": PM.describe(glob, tgt) if glob else None,
             "bearer_truth": truth, "bearer_learnt": got,
             "bearer_right": (got == truth and r1.get("admitted") == sit["value"]) if truth else (got is None),
+            "bearer_right_L1s": (got_s == truth and r1s.get("admitted") == sit["value"]) if truth else (got_s is None),
             "worlds": per, "trace": trace, "j9": {"checked": j9_checked, "bad": j9_bad}, "example": example}
 
 
