@@ -1,0 +1,9326 @@
+{
+ "seed": 5,
+ "verdict": {
+  "by_context": {
+   "contextual": {
+    "L1_in": {
+     "right": 767,
+     "wrong": 319,
+     "abstain": 15474,
+     "missed": 236
+    },
+    "L1_out": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 16560,
+     "missed": 972
+    },
+    "L2_in": {
+     "right": 767,
+     "wrong": 319,
+     "abstain": 15474,
+     "missed": 236
+    },
+    "L2_out": {
+     "right": 120,
+     "wrong": 946,
+     "abstain": 15494,
+     "missed": 852
+    },
+    "L3_in": {
+     "right": 72,
+     "wrong": 861,
+     "abstain": 15627,
+     "missed": 931
+    },
+    "L3_out": {
+     "right": 8,
+     "wrong": 145,
+     "abstain": 16407,
+     "missed": 964
+    },
+    "L4_in": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 16560,
+     "missed": 1003
+    },
+    "L4_out": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 16560,
+     "missed": 972
+    }
+   },
+   "both": {
+    "L1_in": {
+     "right": 704,
+     "wrong": 315,
+     "abstain": 15541,
+     "missed": 208
+    },
+    "L1_out": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "missed": 0
+    },
+    "L2_in": {
+     "right": 704,
+     "wrong": 315,
+     "abstain": 15541,
+     "missed": 208
+    },
+    "L2_out": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "missed": 0
+    },
+    "L3_in": {
+     "right": 58,
+     "wrong": 961,
+     "abstain": 15541,
+     "missed": 854
+    },
+    "L3_out": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "missed": 0
+    },
+    "L4_in": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 16560,
+     "missed": 912
+    },
+    "L4_out": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "missed": 0
+    }
+   },
+   "neither": {
+    "L1_in": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "missed": 0
+    },
+    "L1_out": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 16560,
+     "missed": 960
+    },
+    "L2_in": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "missed": 0
+    },
+    "L2_out": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 16560,
+     "missed": 960
+    },
+    "L3_in": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "missed": 0
+    },
+    "L3_out": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 16560,
+     "missed": 960
+    },
+    "L4_in": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 0,
+     "missed": 0
+    },
+    "L4_out": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 16560,
+     "missed": 960
+    }
+   }
+  },
+  "K1": {
+   "L1_wrong_out": 0,
+   "L2_wrong_out": 946,
+   "pass": true
+  },
+  "K2": {
+   "L1_right_in": 767,
+   "L2_right_in": 767,
+   "pass": true
+  },
+  "K3": {
+   "won": 60,
+   "lost": 0,
+   "p": 1.734723475976807e-18,
+   "pass": true
+  },
+  "K4": {
+   "L1_right": 704,
+   "L2_right": 704,
+   "L1_wrong": 315,
+   "L2_wrong": 315,
+   "pass": true
+  },
+  "K5": {
+   "silent_situations": 3,
+   "of": 3,
+   "L1_wrong": 0,
+   "L2_wrong": 0,
+   "pass": true
+  },
+  "K6": {
+   "won": 60,
+   "lost": 0,
+   "p": 1.734723475976807e-18,
+   "pass": true
+  },
+  "K7": {
+   "exact": 6,
+   "of": 6,
+   "pass": true
+  },
+  "K8": {
+   "checked": 9027,
+   "bad": 0,
+   "pass": true
+  },
+  "comparability": {
+   "in": {
+    "input_out_degree": 11.168,
+    "target_out_degree": 1.393
+   },
+   "out": {
+    "input_out_degree": 11.332,
+    "target_out_degree": 1.35
+   }
+  }
+ },
+ "situations": [
+  {
+   "situation": 0,
+   "type": "contextual",
+   "sit": {
+    "type": "contextual",
+    "target": "advise",
+    "r1": "admire",
+    "d1": "forward",
+    "r2": "follow",
+    "d2": "inverse",
+    "decoy": "train",
+    "kinds": [
+     "pilot",
+     "painter"
+    ],
+    "works": [
+     "pilot"
+    ]
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": "x admire y, z follow y => x advise z",
+   "contextual": {
+    "body": "x admire y, z follow y => x advise z",
+    "planted": true,
+    "proposed": [
+     "all",
+     [
+      "x",
+      "pilot"
+     ],
+     [
+      "y",
+      "painter"
+     ],
+     [
+      "y",
+      "pilot"
+     ],
+     [
+      "z",
+      "painter"
+     ],
+     [
+      "z",
+      "pilot"
+     ]
+    ],
+    "excluded": [
+     [
+      "x",
+      "painter"
+     ]
+    ],
+    "table": [
+     {
+      "scope": "all",
+      "support": 167,
+      "counter": 192,
+      "lower": 0.41422631286053657,
+      "upper": 0.5168730712030848,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "painter"
+      ],
+      "support": 20,
+      "counter": 140,
+      "lower": 0.08239453584444194,
+      "upper": 0.185190110534187,
+      "proposed": false,
+      "excluded": true
+     },
+     {
+      "scope": [
+       "x",
+       "pilot"
+      ],
+      "support": 147,
+      "counter": 52,
+      "lower": 0.673543051615557,
+      "upper": 0.794803018030773,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "painter"
+      ],
+      "support": 90,
+      "counter": 98,
+      "lower": 0.4084589277494524,
+      "upper": 0.5498399715125822,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "pilot"
+      ],
+      "support": 81,
+      "counter": 94,
+      "lower": 0.3905733245022167,
+      "upper": 0.5367365952125751,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "painter"
+      ],
+      "support": 68,
+      "counter": 90,
+      "lower": 0.35573239539182505,
+      "upper": 0.5083321022943084,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "pilot"
+      ],
+      "support": 99,
+      "counter": 102,
+      "lower": 0.4242133542857292,
+      "upper": 0.5611411729800329,
+      "proposed": true,
+      "excluded": false
+     }
+    ]
+   },
+   "l3_kind": "pilot",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_in_pilot": {
+      "right": 15,
+      "wrong": 2,
+      "abstain": 259,
+      "missed": 4
+     },
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L2_in_pilot": {
+      "right": 15,
+      "wrong": 2,
+      "abstain": 259,
+      "missed": 4
+     },
+     "L2_out_painter": {
+      "right": 1,
+      "wrong": 17,
+      "abstain": 258,
+      "missed": 13
+     },
+     "L3_in_pilot": {
+      "right": 2,
+      "wrong": 15,
+      "abstain": 259,
+      "missed": 17
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 11.916666666666666,
+       "target_out_degree": 1.5833333333333333
+      },
+      "painter": {
+       "input_out_degree": 10.583333333333334,
+       "target_out_degree": 1.1666666666666667
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_in_pilot": {
+      "right": 11,
+      "wrong": 8,
+      "abstain": 257,
+      "missed": 4
+     },
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L2_in_pilot": {
+      "right": 11,
+      "wrong": 8,
+      "abstain": 257,
+      "missed": 4
+     },
+     "L2_out_painter": {
+      "right": 0,
+      "wrong": 13,
+      "abstain": 263,
+      "missed": 10
+     },
+     "L3_in_pilot": {
+      "right": 2,
+      "wrong": 17,
+      "abstain": 257,
+      "missed": 13
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 12.916666666666666,
+       "target_out_degree": 1.25
+      },
+      "painter": {
+       "input_out_degree": 9.583333333333334,
+       "target_out_degree": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_in_pilot": {
+      "right": 12,
+      "wrong": 8,
+      "abstain": 256,
+      "missed": 4
+     },
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L2_in_pilot": {
+      "right": 12,
+      "wrong": 8,
+      "abstain": 256,
+      "missed": 4
+     },
+     "L2_out_painter": {
+      "right": 3,
+      "wrong": 7,
+      "abstain": 266,
+      "missed": 7
+     },
+     "L3_in_pilot": {
+      "right": 0,
+      "wrong": 20,
+      "abstain": 256,
+      "missed": 16
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.3333333333333333
+      },
+      "painter": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_in_pilot": {
+      "right": 8,
+      "wrong": 2,
+      "abstain": 266,
+      "missed": 5
+     },
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "L2_in_pilot": {
+      "right": 8,
+      "wrong": 2,
+      "abstain": 266,
+      "missed": 5
+     },
+     "L2_out_painter": {
+      "right": 3,
+      "wrong": 23,
+      "abstain": 250,
+      "missed": 20
+     },
+     "L3_in_pilot": {
+      "right": 1,
+      "wrong": 9,
+      "abstain": 266,
+      "missed": 12
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 10.916666666666666,
+       "target_out_degree": 1.0833333333333333
+      },
+      "painter": {
+       "input_out_degree": 11.583333333333334,
+       "target_out_degree": 1.9166666666666667
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_in_pilot": {
+      "right": 14,
+      "wrong": 8,
+      "abstain": 254,
+      "missed": 2
+     },
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L2_in_pilot": {
+      "right": 14,
+      "wrong": 8,
+      "abstain": 254,
+      "missed": 2
+     },
+     "L2_out_painter": {
+      "right": 1,
+      "wrong": 13,
+      "abstain": 262,
+      "missed": 17
+     },
+     "L3_in_pilot": {
+      "right": 2,
+      "wrong": 20,
+      "abstain": 254,
+      "missed": 14
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 1.3333333333333333
+      },
+      "painter": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 1.5
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_in_pilot": {
+      "right": 14,
+      "wrong": 5,
+      "abstain": 257,
+      "missed": 4
+     },
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L2_in_pilot": {
+      "right": 14,
+      "wrong": 5,
+      "abstain": 257,
+      "missed": 4
+     },
+     "L2_out_painter": {
+      "right": 1,
+      "wrong": 14,
+      "abstain": 261,
+      "missed": 11
+     },
+     "L3_in_pilot": {
+      "right": 1,
+      "wrong": 18,
+      "abstain": 257,
+      "missed": 17
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 11.083333333333334,
+       "target_out_degree": 1.5
+      },
+      "painter": {
+       "input_out_degree": 11.416666666666666,
+       "target_out_degree": 1.0
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_in_pilot": {
+      "right": 15,
+      "wrong": 4,
+      "abstain": 257,
+      "missed": 2
+     },
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L2_in_pilot": {
+      "right": 15,
+      "wrong": 4,
+      "abstain": 257,
+      "missed": 2
+     },
+     "L2_out_painter": {
+      "right": 5,
+      "wrong": 10,
+      "abstain": 261,
+      "missed": 14
+     },
+     "L3_in_pilot": {
+      "right": 1,
+      "wrong": 18,
+      "abstain": 257,
+      "missed": 16
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 11.333333333333334,
+       "target_out_degree": 1.4166666666666667
+      },
+      "painter": {
+       "input_out_degree": 11.166666666666666,
+       "target_out_degree": 1.5833333333333333
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_in_pilot": {
+      "right": 11,
+      "wrong": 9,
+      "abstain": 256,
+      "missed": 4
+     },
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L2_in_pilot": {
+      "right": 11,
+      "wrong": 9,
+      "abstain": 256,
+      "missed": 4
+     },
+     "L2_out_painter": {
+      "right": 2,
+      "wrong": 14,
+      "abstain": 260,
+      "missed": 10
+     },
+     "L3_in_pilot": {
+      "right": 2,
+      "wrong": 18,
+      "abstain": 256,
+      "missed": 13
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.25
+      },
+      "painter": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 1.0
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_in_pilot": {
+      "right": 23,
+      "wrong": 4,
+      "abstain": 249,
+      "missed": 7
+     },
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L2_in_pilot": {
+      "right": 23,
+      "wrong": 4,
+      "abstain": 249,
+      "missed": 7
+     },
+     "L2_out_painter": {
+      "right": 0,
+      "wrong": 12,
+      "abstain": 264,
+      "missed": 13
+     },
+     "L3_in_pilot": {
+      "right": 2,
+      "wrong": 25,
+      "abstain": 249,
+      "missed": 28
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 30
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 12.083333333333334,
+       "target_out_degree": 2.5
+      },
+      "painter": {
+       "input_out_degree": 10.416666666666666,
+       "target_out_degree": 1.0833333333333333
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_in_pilot": {
+      "right": 16,
+      "wrong": 2,
+      "abstain": 258,
+      "missed": 5
+     },
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L2_in_pilot": {
+      "right": 16,
+      "wrong": 2,
+      "abstain": 258,
+      "missed": 5
+     },
+     "L2_out_painter": {
+      "right": 1,
+      "wrong": 15,
+      "abstain": 260,
+      "missed": 14
+     },
+     "L3_in_pilot": {
+      "right": 0,
+      "wrong": 18,
+      "abstain": 258,
+      "missed": 21
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 1.75
+      },
+      "painter": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 1.25
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 816,
+    "bad": 0
+   },
+   "example": {
+    "world": 0,
+    "kinds": {
+     "heidi": "pilot",
+     "carol": "pilot",
+     "rita": "pilot",
+     "sam": "pilot",
+     "erin": "painter",
+     "dave": "painter"
+    },
+    "stopped": [
+     [
+      "dave",
+      "sam"
+     ],
+     {
+      "conjecture": false,
+      "via": [
+       "rita"
+      ],
+      "inside": [
+       "all",
+       [
+        "y",
+        "pilot"
+       ],
+       [
+        "z",
+        "pilot"
+       ]
+      ],
+      "stopped_by": [
+       [
+        "x",
+        "painter"
+       ]
+      ]
+     }
+    ],
+    "kept": [
+     [
+      "carol",
+      "heidi"
+     ],
+     {
+      "conjecture": true,
+      "via": [
+       "erin"
+      ],
+      "inside": [
+       "all",
+       [
+        "x",
+        "pilot"
+       ],
+       [
+        "y",
+        "painter"
+       ],
+       [
+        "z",
+        "pilot"
+       ]
+      ],
+      "stopped_by": []
+     }
+    ]
+   }
+  },
+  {
+   "situation": 1,
+   "type": "contextual",
+   "sit": {
+    "type": "contextual",
+    "target": "visit",
+    "r1": "admire",
+    "d1": "forward",
+    "r2": "invite",
+    "d2": "inverse",
+    "decoy": "help",
+    "kinds": [
+     "teacher",
+     "pilot"
+    ],
+    "works": [
+     "teacher"
+    ]
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": "x admire y, z invite y => x visit z",
+   "contextual": {
+    "body": "x admire y, z invite y => x visit z",
+    "planted": true,
+    "proposed": [
+     "all",
+     [
+      "x",
+      "teacher"
+     ],
+     [
+      "y",
+      "pilot"
+     ],
+     [
+      "y",
+      "teacher"
+     ],
+     [
+      "z",
+      "pilot"
+     ],
+     [
+      "z",
+      "teacher"
+     ]
+    ],
+    "excluded": [
+     [
+      "x",
+      "pilot"
+     ]
+    ],
+    "table": [
+     {
+      "scope": "all",
+      "support": 151,
+      "counter": 188,
+      "lower": 0.39342554530202994,
+      "upper": 0.4986528511460758,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "pilot"
+      ],
+      "support": 22,
+      "counter": 147,
+      "lower": 0.08756228006547088,
+      "upper": 0.18923160461427424,
+      "proposed": false,
+      "excluded": true
+     },
+     {
+      "scope": [
+       "x",
+       "teacher"
+      ],
+      "support": 129,
+      "counter": 41,
+      "lower": 0.6892545144784227,
+      "upper": 0.8169538468467439,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "pilot"
+      ],
+      "support": 71,
+      "counter": 72,
+      "lower": 0.4157257183275908,
+      "upper": 0.5774642158501873,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "teacher"
+      ],
+      "support": 83,
+      "counter": 117,
+      "lower": 0.3489428544975757,
+      "upper": 0.4842608509865596,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "pilot"
+      ],
+      "support": 73,
+      "counter": 83,
+      "lower": 0.3913617968046754,
+      "upper": 0.5460762116207998,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "teacher"
+      ],
+      "support": 78,
+      "counter": 105,
+      "lower": 0.3568208518624385,
+      "upper": 0.4986716059120909,
+      "proposed": true,
+      "excluded": false
+     }
+    ]
+   },
+   "l3_kind": "teacher",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_in_teacher": {
+      "right": 13,
+      "wrong": 6,
+      "abstain": 257,
+      "missed": 3
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 29
+     },
+     "L2_in_teacher": {
+      "right": 13,
+      "wrong": 6,
+      "abstain": 257,
+      "missed": 3
+     },
+     "L2_out_pilot": {
+      "right": 4,
+      "wrong": 21,
+      "abstain": 251,
+      "missed": 25
+     },
+     "L3_in_teacher": {
+      "right": 2,
+      "wrong": 17,
+      "abstain": 257,
+      "missed": 14
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 29
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 29
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.3333333333333333
+      },
+      "pilot": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 2.4166666666666665
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_in_teacher": {
+      "right": 8,
+      "wrong": 3,
+      "abstain": 265,
+      "missed": 3
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L2_in_teacher": {
+      "right": 8,
+      "wrong": 3,
+      "abstain": 265,
+      "missed": 3
+     },
+     "L2_out_pilot": {
+      "right": 5,
+      "wrong": 23,
+      "abstain": 248,
+      "missed": 20
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 11,
+      "abstain": 265,
+      "missed": 11
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 10.583333333333334,
+       "target_out_degree": 0.9166666666666666
+      },
+      "pilot": {
+       "input_out_degree": 11.916666666666666,
+       "target_out_degree": 2.0833333333333335
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_in_teacher": {
+      "right": 19,
+      "wrong": 2,
+      "abstain": 255,
+      "missed": 3
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L2_in_teacher": {
+      "right": 19,
+      "wrong": 2,
+      "abstain": 255,
+      "missed": 3
+     },
+     "L2_out_pilot": {
+      "right": 2,
+      "wrong": 17,
+      "abstain": 257,
+      "missed": 20
+     },
+     "L3_in_teacher": {
+      "right": 4,
+      "wrong": 17,
+      "abstain": 255,
+      "missed": 18
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.8333333333333333
+      },
+      "pilot": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.8333333333333333
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_in_teacher": {
+      "right": 9,
+      "wrong": 6,
+      "abstain": 261,
+      "missed": 5
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L2_in_teacher": {
+      "right": 9,
+      "wrong": 6,
+      "abstain": 261,
+      "missed": 5
+     },
+     "L2_out_pilot": {
+      "right": 2,
+      "wrong": 17,
+      "abstain": 257,
+      "missed": 11
+     },
+     "L3_in_teacher": {
+      "right": 3,
+      "wrong": 12,
+      "abstain": 261,
+      "missed": 11
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.1666666666666667
+      },
+      "pilot": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.0833333333333333
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_in_teacher": {
+      "right": 17,
+      "wrong": 8,
+      "abstain": 251,
+      "missed": 4
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L2_in_teacher": {
+      "right": 17,
+      "wrong": 8,
+      "abstain": 251,
+      "missed": 4
+     },
+     "L2_out_pilot": {
+      "right": 2,
+      "wrong": 14,
+      "abstain": 260,
+      "missed": 13
+     },
+     "L3_in_teacher": {
+      "right": 3,
+      "wrong": 22,
+      "abstain": 251,
+      "missed": 18
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.75
+      },
+      "pilot": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.25
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_in_teacher": {
+      "right": 11,
+      "wrong": 4,
+      "abstain": 261,
+      "missed": 5
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "L2_in_teacher": {
+      "right": 11,
+      "wrong": 4,
+      "abstain": 261,
+      "missed": 5
+     },
+     "L2_out_pilot": {
+      "right": 3,
+      "wrong": 19,
+      "abstain": 254,
+      "missed": 20
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 15,
+      "abstain": 261,
+      "missed": 16
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 10.916666666666666,
+       "target_out_degree": 1.3333333333333333
+      },
+      "pilot": {
+       "input_out_degree": 11.583333333333334,
+       "target_out_degree": 1.9166666666666667
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_in_teacher": {
+      "right": 19,
+      "wrong": 6,
+      "abstain": 251,
+      "missed": 5
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L2_in_teacher": {
+      "right": 19,
+      "wrong": 6,
+      "abstain": 251,
+      "missed": 5
+     },
+     "L2_out_pilot": {
+      "right": 4,
+      "wrong": 6,
+      "abstain": 266,
+      "missed": 6
+     },
+     "L3_in_teacher": {
+      "right": 3,
+      "wrong": 22,
+      "abstain": 251,
+      "missed": 21
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 24
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 2.0
+      },
+      "pilot": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_in_teacher": {
+      "right": 10,
+      "wrong": 1,
+      "abstain": 265,
+      "missed": 3
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_in_teacher": {
+      "right": 10,
+      "wrong": 1,
+      "abstain": 265,
+      "missed": 3
+     },
+     "L2_out_pilot": {
+      "right": 1,
+      "wrong": 16,
+      "abstain": 259,
+      "missed": 16
+     },
+     "L3_in_teacher": {
+      "right": 1,
+      "wrong": 10,
+      "abstain": 265,
+      "missed": 12
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 12.166666666666666,
+       "target_out_degree": 1.0833333333333333
+      },
+      "pilot": {
+       "input_out_degree": 10.333333333333334,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_in_teacher": {
+      "right": 5,
+      "wrong": 4,
+      "abstain": 267,
+      "missed": 5
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_in_teacher": {
+      "right": 5,
+      "wrong": 4,
+      "abstain": 267,
+      "missed": 5
+     },
+     "L2_out_pilot": {
+      "right": 2,
+      "wrong": 19,
+      "abstain": 255,
+      "missed": 15
+     },
+     "L3_in_teacher": {
+      "right": 1,
+      "wrong": 8,
+      "abstain": 267,
+      "missed": 9
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.083333333333334,
+       "target_out_degree": 0.8333333333333334
+      },
+      "pilot": {
+       "input_out_degree": 11.416666666666666,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_in_teacher": {
+      "right": 22,
+      "wrong": 7,
+      "abstain": 247,
+      "missed": 6
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L2_in_teacher": {
+      "right": 22,
+      "wrong": 7,
+      "abstain": 247,
+      "missed": 6
+     },
+     "L2_out_pilot": {
+      "right": 3,
+      "wrong": 12,
+      "abstain": 261,
+      "missed": 8
+     },
+     "L3_in_teacher": {
+      "right": 4,
+      "wrong": 25,
+      "abstain": 247,
+      "missed": 24
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 28
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 10.416666666666666,
+       "target_out_degree": 2.3333333333333335
+      },
+      "pilot": {
+       "input_out_degree": 12.083333333333334,
+       "target_out_degree": 0.9166666666666666
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 868,
+    "bad": 0
+   },
+   "example": {
+    "world": 0,
+    "kinds": {
+     "alice": "pilot",
+     "sam": "pilot",
+     "erin": "teacher",
+     "dave": "pilot",
+     "tina": "pilot",
+     "bob": "teacher"
+    },
+    "stopped": [
+     [
+      "alice",
+      "dave"
+     ],
+     {
+      "conjecture": false,
+      "via": [
+       "sam"
+      ],
+      "inside": [
+       "all",
+       [
+        "y",
+        "pilot"
+       ],
+       [
+        "z",
+        "pilot"
+       ]
+      ],
+      "stopped_by": [
+       [
+        "x",
+        "pilot"
+       ]
+      ]
+     }
+    ],
+    "kept": [
+     [
+      "bob",
+      "erin"
+     ],
+     {
+      "conjecture": true,
+      "via": [
+       "tina"
+      ],
+      "inside": [
+       "all",
+       [
+        "x",
+        "teacher"
+       ],
+       [
+        "y",
+        "pilot"
+       ],
+       [
+        "z",
+        "teacher"
+       ]
+      ],
+      "stopped_by": []
+     }
+    ]
+   }
+  },
+  {
+   "situation": 2,
+   "type": "contextual",
+   "sit": {
+    "type": "contextual",
+    "target": "visit",
+    "r1": "call",
+    "d1": "forward",
+    "r2": "coach",
+    "d2": "forward",
+    "decoy": "mentor",
+    "kinds": [
+     "pilot",
+     "farmer"
+    ],
+    "works": [
+     "pilot"
+    ]
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": "x call y, y coach z => x visit z",
+   "contextual": {
+    "body": "x call y, y coach z => x visit z",
+    "planted": true,
+    "proposed": [
+     "all",
+     [
+      "x",
+      "pilot"
+     ],
+     [
+      "y",
+      "farmer"
+     ],
+     [
+      "y",
+      "pilot"
+     ],
+     [
+      "z",
+      "farmer"
+     ],
+     [
+      "z",
+      "pilot"
+     ]
+    ],
+    "excluded": [
+     [
+      "x",
+      "farmer"
+     ]
+    ],
+    "table": [
+     {
+      "scope": "all",
+      "support": 145,
+      "counter": 216,
+      "lower": 0.35238313647485864,
+      "upper": 0.45301178703657874,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "farmer"
+      ],
+      "support": 22,
+      "counter": 159,
+      "lower": 0.08165366721161028,
+      "upper": 0.17717061996902073,
+      "proposed": false,
+      "excluded": true
+     },
+     {
+      "scope": [
+       "x",
+       "pilot"
+      ],
+      "support": 123,
+      "counter": 57,
+      "lower": 0.6121509596004494,
+      "upper": 0.7468540244949591,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "farmer"
+      ],
+      "support": 87,
+      "counter": 122,
+      "lower": 0.3515382673457006,
+      "upper": 0.48402008583451617,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "pilot"
+      ],
+      "support": 58,
+      "counter": 97,
+      "lower": 0.3019197812852649,
+      "upper": 0.45255238051964153,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "farmer"
+      ],
+      "support": 60,
+      "counter": 96,
+      "lower": 0.31191684770981487,
+      "upper": 0.4628599826218962,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "pilot"
+      ],
+      "support": 85,
+      "counter": 120,
+      "lower": 0.34936908590045995,
+      "upper": 0.48303966953707944,
+      "proposed": true,
+      "excluded": false
+     }
+    ]
+   },
+   "l3_kind": "pilot",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_in_pilot": {
+      "right": 17,
+      "wrong": 9,
+      "abstain": 250,
+      "missed": 4
+     },
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L2_in_pilot": {
+      "right": 17,
+      "wrong": 9,
+      "abstain": 250,
+      "missed": 4
+     },
+     "L2_out_farmer": {
+      "right": 3,
+      "wrong": 9,
+      "abstain": 264,
+      "missed": 10
+     },
+     "L3_in_pilot": {
+      "right": 2,
+      "wrong": 24,
+      "abstain": 250,
+      "missed": 19
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 9.833333333333334,
+       "target_out_degree": 1.75
+      },
+      "farmer": {
+       "input_out_degree": 12.666666666666666,
+       "target_out_degree": 1.0833333333333333
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_in_pilot": {
+      "right": 11,
+      "wrong": 4,
+      "abstain": 261,
+      "missed": 5
+     },
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 26
+     },
+     "L2_in_pilot": {
+      "right": 11,
+      "wrong": 4,
+      "abstain": 261,
+      "missed": 5
+     },
+     "L2_out_farmer": {
+      "right": 2,
+      "wrong": 27,
+      "abstain": 247,
+      "missed": 24
+     },
+     "L3_in_pilot": {
+      "right": 1,
+      "wrong": 14,
+      "abstain": 261,
+      "missed": 15
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 26
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 26
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.3333333333333333
+      },
+      "farmer": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 2.1666666666666665
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_in_pilot": {
+      "right": 9,
+      "wrong": 9,
+      "abstain": 258,
+      "missed": 4
+     },
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L2_in_pilot": {
+      "right": 9,
+      "wrong": 9,
+      "abstain": 258,
+      "missed": 4
+     },
+     "L2_out_farmer": {
+      "right": 3,
+      "wrong": 21,
+      "abstain": 252,
+      "missed": 17
+     },
+     "L3_in_pilot": {
+      "right": 0,
+      "wrong": 18,
+      "abstain": 258,
+      "missed": 13
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 1.0833333333333333
+      },
+      "farmer": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 1.6666666666666667
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_in_pilot": {
+      "right": 8,
+      "wrong": 9,
+      "abstain": 259,
+      "missed": 0
+     },
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L2_in_pilot": {
+      "right": 8,
+      "wrong": 9,
+      "abstain": 259,
+      "missed": 0
+     },
+     "L2_out_farmer": {
+      "right": 3,
+      "wrong": 11,
+      "abstain": 262,
+      "missed": 10
+     },
+     "L3_in_pilot": {
+      "right": 0,
+      "wrong": 17,
+      "abstain": 259,
+      "missed": 8
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 10.333333333333334,
+       "target_out_degree": 0.6666666666666666
+      },
+      "farmer": {
+       "input_out_degree": 12.166666666666666,
+       "target_out_degree": 1.0833333333333333
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_in_pilot": {
+      "right": 15,
+      "wrong": 3,
+      "abstain": 258,
+      "missed": 7
+     },
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L2_in_pilot": {
+      "right": 15,
+      "wrong": 3,
+      "abstain": 258,
+      "missed": 7
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 15,
+      "abstain": 261,
+      "missed": 12
+     },
+     "L3_in_pilot": {
+      "right": 0,
+      "wrong": 18,
+      "abstain": 258,
+      "missed": 22
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 12.083333333333334,
+       "target_out_degree": 1.8333333333333333
+      },
+      "farmer": {
+       "input_out_degree": 10.416666666666666,
+       "target_out_degree": 1.0
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_in_pilot": {
+      "right": 16,
+      "wrong": 10,
+      "abstain": 250,
+      "missed": 7
+     },
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L2_in_pilot": {
+      "right": 16,
+      "wrong": 10,
+      "abstain": 250,
+      "missed": 7
+     },
+     "L2_out_farmer": {
+      "right": 1,
+      "wrong": 17,
+      "abstain": 258,
+      "missed": 15
+     },
+     "L3_in_pilot": {
+      "right": 1,
+      "wrong": 25,
+      "abstain": 250,
+      "missed": 22
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 11.166666666666666,
+       "target_out_degree": 1.9166666666666667
+      },
+      "farmer": {
+       "input_out_degree": 11.333333333333334,
+       "target_out_degree": 1.3333333333333333
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_in_pilot": {
+      "right": 9,
+      "wrong": 4,
+      "abstain": 263,
+      "missed": 4
+     },
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L2_in_pilot": {
+      "right": 9,
+      "wrong": 4,
+      "abstain": 263,
+      "missed": 4
+     },
+     "L2_out_farmer": {
+      "right": 1,
+      "wrong": 11,
+      "abstain": 264,
+      "missed": 9
+     },
+     "L3_in_pilot": {
+      "right": 1,
+      "wrong": 12,
+      "abstain": 263,
+      "missed": 12
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 11.083333333333334,
+       "target_out_degree": 1.0833333333333333
+      },
+      "farmer": {
+       "input_out_degree": 11.416666666666666,
+       "target_out_degree": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_in_pilot": {
+      "right": 9,
+      "wrong": 4,
+      "abstain": 263,
+      "missed": 3
+     },
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_in_pilot": {
+      "right": 9,
+      "wrong": 4,
+      "abstain": 263,
+      "missed": 3
+     },
+     "L2_out_farmer": {
+      "right": 2,
+      "wrong": 17,
+      "abstain": 257,
+      "missed": 15
+     },
+     "L3_in_pilot": {
+      "right": 0,
+      "wrong": 13,
+      "abstain": 263,
+      "missed": 12
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.0
+      },
+      "farmer": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_in_pilot": {
+      "right": 11,
+      "wrong": 2,
+      "abstain": 263,
+      "missed": 3
+     },
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L2_in_pilot": {
+      "right": 11,
+      "wrong": 2,
+      "abstain": 263,
+      "missed": 3
+     },
+     "L2_out_farmer": {
+      "right": 2,
+      "wrong": 12,
+      "abstain": 262,
+      "missed": 9
+     },
+     "L3_in_pilot": {
+      "right": 2,
+      "wrong": 11,
+      "abstain": 263,
+      "missed": 12
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.1666666666666667
+      },
+      "farmer": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 0.9166666666666666
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_in_pilot": {
+      "right": 7,
+      "wrong": 6,
+      "abstain": 263,
+      "missed": 3
+     },
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L2_in_pilot": {
+      "right": 7,
+      "wrong": 6,
+      "abstain": 263,
+      "missed": 3
+     },
+     "L2_out_farmer": {
+      "right": 1,
+      "wrong": 13,
+      "abstain": 262,
+      "missed": 11
+     },
+     "L3_in_pilot": {
+      "right": 1,
+      "wrong": 12,
+      "abstain": 263,
+      "missed": 9
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_in_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "comparability": {
+      "pilot": {
+       "input_out_degree": 12.166666666666666,
+       "target_out_degree": 0.8333333333333334
+      },
+      "farmer": {
+       "input_out_degree": 10.333333333333334,
+       "target_out_degree": 1.0
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 815,
+    "bad": 0
+   },
+   "example": {
+    "world": 0,
+    "kinds": {
+     "grace": "pilot",
+     "alice": "farmer",
+     "zack": "farmer",
+     "tina": "farmer",
+     "bob": "pilot",
+     "quinn": "farmer"
+    },
+    "stopped": [
+     [
+      "alice",
+      "quinn"
+     ],
+     {
+      "conjecture": false,
+      "via": [
+       "tina"
+      ],
+      "inside": [
+       "all",
+       [
+        "y",
+        "farmer"
+       ],
+       [
+        "z",
+        "farmer"
+       ]
+      ],
+      "stopped_by": [
+       [
+        "x",
+        "farmer"
+       ]
+      ]
+     }
+    ],
+    "kept": [
+     [
+      "bob",
+      "grace"
+     ],
+     {
+      "conjecture": true,
+      "via": [
+       "zack"
+      ],
+      "inside": [
+       "all",
+       [
+        "x",
+        "pilot"
+       ],
+       [
+        "y",
+        "farmer"
+       ],
+       [
+        "z",
+        "pilot"
+       ]
+      ],
+      "stopped_by": []
+     }
+    ]
+   }
+  },
+  {
+   "situation": 3,
+   "type": "contextual",
+   "sit": {
+    "type": "contextual",
+    "target": "admire",
+    "r1": "help",
+    "d1": "inverse",
+    "r2": "mentor",
+    "d2": "forward",
+    "decoy": "coach",
+    "kinds": [
+     "nurse",
+     "teacher"
+    ],
+    "works": [
+     "nurse"
+    ]
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": "y help x, y mentor z => x admire z",
+   "contextual": {
+    "body": "y help x, y mentor z => x admire z",
+    "planted": true,
+    "proposed": [
+     "all",
+     [
+      "x",
+      "nurse"
+     ],
+     [
+      "y",
+      "nurse"
+     ],
+     [
+      "y",
+      "teacher"
+     ],
+     [
+      "z",
+      "teacher"
+     ]
+    ],
+    "excluded": [
+     [
+      "x",
+      "teacher"
+     ]
+    ],
+    "table": [
+     {
+      "scope": "all",
+      "support": 137,
+      "counter": 217,
+      "lower": 0.33773915038619245,
+      "upper": 0.4386981571755172,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "nurse"
+      ],
+      "support": 114,
+      "counter": 46,
+      "lower": 0.638036534862482,
+      "upper": 0.7769988321896283,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "teacher"
+      ],
+      "support": 23,
+      "counter": 171,
+      "lower": 0.08031298120382138,
+      "upper": 0.17161327893291756,
+      "proposed": false,
+      "excluded": true
+     },
+     {
+      "scope": [
+       "y",
+       "nurse"
+      ],
+      "support": 75,
+      "counter": 124,
+      "lower": 0.3124856655940731,
+      "upper": 0.4459463616409777,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "teacher"
+      ],
+      "support": 64,
+      "counter": 96,
+      "lower": 0.32729407600252003,
+      "upper": 0.4773951630317811,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "nurse"
+      ],
+      "support": 61,
+      "counter": 106,
+      "lower": 0.29603281967902445,
+      "upper": 0.4405650745872055,
+      "proposed": false,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "teacher"
+      ],
+      "support": 76,
+      "counter": 111,
+      "lower": 0.33859053569883774,
+      "upper": 0.478011159675518,
+      "proposed": true,
+      "excluded": false
+     }
+    ]
+   },
+   "l3_kind": "teacher",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_in_nurse": {
+      "right": 8,
+      "wrong": 3,
+      "abstain": 265,
+      "missed": 6
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_in_nurse": {
+      "right": 8,
+      "wrong": 3,
+      "abstain": 265,
+      "missed": 6
+     },
+     "L2_out_teacher": {
+      "right": 5,
+      "wrong": 20,
+      "abstain": 251,
+      "missed": 12
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L3_out_teacher": {
+      "right": 1,
+      "wrong": 10,
+      "abstain": 265,
+      "missed": 16
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "nurse": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 1.1666666666666667
+      },
+      "teacher": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_in_nurse": {
+      "right": 15,
+      "wrong": 5,
+      "abstain": 256,
+      "missed": 4
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 24
+     },
+     "L2_in_nurse": {
+      "right": 15,
+      "wrong": 5,
+      "abstain": 256,
+      "missed": 4
+     },
+     "L2_out_teacher": {
+      "right": 2,
+      "wrong": 21,
+      "abstain": 253,
+      "missed": 22
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L3_out_teacher": {
+      "right": 2,
+      "wrong": 18,
+      "abstain": 256,
+      "missed": 22
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 24
+     },
+     "comparability": {
+      "nurse": {
+       "input_out_degree": 11.416666666666666,
+       "target_out_degree": 1.5833333333333333
+      },
+      "teacher": {
+       "input_out_degree": 11.083333333333334,
+       "target_out_degree": 2.0
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_in_nurse": {
+      "right": 20,
+      "wrong": 9,
+      "abstain": 247,
+      "missed": 6
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "L2_in_nurse": {
+      "right": 20,
+      "wrong": 9,
+      "abstain": 247,
+      "missed": 6
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 11,
+      "abstain": 265,
+      "missed": 8
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 26
+     },
+     "L3_out_teacher": {
+      "right": 2,
+      "wrong": 27,
+      "abstain": 247,
+      "missed": 6
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 26
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "comparability": {
+      "nurse": {
+       "input_out_degree": 9.666666666666666,
+       "target_out_degree": 2.1666666666666665
+      },
+      "teacher": {
+       "input_out_degree": 12.833333333333334,
+       "target_out_degree": 0.6666666666666666
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_in_nurse": {
+      "right": 5,
+      "wrong": 7,
+      "abstain": 264,
+      "missed": 8
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 29
+     },
+     "L2_in_nurse": {
+      "right": 5,
+      "wrong": 7,
+      "abstain": 264,
+      "missed": 8
+     },
+     "L2_out_teacher": {
+      "right": 4,
+      "wrong": 32,
+      "abstain": 240,
+      "missed": 25
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L3_out_teacher": {
+      "right": 1,
+      "wrong": 11,
+      "abstain": 264,
+      "missed": 28
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 29
+     },
+     "comparability": {
+      "nurse": {
+       "input_out_degree": 12.583333333333334,
+       "target_out_degree": 1.0833333333333333
+      },
+      "teacher": {
+       "input_out_degree": 9.916666666666666,
+       "target_out_degree": 2.4166666666666665
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_in_nurse": {
+      "right": 9,
+      "wrong": 6,
+      "abstain": 261,
+      "missed": 0
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L2_in_nurse": {
+      "right": 9,
+      "wrong": 6,
+      "abstain": 261,
+      "missed": 0
+     },
+     "L2_out_teacher": {
+      "right": 2,
+      "wrong": 12,
+      "abstain": 262,
+      "missed": 14
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 15,
+      "abstain": 261,
+      "missed": 16
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "comparability": {
+      "nurse": {
+       "input_out_degree": 12.166666666666666,
+       "target_out_degree": 0.75
+      },
+      "teacher": {
+       "input_out_degree": 10.333333333333334,
+       "target_out_degree": 1.3333333333333333
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_in_nurse": {
+      "right": 13,
+      "wrong": 4,
+      "abstain": 259,
+      "missed": 4
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "L2_in_nurse": {
+      "right": 13,
+      "wrong": 4,
+      "abstain": 259,
+      "missed": 4
+     },
+     "L2_out_teacher": {
+      "right": 6,
+      "wrong": 22,
+      "abstain": 248,
+      "missed": 17
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_out_teacher": {
+      "right": 1,
+      "wrong": 16,
+      "abstain": 259,
+      "missed": 22
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "comparability": {
+      "nurse": {
+       "input_out_degree": 10.5,
+       "target_out_degree": 1.4166666666666667
+      },
+      "teacher": {
+       "input_out_degree": 12.0,
+       "target_out_degree": 1.9166666666666667
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_in_nurse": {
+      "right": 8,
+      "wrong": 2,
+      "abstain": 266,
+      "missed": 2
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L2_in_nurse": {
+      "right": 8,
+      "wrong": 2,
+      "abstain": 266,
+      "missed": 2
+     },
+     "L2_out_teacher": {
+      "right": 1,
+      "wrong": 18,
+      "abstain": 257,
+      "missed": 14
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 10,
+      "abstain": 266,
+      "missed": 15
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "comparability": {
+      "nurse": {
+       "input_out_degree": 10.583333333333334,
+       "target_out_degree": 0.8333333333333334
+      },
+      "teacher": {
+       "input_out_degree": 11.916666666666666,
+       "target_out_degree": 1.25
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_in_nurse": {
+      "right": 10,
+      "wrong": 5,
+      "abstain": 261,
+      "missed": 3
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L2_in_nurse": {
+      "right": 10,
+      "wrong": 5,
+      "abstain": 261,
+      "missed": 3
+     },
+     "L2_out_teacher": {
+      "right": 1,
+      "wrong": 21,
+      "abstain": 254,
+      "missed": 20
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 15,
+      "abstain": 261,
+      "missed": 21
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "comparability": {
+      "nurse": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.0833333333333333
+      },
+      "teacher": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.75
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_in_nurse": {
+      "right": 1,
+      "wrong": 5,
+      "abstain": 270,
+      "missed": 1
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L2_in_nurse": {
+      "right": 1,
+      "wrong": 5,
+      "abstain": 270,
+      "missed": 1
+     },
+     "L2_out_teacher": {
+      "right": 2,
+      "wrong": 16,
+      "abstain": 258,
+      "missed": 17
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 2
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 6,
+      "abstain": 270,
+      "missed": 19
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 2
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "comparability": {
+      "nurse": {
+       "input_out_degree": 9.833333333333334,
+       "target_out_degree": 0.16666666666666666
+      },
+      "teacher": {
+       "input_out_degree": 12.666666666666666,
+       "target_out_degree": 1.5833333333333333
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_in_nurse": {
+      "right": 16,
+      "wrong": 2,
+      "abstain": 258,
+      "missed": 7
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_in_nurse": {
+      "right": 16,
+      "wrong": 2,
+      "abstain": 258,
+      "missed": 7
+     },
+     "L2_out_teacher": {
+      "right": 4,
+      "wrong": 17,
+      "abstain": 255,
+      "missed": 13
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "L3_out_teacher": {
+      "right": 1,
+      "wrong": 17,
+      "abstain": 258,
+      "missed": 16
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "nurse": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 1.9166666666666667
+      },
+      "teacher": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 873,
+    "bad": 0
+   },
+   "example": {
+    "world": 0,
+    "kinds": {
+     "carol": "teacher",
+     "grace": "nurse",
+     "rita": "nurse",
+     "frank": "nurse",
+     "dave": "teacher"
+    },
+    "stopped": [
+     [
+      "carol",
+      "frank"
+     ],
+     {
+      "conjecture": false,
+      "via": [
+       "dave"
+      ],
+      "inside": [
+       "all",
+       [
+        "y",
+        "teacher"
+       ]
+      ],
+      "stopped_by": [
+       [
+        "x",
+        "teacher"
+       ]
+      ]
+     }
+    ],
+    "kept": [
+     [
+      "frank",
+      "rita"
+     ],
+     {
+      "conjecture": true,
+      "via": [
+       "grace"
+      ],
+      "inside": [
+       "all",
+       [
+        "x",
+        "nurse"
+       ],
+       [
+        "y",
+        "nurse"
+       ]
+      ],
+      "stopped_by": []
+     }
+    ]
+   }
+  },
+  {
+   "situation": 4,
+   "type": "contextual",
+   "sit": {
+    "type": "contextual",
+    "target": "coach",
+    "r1": "call",
+    "d1": "inverse",
+    "r2": "invite",
+    "d2": "inverse",
+    "decoy": "advise",
+    "kinds": [
+     "painter",
+     "nurse"
+    ],
+    "works": [
+     "nurse"
+    ]
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": "y call x, z invite y => x coach z",
+   "contextual": {
+    "body": "y call x, z invite y => x coach z",
+    "planted": true,
+    "proposed": [
+     "all",
+     [
+      "x",
+      "nurse"
+     ],
+     [
+      "y",
+      "nurse"
+     ],
+     [
+      "y",
+      "painter"
+     ],
+     [
+      "z",
+      "nurse"
+     ],
+     [
+      "z",
+      "painter"
+     ]
+    ],
+    "excluded": [
+     [
+      "x",
+      "painter"
+     ]
+    ],
+    "table": [
+     {
+      "scope": "all",
+      "support": 123,
+      "counter": 173,
+      "lower": 0.36083112919113114,
+      "upper": 0.4724140791377808,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "nurse"
+      ],
+      "support": 110,
+      "counter": 38,
+      "lower": 0.6673342955718419,
+      "upper": 0.8068444995951819,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "painter"
+      ],
+      "support": 13,
+      "counter": 135,
+      "lower": 0.052050941964620484,
+      "upper": 0.14447943289125587,
+      "proposed": false,
+      "excluded": true
+     },
+     {
+      "scope": [
+       "y",
+       "nurse"
+      ],
+      "support": 52,
+      "counter": 79,
+      "lower": 0.3172492244631891,
+      "upper": 0.48251562355804645,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "painter"
+      ],
+      "support": 72,
+      "counter": 98,
+      "lower": 0.3517480969915849,
+      "upper": 0.4986903417077977,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "nurse"
+      ],
+      "support": 58,
+      "counter": 88,
+      "lower": 0.3215007324025846,
+      "upper": 0.47828765569700593,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "painter"
+      ],
+      "support": 65,
+      "counter": 85,
+      "lower": 0.35667590320996057,
+      "upper": 0.5133201293724496,
+      "proposed": true,
+      "excluded": false
+     }
+    ]
+   },
+   "l3_kind": "nurse",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 6
+     },
+     "L1_in_nurse": {
+      "right": 14,
+      "wrong": 4,
+      "abstain": 258,
+      "missed": 6
+     },
+     "L2_out_painter": {
+      "right": 1,
+      "wrong": 10,
+      "abstain": 265,
+      "missed": 5
+     },
+     "L2_in_nurse": {
+      "right": 14,
+      "wrong": 4,
+      "abstain": 258,
+      "missed": 6
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 6
+     },
+     "L3_in_nurse": {
+      "right": 2,
+      "wrong": 16,
+      "abstain": 258,
+      "missed": 18
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 6
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "comparability": {
+      "painter": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 0.5
+      },
+      "nurse": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.6666666666666667
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L1_in_nurse": {
+      "right": 13,
+      "wrong": 7,
+      "abstain": 256,
+      "missed": 6
+     },
+     "L2_out_painter": {
+      "right": 0,
+      "wrong": 14,
+      "abstain": 262,
+      "missed": 10
+     },
+     "L2_in_nurse": {
+      "right": 13,
+      "wrong": 7,
+      "abstain": 256,
+      "missed": 6
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L3_in_nurse": {
+      "right": 3,
+      "wrong": 17,
+      "abstain": 256,
+      "missed": 16
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "comparability": {
+      "painter": {
+       "input_out_degree": 11.166666666666666,
+       "target_out_degree": 0.8333333333333334
+      },
+      "nurse": {
+       "input_out_degree": 11.333333333333334,
+       "target_out_degree": 1.5833333333333333
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L1_in_nurse": {
+      "right": 13,
+      "wrong": 3,
+      "abstain": 260,
+      "missed": 4
+     },
+     "L2_out_painter": {
+      "right": 1,
+      "wrong": 12,
+      "abstain": 263,
+      "missed": 9
+     },
+     "L2_in_nurse": {
+      "right": 13,
+      "wrong": 3,
+      "abstain": 260,
+      "missed": 4
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L3_in_nurse": {
+      "right": 1,
+      "wrong": 15,
+      "abstain": 260,
+      "missed": 16
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "painter": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 0.8333333333333334
+      },
+      "nurse": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L1_in_nurse": {
+      "right": 16,
+      "wrong": 2,
+      "abstain": 258,
+      "missed": 2
+     },
+     "L2_out_painter": {
+      "right": 1,
+      "wrong": 14,
+      "abstain": 261,
+      "missed": 15
+     },
+     "L2_in_nurse": {
+      "right": 16,
+      "wrong": 2,
+      "abstain": 258,
+      "missed": 2
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_in_nurse": {
+      "right": 2,
+      "wrong": 16,
+      "abstain": 258,
+      "missed": 16
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "comparability": {
+      "painter": {
+       "input_out_degree": 11.333333333333334,
+       "target_out_degree": 1.3333333333333333
+      },
+      "nurse": {
+       "input_out_degree": 11.166666666666666,
+       "target_out_degree": 1.5
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L1_in_nurse": {
+      "right": 13,
+      "wrong": 7,
+      "abstain": 256,
+      "missed": 2
+     },
+     "L2_out_painter": {
+      "right": 2,
+      "wrong": 19,
+      "abstain": 255,
+      "missed": 16
+     },
+     "L2_in_nurse": {
+      "right": 13,
+      "wrong": 7,
+      "abstain": 256,
+      "missed": 2
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L3_in_nurse": {
+      "right": 1,
+      "wrong": 19,
+      "abstain": 256,
+      "missed": 14
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "comparability": {
+      "painter": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.5
+      },
+      "nurse": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.25
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L1_in_nurse": {
+      "right": 7,
+      "wrong": 6,
+      "abstain": 263,
+      "missed": 3
+     },
+     "L2_out_painter": {
+      "right": 1,
+      "wrong": 15,
+      "abstain": 260,
+      "missed": 11
+     },
+     "L2_in_nurse": {
+      "right": 7,
+      "wrong": 6,
+      "abstain": 263,
+      "missed": 3
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 13,
+      "abstain": 263,
+      "missed": 10
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "comparability": {
+      "painter": {
+       "input_out_degree": 12.333333333333334,
+       "target_out_degree": 1.0
+      },
+      "nurse": {
+       "input_out_degree": 10.166666666666666,
+       "target_out_degree": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L1_in_nurse": {
+      "right": 12,
+      "wrong": 8,
+      "abstain": 256,
+      "missed": 3
+     },
+     "L2_out_painter": {
+      "right": 2,
+      "wrong": 12,
+      "abstain": 262,
+      "missed": 13
+     },
+     "L2_in_nurse": {
+      "right": 12,
+      "wrong": 8,
+      "abstain": 256,
+      "missed": 3
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L3_in_nurse": {
+      "right": 1,
+      "wrong": 19,
+      "abstain": 256,
+      "missed": 14
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "comparability": {
+      "painter": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 1.25
+      },
+      "nurse": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 1.25
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L1_in_nurse": {
+      "right": 16,
+      "wrong": 10,
+      "abstain": 250,
+      "missed": 3
+     },
+     "L2_out_painter": {
+      "right": 4,
+      "wrong": 12,
+      "abstain": 260,
+      "missed": 13
+     },
+     "L2_in_nurse": {
+      "right": 16,
+      "wrong": 10,
+      "abstain": 250,
+      "missed": 3
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_in_nurse": {
+      "right": 5,
+      "wrong": 21,
+      "abstain": 250,
+      "missed": 14
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "comparability": {
+      "painter": {
+       "input_out_degree": 10.666666666666666,
+       "target_out_degree": 1.4166666666666667
+      },
+      "nurse": {
+       "input_out_degree": 11.833333333333334,
+       "target_out_degree": 1.5833333333333333
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L1_in_nurse": {
+      "right": 13,
+      "wrong": 9,
+      "abstain": 254,
+      "missed": 3
+     },
+     "L2_out_painter": {
+      "right": 1,
+      "wrong": 21,
+      "abstain": 254,
+      "missed": 21
+     },
+     "L2_in_nurse": {
+      "right": 13,
+      "wrong": 9,
+      "abstain": 254,
+      "missed": 3
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L3_in_nurse": {
+      "right": 1,
+      "wrong": 21,
+      "abstain": 254,
+      "missed": 15
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "comparability": {
+      "painter": {
+       "input_out_degree": 10.666666666666666,
+       "target_out_degree": 1.8333333333333333
+      },
+      "nurse": {
+       "input_out_degree": 11.833333333333334,
+       "target_out_degree": 1.3333333333333333
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L1_in_nurse": {
+      "right": 18,
+      "wrong": 8,
+      "abstain": 250,
+      "missed": 2
+     },
+     "L2_out_painter": {
+      "right": 1,
+      "wrong": 10,
+      "abstain": 265,
+      "missed": 14
+     },
+     "L2_in_nurse": {
+      "right": 18,
+      "wrong": 8,
+      "abstain": 250,
+      "missed": 2
+     },
+     "L3_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L3_in_nurse": {
+      "right": 1,
+      "wrong": 25,
+      "abstain": 250,
+      "missed": 19
+     },
+     "L4_out_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "comparability": {
+      "painter": {
+       "input_out_degree": 10.083333333333334,
+       "target_out_degree": 1.25
+      },
+      "nurse": {
+       "input_out_degree": 12.416666666666666,
+       "target_out_degree": 1.6666666666666667
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 813,
+    "bad": 0
+   },
+   "example": {
+    "world": 0,
+    "kinds": {
+     "carol": "painter",
+     "judy": "nurse",
+     "nina": "painter",
+     "ivan": "nurse",
+     "dave": "nurse",
+     "quinn": "nurse"
+    },
+    "stopped": [
+     [
+      "carol",
+      "judy"
+     ],
+     {
+      "conjecture": false,
+      "via": [
+       "quinn"
+      ],
+      "inside": [
+       "all",
+       [
+        "y",
+        "nurse"
+       ],
+       [
+        "z",
+        "nurse"
+       ]
+      ],
+      "stopped_by": [
+       [
+        "x",
+        "painter"
+       ]
+      ]
+     }
+    ],
+    "kept": [
+     [
+      "dave",
+      "ivan"
+     ],
+     {
+      "conjecture": true,
+      "via": [
+       "nina"
+      ],
+      "inside": [
+       "all",
+       [
+        "x",
+        "nurse"
+       ],
+       [
+        "y",
+        "painter"
+       ],
+       [
+        "z",
+        "nurse"
+       ]
+      ],
+      "stopped_by": []
+     }
+    ]
+   }
+  },
+  {
+   "situation": 5,
+   "type": "contextual",
+   "sit": {
+    "type": "contextual",
+    "target": "help",
+    "r1": "invite",
+    "d1": "inverse",
+    "r2": "coach",
+    "d2": "inverse",
+    "decoy": "admire",
+    "kinds": [
+     "farmer",
+     "painter"
+    ],
+    "works": [
+     "painter"
+    ]
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": "y invite x, z coach y => x help z",
+   "contextual": {
+    "body": "y invite x, z coach y => x help z",
+    "planted": true,
+    "proposed": [
+     "all",
+     [
+      "x",
+      "painter"
+     ],
+     [
+      "y",
+      "farmer"
+     ],
+     [
+      "y",
+      "painter"
+     ],
+     [
+      "z",
+      "farmer"
+     ],
+     [
+      "z",
+      "painter"
+     ]
+    ],
+    "excluded": [
+     [
+      "x",
+      "farmer"
+     ]
+    ],
+    "table": [
+     {
+      "scope": "all",
+      "support": 152,
+      "counter": 180,
+      "lower": 0.4050269800124612,
+      "upper": 0.5116003473630157,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "farmer"
+      ],
+      "support": 23,
+      "counter": 133,
+      "lower": 0.10029700652498463,
+      "upper": 0.2115210861552439,
+      "proposed": false,
+      "excluded": true
+     },
+     {
+      "scope": [
+       "x",
+       "painter"
+      ],
+      "support": 129,
+      "counter": 47,
+      "lower": 0.6631276033899289,
+      "upper": 0.7928295520830801,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "farmer"
+      ],
+      "support": 81,
+      "counter": 92,
+      "lower": 0.3953516025101333,
+      "upper": 0.5424457891572059,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "painter"
+      ],
+      "support": 74,
+      "counter": 92,
+      "lower": 0.3722464688098768,
+      "upper": 0.5217723407023339,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "farmer"
+      ],
+      "support": 61,
+      "counter": 77,
+      "lower": 0.36185463905743687,
+      "upper": 0.525343362619731,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "painter"
+      ],
+      "support": 91,
+      "counter": 103,
+      "lower": 0.40013132134584745,
+      "upper": 0.539214051097672,
+      "proposed": true,
+      "excluded": false
+     }
+    ]
+   },
+   "l3_kind": "painter",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L1_in_painter": {
+      "right": 24,
+      "wrong": 4,
+      "abstain": 248,
+      "missed": 4
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 14,
+      "abstain": 262,
+      "missed": 15
+     },
+     "L2_in_painter": {
+      "right": 24,
+      "wrong": 4,
+      "abstain": 248,
+      "missed": 4
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L3_in_painter": {
+      "right": 2,
+      "wrong": 26,
+      "abstain": 248,
+      "missed": 26
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 28
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.833333333333334,
+       "target_out_degree": 1.25
+      },
+      "painter": {
+       "input_out_degree": 10.666666666666666,
+       "target_out_degree": 2.3333333333333335
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L1_in_painter": {
+      "right": 12,
+      "wrong": 5,
+      "abstain": 259,
+      "missed": 2
+     },
+     "L2_out_farmer": {
+      "right": 3,
+      "wrong": 22,
+      "abstain": 251,
+      "missed": 18
+     },
+     "L2_in_painter": {
+      "right": 12,
+      "wrong": 5,
+      "abstain": 259,
+      "missed": 2
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L3_in_painter": {
+      "right": 1,
+      "wrong": 16,
+      "abstain": 259,
+      "missed": 13
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 12.666666666666666,
+       "target_out_degree": 1.75
+      },
+      "painter": {
+       "input_out_degree": 9.833333333333334,
+       "target_out_degree": 1.1666666666666667
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L1_in_painter": {
+      "right": 16,
+      "wrong": 6,
+      "abstain": 254,
+      "missed": 5
+     },
+     "L2_out_farmer": {
+      "right": 1,
+      "wrong": 11,
+      "abstain": 264,
+      "missed": 12
+     },
+     "L2_in_painter": {
+      "right": 16,
+      "wrong": 6,
+      "abstain": 254,
+      "missed": 5
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L3_in_painter": {
+      "right": 2,
+      "wrong": 20,
+      "abstain": 254,
+      "missed": 19
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 10.083333333333334,
+       "target_out_degree": 1.0833333333333333
+      },
+      "painter": {
+       "input_out_degree": 12.416666666666666,
+       "target_out_degree": 1.75
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L1_in_painter": {
+      "right": 10,
+      "wrong": 5,
+      "abstain": 261,
+      "missed": 5
+     },
+     "L2_out_farmer": {
+      "right": 2,
+      "wrong": 22,
+      "abstain": 252,
+      "missed": 18
+     },
+     "L2_in_painter": {
+      "right": 10,
+      "wrong": 5,
+      "abstain": 261,
+      "missed": 5
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L3_in_painter": {
+      "right": 1,
+      "wrong": 14,
+      "abstain": 261,
+      "missed": 14
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 1.6666666666666667
+      },
+      "painter": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.25
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L1_in_painter": {
+      "right": 12,
+      "wrong": 7,
+      "abstain": 257,
+      "missed": 5
+     },
+     "L2_out_farmer": {
+      "right": 2,
+      "wrong": 16,
+      "abstain": 258,
+      "missed": 14
+     },
+     "L2_in_painter": {
+      "right": 12,
+      "wrong": 7,
+      "abstain": 257,
+      "missed": 5
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_in_painter": {
+      "right": 1,
+      "wrong": 18,
+      "abstain": 257,
+      "missed": 16
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 10.5,
+       "target_out_degree": 1.3333333333333333
+      },
+      "painter": {
+       "input_out_degree": 12.0,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L1_in_painter": {
+      "right": 8,
+      "wrong": 4,
+      "abstain": 264,
+      "missed": 2
+     },
+     "L2_out_farmer": {
+      "right": 1,
+      "wrong": 14,
+      "abstain": 261,
+      "missed": 14
+     },
+     "L2_in_painter": {
+      "right": 8,
+      "wrong": 4,
+      "abstain": 264,
+      "missed": 2
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 12,
+      "abstain": 264,
+      "missed": 10
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 13.666666666666666,
+       "target_out_degree": 1.25
+      },
+      "painter": {
+       "input_out_degree": 8.833333333333334,
+       "target_out_degree": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L1_in_painter": {
+      "right": 23,
+      "wrong": 1,
+      "abstain": 252,
+      "missed": 5
+     },
+     "L2_out_farmer": {
+      "right": 3,
+      "wrong": 14,
+      "abstain": 259,
+      "missed": 13
+     },
+     "L2_in_painter": {
+      "right": 23,
+      "wrong": 1,
+      "abstain": 252,
+      "missed": 5
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_in_painter": {
+      "right": 1,
+      "wrong": 23,
+      "abstain": 252,
+      "missed": 27
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 28
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.583333333333334,
+       "target_out_degree": 1.3333333333333333
+      },
+      "painter": {
+       "input_out_degree": 10.916666666666666,
+       "target_out_degree": 2.3333333333333335
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L1_in_painter": {
+      "right": 6,
+      "wrong": 5,
+      "abstain": 265,
+      "missed": 4
+     },
+     "L2_out_farmer": {
+      "right": 1,
+      "wrong": 21,
+      "abstain": 254,
+      "missed": 15
+     },
+     "L2_in_painter": {
+      "right": 6,
+      "wrong": 5,
+      "abstain": 265,
+      "missed": 4
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_in_painter": {
+      "right": 1,
+      "wrong": 10,
+      "abstain": 265,
+      "missed": 9
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 10.25,
+       "target_out_degree": 1.3333333333333333
+      },
+      "painter": {
+       "input_out_degree": 12.25,
+       "target_out_degree": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L1_in_painter": {
+      "right": 18,
+      "wrong": 4,
+      "abstain": 254,
+      "missed": 1
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 12,
+      "abstain": 264,
+      "missed": 15
+     },
+     "L2_in_painter": {
+      "right": 18,
+      "wrong": 4,
+      "abstain": 254,
+      "missed": 1
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L3_in_painter": {
+      "right": 2,
+      "wrong": 20,
+      "abstain": 254,
+      "missed": 17
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.25
+      },
+      "painter": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.5833333333333333
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L1_in_painter": {
+      "right": 14,
+      "wrong": 7,
+      "abstain": 255,
+      "missed": 5
+     },
+     "L2_out_farmer": {
+      "right": 3,
+      "wrong": 16,
+      "abstain": 257,
+      "missed": 14
+     },
+     "L2_in_painter": {
+      "right": 14,
+      "wrong": 7,
+      "abstain": 255,
+      "missed": 5
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_in_painter": {
+      "right": 2,
+      "wrong": 19,
+      "abstain": 255,
+      "missed": 17
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 1.4166666666666667
+      },
+      "painter": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.5833333333333333
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 855,
+    "bad": 0
+   },
+   "example": {
+    "world": 0,
+    "kinds": {
+     "karl": "farmer",
+     "alice": "farmer",
+     "ivan": "painter",
+     "tina": "painter",
+     "dave": "farmer",
+     "bob": "painter"
+    },
+    "stopped": [
+     [
+      "alice",
+      "dave"
+     ],
+     {
+      "conjecture": false,
+      "via": [
+       "tina"
+      ],
+      "inside": [
+       "all",
+       [
+        "y",
+        "painter"
+       ],
+       [
+        "z",
+        "farmer"
+       ]
+      ],
+      "stopped_by": [
+       [
+        "x",
+        "farmer"
+       ]
+      ]
+     }
+    ],
+    "kept": [
+     [
+      "bob",
+      "karl"
+     ],
+     {
+      "conjecture": true,
+      "via": [
+       "ivan"
+      ],
+      "inside": [
+       "all",
+       [
+        "x",
+        "painter"
+       ],
+       [
+        "y",
+        "painter"
+       ],
+       [
+        "z",
+        "farmer"
+       ]
+      ],
+      "stopped_by": []
+     }
+    ]
+   }
+  },
+  {
+   "situation": 6,
+   "type": "both",
+   "sit": {
+    "type": "both",
+    "target": "call",
+    "r1": "coach",
+    "d1": "forward",
+    "r2": "visit",
+    "d2": "forward",
+    "decoy": "train",
+    "kinds": [
+     "teacher",
+     "painter"
+    ],
+    "works": [
+     "teacher",
+     "painter"
+    ]
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": "x coach y, y visit z => x call z",
+   "contextual": {
+    "body": "x coach y, y visit z => x call z",
+    "planted": true,
+    "proposed": [
+     "all",
+     [
+      "x",
+      "painter"
+     ],
+     [
+      "x",
+      "teacher"
+     ],
+     [
+      "y",
+      "painter"
+     ],
+     [
+      "y",
+      "teacher"
+     ],
+     [
+      "z",
+      "painter"
+     ],
+     [
+      "z",
+      "teacher"
+     ]
+    ],
+    "excluded": [],
+    "table": [
+     {
+      "scope": "all",
+      "support": 236,
+      "counter": 106,
+      "lower": 0.6391609237469923,
+      "upper": 0.7367338589181482,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "painter"
+      ],
+      "support": 118,
+      "counter": 48,
+      "lower": 0.6377243964163045,
+      "upper": 0.7744246777028759,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "teacher"
+      ],
+      "support": 118,
+      "counter": 58,
+      "lower": 0.5980189524532823,
+      "upper": 0.7356082344781878,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "painter"
+      ],
+      "support": 106,
+      "counter": 46,
+      "lower": 0.6202129387160175,
+      "upper": 0.764793724171,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "teacher"
+      ],
+      "support": 133,
+      "counter": 60,
+      "lower": 0.6206634306831379,
+      "upper": 0.7501934022084371,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "painter"
+      ],
+      "support": 109,
+      "counter": 52,
+      "lower": 0.601389802942504,
+      "upper": 0.7443969937031238,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "teacher"
+      ],
+      "support": 127,
+      "counter": 54,
+      "lower": 0.6313753468232037,
+      "upper": 0.7635576972338323,
+      "proposed": true,
+      "excluded": false
+     }
+    ]
+   },
+   "l3_kind": "teacher",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_in_teacher": {
+      "right": 8,
+      "wrong": 3,
+      "abstain": 265,
+      "missed": 0
+     },
+     "L1_in_painter": {
+      "right": 9,
+      "wrong": 4,
+      "abstain": 263,
+      "missed": 5
+     },
+     "L2_in_teacher": {
+      "right": 8,
+      "wrong": 3,
+      "abstain": 265,
+      "missed": 0
+     },
+     "L2_in_painter": {
+      "right": 9,
+      "wrong": 4,
+      "abstain": 263,
+      "missed": 5
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 24,
+      "abstain": 252,
+      "missed": 8
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.083333333333334,
+       "target_out_degree": 0.6666666666666666
+      },
+      "painter": {
+       "input_out_degree": 11.416666666666666,
+       "target_out_degree": 1.1666666666666667
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_in_teacher": {
+      "right": 9,
+      "wrong": 6,
+      "abstain": 261,
+      "missed": 1
+     },
+     "L1_in_painter": {
+      "right": 9,
+      "wrong": 10,
+      "abstain": 257,
+      "missed": 4
+     },
+     "L2_in_teacher": {
+      "right": 9,
+      "wrong": 6,
+      "abstain": 261,
+      "missed": 1
+     },
+     "L2_in_painter": {
+      "right": 9,
+      "wrong": 10,
+      "abstain": 257,
+      "missed": 4
+     },
+     "L3_in_teacher": {
+      "right": 4,
+      "wrong": 30,
+      "abstain": 242,
+      "missed": 6
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 12.083333333333334,
+       "target_out_degree": 0.8333333333333334
+      },
+      "painter": {
+       "input_out_degree": 10.416666666666666,
+       "target_out_degree": 1.0833333333333333
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_in_teacher": {
+      "right": 8,
+      "wrong": 11,
+      "abstain": 257,
+      "missed": 3
+     },
+     "L1_in_painter": {
+      "right": 9,
+      "wrong": 3,
+      "abstain": 264,
+      "missed": 2
+     },
+     "L2_in_teacher": {
+      "right": 8,
+      "wrong": 11,
+      "abstain": 257,
+      "missed": 3
+     },
+     "L2_in_painter": {
+      "right": 9,
+      "wrong": 3,
+      "abstain": 264,
+      "missed": 2
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 31,
+      "abstain": 245,
+      "missed": 11
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.166666666666666,
+       "target_out_degree": 0.9166666666666666
+      },
+      "painter": {
+       "input_out_degree": 11.333333333333334,
+       "target_out_degree": 0.9166666666666666
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_in_teacher": {
+      "right": 6,
+      "wrong": 5,
+      "abstain": 265,
+      "missed": 1
+     },
+     "L1_in_painter": {
+      "right": 14,
+      "wrong": 6,
+      "abstain": 256,
+      "missed": 5
+     },
+     "L2_in_teacher": {
+      "right": 6,
+      "wrong": 5,
+      "abstain": 265,
+      "missed": 1
+     },
+     "L2_in_painter": {
+      "right": 14,
+      "wrong": 6,
+      "abstain": 256,
+      "missed": 5
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 31,
+      "abstain": 245,
+      "missed": 7
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 7
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.583333333333334,
+       "target_out_degree": 0.5833333333333334
+      },
+      "painter": {
+       "input_out_degree": 10.916666666666666,
+       "target_out_degree": 1.5833333333333333
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_in_teacher": {
+      "right": 10,
+      "wrong": 8,
+      "abstain": 258,
+      "missed": 4
+     },
+     "L1_in_painter": {
+      "right": 8,
+      "wrong": 8,
+      "abstain": 260,
+      "missed": 1
+     },
+     "L2_in_teacher": {
+      "right": 10,
+      "wrong": 8,
+      "abstain": 258,
+      "missed": 4
+     },
+     "L2_in_painter": {
+      "right": 8,
+      "wrong": 8,
+      "abstain": 260,
+      "missed": 1
+     },
+     "L3_in_teacher": {
+      "right": 1,
+      "wrong": 33,
+      "abstain": 242,
+      "missed": 13
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.1666666666666667
+      },
+      "painter": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 0.75
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_in_teacher": {
+      "right": 10,
+      "wrong": 3,
+      "abstain": 263,
+      "missed": 2
+     },
+     "L1_in_painter": {
+      "right": 12,
+      "wrong": 9,
+      "abstain": 255,
+      "missed": 5
+     },
+     "L2_in_teacher": {
+      "right": 10,
+      "wrong": 3,
+      "abstain": 263,
+      "missed": 2
+     },
+     "L2_in_painter": {
+      "right": 12,
+      "wrong": 9,
+      "abstain": 255,
+      "missed": 5
+     },
+     "L3_in_teacher": {
+      "right": 3,
+      "wrong": 31,
+      "abstain": 242,
+      "missed": 9
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 10.916666666666666,
+       "target_out_degree": 1.0
+      },
+      "painter": {
+       "input_out_degree": 11.583333333333334,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_in_teacher": {
+      "right": 14,
+      "wrong": 3,
+      "abstain": 259,
+      "missed": 3
+     },
+     "L1_in_painter": {
+      "right": 18,
+      "wrong": 8,
+      "abstain": 250,
+      "missed": 5
+     },
+     "L2_in_teacher": {
+      "right": 14,
+      "wrong": 3,
+      "abstain": 259,
+      "missed": 3
+     },
+     "L2_in_painter": {
+      "right": 18,
+      "wrong": 8,
+      "abstain": 250,
+      "missed": 5
+     },
+     "L3_in_teacher": {
+      "right": 1,
+      "wrong": 42,
+      "abstain": 233,
+      "missed": 16
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 12.25,
+       "target_out_degree": 1.4166666666666667
+      },
+      "painter": {
+       "input_out_degree": 10.25,
+       "target_out_degree": 1.9166666666666667
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_in_teacher": {
+      "right": 11,
+      "wrong": 2,
+      "abstain": 263,
+      "missed": 7
+     },
+     "L1_in_painter": {
+      "right": 14,
+      "wrong": 3,
+      "abstain": 259,
+      "missed": 1
+     },
+     "L2_in_teacher": {
+      "right": 11,
+      "wrong": 2,
+      "abstain": 263,
+      "missed": 7
+     },
+     "L2_in_painter": {
+      "right": 14,
+      "wrong": 3,
+      "abstain": 259,
+      "missed": 1
+     },
+     "L3_in_teacher": {
+      "right": 3,
+      "wrong": 27,
+      "abstain": 246,
+      "missed": 15
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 10.666666666666666,
+       "target_out_degree": 1.5
+      },
+      "painter": {
+       "input_out_degree": 11.833333333333334,
+       "target_out_degree": 1.25
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_in_teacher": {
+      "right": 10,
+      "wrong": 6,
+      "abstain": 260,
+      "missed": 3
+     },
+     "L1_in_painter": {
+      "right": 16,
+      "wrong": 7,
+      "abstain": 253,
+      "missed": 4
+     },
+     "L2_in_teacher": {
+      "right": 10,
+      "wrong": 6,
+      "abstain": 260,
+      "missed": 3
+     },
+     "L2_in_painter": {
+      "right": 16,
+      "wrong": 7,
+      "abstain": 253,
+      "missed": 4
+     },
+     "L3_in_teacher": {
+      "right": 3,
+      "wrong": 36,
+      "abstain": 237,
+      "missed": 10
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.083333333333334,
+       "target_out_degree": 1.0833333333333333
+      },
+      "painter": {
+       "input_out_degree": 11.416666666666666,
+       "target_out_degree": 1.6666666666666667
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_in_teacher": {
+      "right": 11,
+      "wrong": 6,
+      "abstain": 259,
+      "missed": 6
+     },
+     "L1_in_painter": {
+      "right": 19,
+      "wrong": 6,
+      "abstain": 251,
+      "missed": 3
+     },
+     "L2_in_teacher": {
+      "right": 11,
+      "wrong": 6,
+      "abstain": 259,
+      "missed": 6
+     },
+     "L2_in_painter": {
+      "right": 19,
+      "wrong": 6,
+      "abstain": 251,
+      "missed": 3
+     },
+     "L3_in_teacher": {
+      "right": 1,
+      "wrong": 41,
+      "abstain": 234,
+      "missed": 16
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.083333333333334,
+       "target_out_degree": 1.4166666666666667
+      },
+      "painter": {
+       "input_out_degree": 11.416666666666666,
+       "target_out_degree": 1.8333333333333333
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 707,
+    "bad": 0
+   },
+   "example": null
+  },
+  {
+   "situation": 7,
+   "type": "both",
+   "sit": {
+    "type": "both",
+    "target": "advise",
+    "r1": "mentor",
+    "d1": "inverse",
+    "r2": "visit",
+    "d2": "inverse",
+    "decoy": "invite",
+    "kinds": [
+     "farmer",
+     "nurse"
+    ],
+    "works": [
+     "farmer",
+     "nurse"
+    ]
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": "y mentor x, z visit y => x advise z",
+   "contextual": {
+    "body": "y mentor x, z visit y => x advise z",
+    "planted": true,
+    "proposed": [
+     "all",
+     [
+      "x",
+      "farmer"
+     ],
+     [
+      "x",
+      "nurse"
+     ],
+     [
+      "y",
+      "farmer"
+     ],
+     [
+      "y",
+      "nurse"
+     ],
+     [
+      "z",
+      "farmer"
+     ],
+     [
+      "z",
+      "nurse"
+     ]
+    ],
+    "excluded": [],
+    "table": [
+     {
+      "scope": "all",
+      "support": 251,
+      "counter": 108,
+      "lower": 0.6498193328736493,
+      "upper": 0.7442921902824364,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "farmer"
+      ],
+      "support": 141,
+      "counter": 58,
+      "lower": 0.6419312426364432,
+      "upper": 0.7672553234756134,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "nurse"
+      ],
+      "support": 110,
+      "counter": 50,
+      "lower": 0.6119941011632154,
+      "upper": 0.7542135756474702,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "farmer"
+      ],
+      "support": 125,
+      "counter": 57,
+      "lower": 0.6161595774027799,
+      "upper": 0.7497437061353063,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "nurse"
+      ],
+      "support": 128,
+      "counter": 54,
+      "lower": 0.6332840440822117,
+      "upper": 0.7649048232974703,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "farmer"
+      ],
+      "support": 129,
+      "counter": 54,
+      "lower": 0.6351732069518318,
+      "upper": 0.7662366325633647,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "nurse"
+      ],
+      "support": 122,
+      "counter": 54,
+      "lower": 0.6215280605541315,
+      "upper": 0.7565827513015346,
+      "proposed": true,
+      "excluded": false
+     }
+    ]
+   },
+   "l3_kind": "farmer",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_in_farmer": {
+      "right": 5,
+      "wrong": 2,
+      "abstain": 269,
+      "missed": 2
+     },
+     "L1_in_nurse": {
+      "right": 16,
+      "wrong": 7,
+      "abstain": 253,
+      "missed": 4
+     },
+     "L2_in_farmer": {
+      "right": 5,
+      "wrong": 2,
+      "abstain": 269,
+      "missed": 2
+     },
+     "L2_in_nurse": {
+      "right": 16,
+      "wrong": 7,
+      "abstain": 253,
+      "missed": 4
+     },
+     "L3_in_farmer": {
+      "right": 0,
+      "wrong": 30,
+      "abstain": 246,
+      "missed": 7
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L4_in_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 7
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 0.5833333333333334
+      },
+      "nurse": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.6666666666666667
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_in_farmer": {
+      "right": 13,
+      "wrong": 0,
+      "abstain": 263,
+      "missed": 7
+     },
+     "L1_in_nurse": {
+      "right": 13,
+      "wrong": 6,
+      "abstain": 257,
+      "missed": 1
+     },
+     "L2_in_farmer": {
+      "right": 13,
+      "wrong": 0,
+      "abstain": 263,
+      "missed": 7
+     },
+     "L2_in_nurse": {
+      "right": 13,
+      "wrong": 6,
+      "abstain": 257,
+      "missed": 1
+     },
+     "L3_in_farmer": {
+      "right": 2,
+      "wrong": 30,
+      "abstain": 244,
+      "missed": 18
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_in_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.6666666666666667
+      },
+      "nurse": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.1666666666666667
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_in_farmer": {
+      "right": 8,
+      "wrong": 2,
+      "abstain": 266,
+      "missed": 2
+     },
+     "L1_in_nurse": {
+      "right": 12,
+      "wrong": 4,
+      "abstain": 260,
+      "missed": 4
+     },
+     "L2_in_farmer": {
+      "right": 8,
+      "wrong": 2,
+      "abstain": 266,
+      "missed": 2
+     },
+     "L2_in_nurse": {
+      "right": 12,
+      "wrong": 4,
+      "abstain": 260,
+      "missed": 4
+     },
+     "L3_in_farmer": {
+      "right": 1,
+      "wrong": 25,
+      "abstain": 250,
+      "missed": 9
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 0.8333333333333334
+      },
+      "nurse": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 1.3333333333333333
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_in_farmer": {
+      "right": 13,
+      "wrong": 4,
+      "abstain": 259,
+      "missed": 2
+     },
+     "L1_in_nurse": {
+      "right": 3,
+      "wrong": 6,
+      "abstain": 267,
+      "missed": 3
+     },
+     "L2_in_farmer": {
+      "right": 13,
+      "wrong": 4,
+      "abstain": 259,
+      "missed": 2
+     },
+     "L2_in_nurse": {
+      "right": 3,
+      "wrong": 6,
+      "abstain": 267,
+      "missed": 3
+     },
+     "L3_in_farmer": {
+      "right": 3,
+      "wrong": 23,
+      "abstain": 250,
+      "missed": 12
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 6
+     },
+     "L4_in_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 6
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.25
+      },
+      "nurse": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 0.5
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_in_farmer": {
+      "right": 11,
+      "wrong": 5,
+      "abstain": 260,
+      "missed": 3
+     },
+     "L1_in_nurse": {
+      "right": 7,
+      "wrong": 8,
+      "abstain": 261,
+      "missed": 2
+     },
+     "L2_in_farmer": {
+      "right": 11,
+      "wrong": 5,
+      "abstain": 260,
+      "missed": 3
+     },
+     "L2_in_nurse": {
+      "right": 7,
+      "wrong": 8,
+      "abstain": 261,
+      "missed": 2
+     },
+     "L3_in_farmer": {
+      "right": 1,
+      "wrong": 30,
+      "abstain": 245,
+      "missed": 13
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L4_in_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 1.1666666666666667
+      },
+      "nurse": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 0.75
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_in_farmer": {
+      "right": 12,
+      "wrong": 7,
+      "abstain": 257,
+      "missed": 2
+     },
+     "L1_in_nurse": {
+      "right": 11,
+      "wrong": 5,
+      "abstain": 260,
+      "missed": 5
+     },
+     "L2_in_farmer": {
+      "right": 12,
+      "wrong": 7,
+      "abstain": 257,
+      "missed": 2
+     },
+     "L2_in_nurse": {
+      "right": 11,
+      "wrong": 5,
+      "abstain": 260,
+      "missed": 5
+     },
+     "L3_in_farmer": {
+      "right": 0,
+      "wrong": 35,
+      "abstain": 241,
+      "missed": 14
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.833333333333334,
+       "target_out_degree": 1.1666666666666667
+      },
+      "nurse": {
+       "input_out_degree": 10.666666666666666,
+       "target_out_degree": 1.3333333333333333
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_in_farmer": {
+      "right": 9,
+      "wrong": 3,
+      "abstain": 264,
+      "missed": 3
+     },
+     "L1_in_nurse": {
+      "right": 13,
+      "wrong": 5,
+      "abstain": 258,
+      "missed": 4
+     },
+     "L2_in_farmer": {
+      "right": 9,
+      "wrong": 3,
+      "abstain": 264,
+      "missed": 3
+     },
+     "L2_in_nurse": {
+      "right": 13,
+      "wrong": 5,
+      "abstain": 258,
+      "missed": 4
+     },
+     "L3_in_farmer": {
+      "right": 1,
+      "wrong": 29,
+      "abstain": 246,
+      "missed": 11
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.0
+      },
+      "nurse": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_in_farmer": {
+      "right": 10,
+      "wrong": 4,
+      "abstain": 262,
+      "missed": 6
+     },
+     "L1_in_nurse": {
+      "right": 15,
+      "wrong": 7,
+      "abstain": 254,
+      "missed": 2
+     },
+     "L2_in_farmer": {
+      "right": 10,
+      "wrong": 4,
+      "abstain": 262,
+      "missed": 6
+     },
+     "L2_in_nurse": {
+      "right": 15,
+      "wrong": 7,
+      "abstain": 254,
+      "missed": 2
+     },
+     "L3_in_farmer": {
+      "right": 2,
+      "wrong": 34,
+      "abstain": 240,
+      "missed": 14
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.3333333333333333
+      },
+      "nurse": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_in_farmer": {
+      "right": 9,
+      "wrong": 9,
+      "abstain": 258,
+      "missed": 5
+     },
+     "L1_in_nurse": {
+      "right": 19,
+      "wrong": 5,
+      "abstain": 252,
+      "missed": 3
+     },
+     "L2_in_farmer": {
+      "right": 9,
+      "wrong": 9,
+      "abstain": 258,
+      "missed": 5
+     },
+     "L2_in_nurse": {
+      "right": 19,
+      "wrong": 5,
+      "abstain": 252,
+      "missed": 3
+     },
+     "L3_in_farmer": {
+      "right": 3,
+      "wrong": 39,
+      "abstain": 234,
+      "missed": 11
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L4_in_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.333333333333334,
+       "target_out_degree": 1.1666666666666667
+      },
+      "nurse": {
+       "input_out_degree": 11.166666666666666,
+       "target_out_degree": 1.8333333333333333
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_in_farmer": {
+      "right": 13,
+      "wrong": 4,
+      "abstain": 259,
+      "missed": 3
+     },
+     "L1_in_nurse": {
+      "right": 5,
+      "wrong": 2,
+      "abstain": 269,
+      "missed": 2
+     },
+     "L2_in_farmer": {
+      "right": 13,
+      "wrong": 4,
+      "abstain": 259,
+      "missed": 3
+     },
+     "L2_in_nurse": {
+      "right": 5,
+      "wrong": 2,
+      "abstain": 269,
+      "missed": 2
+     },
+     "L3_in_farmer": {
+      "right": 2,
+      "wrong": 22,
+      "abstain": 252,
+      "missed": 14
+     },
+     "L3_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 7
+     },
+     "L4_in_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 7
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 10.666666666666666,
+       "target_out_degree": 1.3333333333333333
+      },
+      "nurse": {
+       "input_out_degree": 11.833333333333334,
+       "target_out_degree": 0.5833333333333334
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 677,
+    "bad": 0
+   },
+   "example": null
+  },
+  {
+   "situation": 8,
+   "type": "both",
+   "sit": {
+    "type": "both",
+    "target": "help",
+    "r1": "follow",
+    "d1": "forward",
+    "r2": "visit",
+    "d2": "forward",
+    "decoy": "train",
+    "kinds": [
+     "teacher",
+     "painter"
+    ],
+    "works": [
+     "teacher",
+     "painter"
+    ]
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": "x follow y, y visit z => x help z",
+   "contextual": {
+    "body": "x follow y, y visit z => x help z",
+    "planted": true,
+    "proposed": [
+     "all",
+     [
+      "x",
+      "painter"
+     ],
+     [
+      "x",
+      "teacher"
+     ],
+     [
+      "y",
+      "painter"
+     ],
+     [
+      "y",
+      "teacher"
+     ],
+     [
+      "z",
+      "painter"
+     ],
+     [
+      "z",
+      "teacher"
+     ]
+    ],
+    "excluded": [],
+    "table": [
+     {
+      "scope": "all",
+      "support": 224,
+      "counter": 112,
+      "lower": 0.6146281793664576,
+      "upper": 0.7149372609087179,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "painter"
+      ],
+      "support": 128,
+      "counter": 61,
+      "lower": 0.6076367981567362,
+      "upper": 0.739798864328566,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "x",
+       "teacher"
+      ],
+      "support": 96,
+      "counter": 51,
+      "lower": 0.5731022126814539,
+      "upper": 0.7252242577187805,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "painter"
+      ],
+      "support": 116,
+      "counter": 48,
+      "lower": 0.6335745765085699,
+      "upper": 0.7715696618565455,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "y",
+       "teacher"
+      ],
+      "support": 110,
+      "counter": 67,
+      "lower": 0.5481513337173403,
+      "upper": 0.6896260005311899,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "painter"
+      ],
+      "support": 106,
+      "counter": 55,
+      "lower": 0.5822026164929496,
+      "upper": 0.7271855699794543,
+      "proposed": true,
+      "excluded": false
+     },
+     {
+      "scope": [
+       "z",
+       "teacher"
+      ],
+      "support": 118,
+      "counter": 57,
+      "lower": 0.6017563557682073,
+      "upper": 0.7393278671085385,
+      "proposed": true,
+      "excluded": false
+     }
+    ]
+   },
+   "l3_kind": "painter",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_in_teacher": {
+      "right": 14,
+      "wrong": 8,
+      "abstain": 254,
+      "missed": 4
+     },
+     "L1_in_painter": {
+      "right": 12,
+      "wrong": 3,
+      "abstain": 261,
+      "missed": 4
+     },
+     "L2_in_teacher": {
+      "right": 14,
+      "wrong": 8,
+      "abstain": 254,
+      "missed": 4
+     },
+     "L2_in_painter": {
+      "right": 12,
+      "wrong": 3,
+      "abstain": 261,
+      "missed": 4
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L3_in_painter": {
+      "right": 2,
+      "wrong": 35,
+      "abstain": 239,
+      "missed": 14
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 12.166666666666666,
+       "target_out_degree": 1.5
+      },
+      "painter": {
+       "input_out_degree": 10.333333333333334,
+       "target_out_degree": 1.3333333333333333
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_in_teacher": {
+      "right": 8,
+      "wrong": 1,
+      "abstain": 267,
+      "missed": 3
+     },
+     "L1_in_painter": {
+      "right": 16,
+      "wrong": 9,
+      "abstain": 251,
+      "missed": 4
+     },
+     "L2_in_teacher": {
+      "right": 8,
+      "wrong": 1,
+      "abstain": 267,
+      "missed": 3
+     },
+     "L2_in_painter": {
+      "right": 16,
+      "wrong": 9,
+      "abstain": 251,
+      "missed": 4
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L3_in_painter": {
+      "right": 4,
+      "wrong": 30,
+      "abstain": 242,
+      "missed": 16
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 0.9166666666666666
+      },
+      "painter": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 1.6666666666666667
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_in_teacher": {
+      "right": 13,
+      "wrong": 5,
+      "abstain": 258,
+      "missed": 5
+     },
+     "L1_in_painter": {
+      "right": 18,
+      "wrong": 6,
+      "abstain": 252,
+      "missed": 4
+     },
+     "L2_in_teacher": {
+      "right": 13,
+      "wrong": 5,
+      "abstain": 258,
+      "missed": 5
+     },
+     "L2_in_painter": {
+      "right": 18,
+      "wrong": 6,
+      "abstain": 252,
+      "missed": 4
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L3_in_painter": {
+      "right": 2,
+      "wrong": 40,
+      "abstain": 234,
+      "missed": 20
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.5
+      },
+      "painter": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.8333333333333333
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_in_teacher": {
+      "right": 14,
+      "wrong": 8,
+      "abstain": 254,
+      "missed": 5
+     },
+     "L1_in_painter": {
+      "right": 11,
+      "wrong": 5,
+      "abstain": 260,
+      "missed": 3
+     },
+     "L2_in_teacher": {
+      "right": 14,
+      "wrong": 8,
+      "abstain": 254,
+      "missed": 5
+     },
+     "L2_in_painter": {
+      "right": 11,
+      "wrong": 5,
+      "abstain": 260,
+      "missed": 3
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L3_in_painter": {
+      "right": 1,
+      "wrong": 37,
+      "abstain": 238,
+      "missed": 13
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 1.5833333333333333
+      },
+      "painter": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.1666666666666667
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_in_teacher": {
+      "right": 15,
+      "wrong": 7,
+      "abstain": 254,
+      "missed": 2
+     },
+     "L1_in_painter": {
+      "right": 11,
+      "wrong": 2,
+      "abstain": 263,
+      "missed": 5
+     },
+     "L2_in_teacher": {
+      "right": 15,
+      "wrong": 7,
+      "abstain": 254,
+      "missed": 2
+     },
+     "L2_in_painter": {
+      "right": 11,
+      "wrong": 2,
+      "abstain": 263,
+      "missed": 5
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_in_painter": {
+      "right": 5,
+      "wrong": 30,
+      "abstain": 241,
+      "missed": 11
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.833333333333334,
+       "target_out_degree": 1.4166666666666667
+      },
+      "painter": {
+       "input_out_degree": 10.666666666666666,
+       "target_out_degree": 1.3333333333333333
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_in_teacher": {
+      "right": 10,
+      "wrong": 3,
+      "abstain": 263,
+      "missed": 5
+     },
+     "L1_in_painter": {
+      "right": 13,
+      "wrong": 6,
+      "abstain": 257,
+      "missed": 2
+     },
+     "L2_in_teacher": {
+      "right": 10,
+      "wrong": 3,
+      "abstain": 263,
+      "missed": 5
+     },
+     "L2_in_painter": {
+      "right": 13,
+      "wrong": 6,
+      "abstain": 257,
+      "missed": 2
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L3_in_painter": {
+      "right": 2,
+      "wrong": 30,
+      "abstain": 244,
+      "missed": 13
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.25
+      },
+      "painter": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 1.25
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_in_teacher": {
+      "right": 10,
+      "wrong": 6,
+      "abstain": 260,
+      "missed": 2
+     },
+     "L1_in_painter": {
+      "right": 14,
+      "wrong": 6,
+      "abstain": 256,
+      "missed": 5
+     },
+     "L2_in_teacher": {
+      "right": 10,
+      "wrong": 6,
+      "abstain": 260,
+      "missed": 2
+     },
+     "L2_in_painter": {
+      "right": 14,
+      "wrong": 6,
+      "abstain": 256,
+      "missed": 5
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 36,
+      "abstain": 240,
+      "missed": 19
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.833333333333334,
+       "target_out_degree": 1.0
+      },
+      "painter": {
+       "input_out_degree": 10.666666666666666,
+       "target_out_degree": 1.5833333333333333
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_in_teacher": {
+      "right": 10,
+      "wrong": 4,
+      "abstain": 262,
+      "missed": 6
+     },
+     "L1_in_painter": {
+      "right": 14,
+      "wrong": 5,
+      "abstain": 257,
+      "missed": 1
+     },
+     "L2_in_teacher": {
+      "right": 10,
+      "wrong": 4,
+      "abstain": 262,
+      "missed": 6
+     },
+     "L2_in_painter": {
+      "right": 14,
+      "wrong": 5,
+      "abstain": 257,
+      "missed": 1
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_in_painter": {
+      "right": 0,
+      "wrong": 33,
+      "abstain": 243,
+      "missed": 15
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 11.166666666666666,
+       "target_out_degree": 1.3333333333333333
+      },
+      "painter": {
+       "input_out_degree": 11.333333333333334,
+       "target_out_degree": 1.25
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_in_teacher": {
+      "right": 13,
+      "wrong": 2,
+      "abstain": 261,
+      "missed": 3
+     },
+     "L1_in_painter": {
+      "right": 16,
+      "wrong": 10,
+      "abstain": 250,
+      "missed": 6
+     },
+     "L2_in_teacher": {
+      "right": 13,
+      "wrong": 2,
+      "abstain": 261,
+      "missed": 3
+     },
+     "L2_in_painter": {
+      "right": 16,
+      "wrong": 10,
+      "abstain": 250,
+      "missed": 6
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_in_painter": {
+      "right": 5,
+      "wrong": 36,
+      "abstain": 235,
+      "missed": 17
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 9.666666666666666,
+       "target_out_degree": 1.3333333333333333
+      },
+      "painter": {
+       "input_out_degree": 12.833333333333334,
+       "target_out_degree": 1.8333333333333333
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_in_teacher": {
+      "right": 10,
+      "wrong": 2,
+      "abstain": 264,
+      "missed": 6
+     },
+     "L1_in_painter": {
+      "right": 20,
+      "wrong": 5,
+      "abstain": 251,
+      "missed": 3
+     },
+     "L2_in_teacher": {
+      "right": 10,
+      "wrong": 2,
+      "abstain": 264,
+      "missed": 6
+     },
+     "L2_in_painter": {
+      "right": 20,
+      "wrong": 5,
+      "abstain": 251,
+      "missed": 3
+     },
+     "L3_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_in_painter": {
+      "right": 6,
+      "wrong": 31,
+      "abstain": 239,
+      "missed": 17
+     },
+     "L4_in_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_in_painter": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 23
+     },
+     "comparability": {
+      "teacher": {
+       "input_out_degree": 10.583333333333334,
+       "target_out_degree": 1.3333333333333333
+      },
+      "painter": {
+       "input_out_degree": 11.916666666666666,
+       "target_out_degree": 1.9166666666666667
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 743,
+    "bad": 0
+   },
+   "example": null
+  },
+  {
+   "situation": 9,
+   "type": "neither",
+   "sit": {
+    "type": "neither",
+    "target": "help",
+    "r1": "invite",
+    "d1": "forward",
+    "r2": "admire",
+    "d2": "forward",
+    "decoy": "coach",
+    "kinds": [
+     "baker",
+     "nurse"
+    ],
+    "works": []
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": null,
+   "contextual": null,
+   "l3_kind": "nurse",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L1_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 10.416666666666666,
+       "target_out_degree": 1.4166666666666667
+      },
+      "nurse": {
+       "input_out_degree": 12.083333333333334,
+       "target_out_degree": 1.8333333333333333
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L1_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L2_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L3_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L4_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 11.416666666666666,
+       "target_out_degree": 1.5
+      },
+      "nurse": {
+       "input_out_degree": 11.083333333333334,
+       "target_out_degree": 1.8333333333333333
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L1_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 12.083333333333334,
+       "target_out_degree": 1.4166666666666667
+      },
+      "nurse": {
+       "input_out_degree": 10.416666666666666,
+       "target_out_degree": 1.75
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L1_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L2_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L3_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.0833333333333333
+      },
+      "nurse": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.1666666666666667
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L1_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L2_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L3_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 1.0833333333333333
+      },
+      "nurse": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L1_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 10.0,
+       "target_out_degree": 1.4166666666666667
+      },
+      "nurse": {
+       "input_out_degree": 12.5,
+       "target_out_degree": 2.0833333333333335
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L1_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L2_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L3_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L4_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 10.0,
+       "target_out_degree": 1.5833333333333333
+      },
+      "nurse": {
+       "input_out_degree": 12.5,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L1_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L2_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L3_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L4_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.5
+      },
+      "nurse": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L1_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L2_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 10.083333333333334,
+       "target_out_degree": 1.3333333333333333
+      },
+      "nurse": {
+       "input_out_degree": 12.416666666666666,
+       "target_out_degree": 1.0833333333333333
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L1_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L2_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L3_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_out_nurse": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 0.9166666666666666
+      },
+      "nurse": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 1.0
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 632,
+    "bad": 0
+   },
+   "example": null
+  },
+  {
+   "situation": 10,
+   "type": "neither",
+   "sit": {
+    "type": "neither",
+    "target": "follow",
+    "r1": "train",
+    "d1": "inverse",
+    "r2": "coach",
+    "d2": "inverse",
+    "decoy": "help",
+    "kinds": [
+     "baker",
+     "pilot"
+    ],
+    "works": []
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": null,
+   "contextual": null,
+   "l3_kind": "pilot",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L2_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 12.916666666666666,
+       "target_out_degree": 1.0833333333333333
+      },
+      "pilot": {
+       "input_out_degree": 9.583333333333334,
+       "target_out_degree": 1.0
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L2_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.25
+      },
+      "pilot": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 0.9166666666666666
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L2_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 2.0833333333333335
+      },
+      "pilot": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 1.8333333333333333
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L2_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 1.3333333333333333
+      },
+      "pilot": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 1.5
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L2_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 11.916666666666666,
+       "target_out_degree": 0.75
+      },
+      "pilot": {
+       "input_out_degree": 10.583333333333334,
+       "target_out_degree": 1.0
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 26
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 26
+     },
+     "L2_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 26
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 26
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 11.916666666666666,
+       "target_out_degree": 2.1666666666666665
+      },
+      "pilot": {
+       "input_out_degree": 10.583333333333334,
+       "target_out_degree": 0.6666666666666666
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L2_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 25
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 9
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 10.666666666666666,
+       "target_out_degree": 2.0833333333333335
+      },
+      "pilot": {
+       "input_out_degree": 11.833333333333334,
+       "target_out_degree": 0.75
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L2_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 10.833333333333334,
+       "target_out_degree": 1.3333333333333333
+      },
+      "pilot": {
+       "input_out_degree": 11.666666666666666,
+       "target_out_degree": 0.9166666666666666
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L2_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 13
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.0833333333333333
+      },
+      "pilot": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.75
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L1_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L2_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L2_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L3_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "L4_out_baker": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_pilot": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 10
+     },
+     "comparability": {
+      "baker": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 1.3333333333333333
+      },
+      "pilot": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 0.8333333333333334
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 608,
+    "bad": 0
+   },
+   "example": null
+  },
+  {
+   "situation": 11,
+   "type": "neither",
+   "sit": {
+    "type": "neither",
+    "target": "follow",
+    "r1": "invite",
+    "d1": "forward",
+    "r2": "visit",
+    "d2": "forward",
+    "decoy": "mentor",
+    "kinds": [
+     "farmer",
+     "teacher"
+    ],
+    "works": []
+   },
+   "reader_mismatch_dev": 0,
+   "global_body": null,
+   "contextual": null,
+   "l3_kind": "teacher",
+   "worlds": [
+    {
+     "world": 0,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 27
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 27
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 27
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 27
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 0.9166666666666666
+      },
+      "teacher": {
+       "input_out_degree": 11.25,
+       "target_out_degree": 2.25
+      }
+     }
+    },
+    {
+     "world": 1,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.416666666666666,
+       "target_out_degree": 1.3333333333333333
+      },
+      "teacher": {
+       "input_out_degree": 11.083333333333334,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 2,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 22
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 21
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.583333333333334,
+       "target_out_degree": 1.8333333333333333
+      },
+      "teacher": {
+       "input_out_degree": 10.916666666666666,
+       "target_out_degree": 1.75
+      }
+     }
+    },
+    {
+     "world": 3,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 8
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.083333333333334,
+       "target_out_degree": 1.1666666666666667
+      },
+      "teacher": {
+       "input_out_degree": 11.416666666666666,
+       "target_out_degree": 0.6666666666666666
+      }
+     }
+    },
+    {
+     "world": 4,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 18
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.166666666666666,
+       "target_out_degree": 1.5
+      },
+      "teacher": {
+       "input_out_degree": 11.333333333333334,
+       "target_out_degree": 1.3333333333333333
+      }
+     }
+    },
+    {
+     "world": 5,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 17
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.583333333333334,
+       "target_out_degree": 1.0
+      },
+      "teacher": {
+       "input_out_degree": 10.916666666666666,
+       "target_out_degree": 1.4166666666666667
+      }
+     }
+    },
+    {
+     "world": 6,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 20
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 10.583333333333334,
+       "target_out_degree": 1.6666666666666667
+      },
+      "teacher": {
+       "input_out_degree": 11.916666666666666,
+       "target_out_degree": 1.1666666666666667
+      }
+     }
+    },
+    {
+     "world": 7,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 15
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 16
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.25
+      },
+      "teacher": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 1.3333333333333333
+      }
+     }
+    },
+    {
+     "world": 8,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 14
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 19
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.75,
+       "target_out_degree": 1.1666666666666667
+      },
+      "teacher": {
+       "input_out_degree": 10.75,
+       "target_out_degree": 1.5833333333333333
+      }
+     }
+    },
+    {
+     "world": 9,
+     "L1_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L1_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L2_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L2_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L3_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L3_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "L4_out_farmer": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 12
+     },
+     "L4_out_teacher": {
+      "right": 0,
+      "wrong": 0,
+      "abstain": 276,
+      "missed": 11
+     },
+     "comparability": {
+      "farmer": {
+       "input_out_degree": 11.5,
+       "target_out_degree": 1.0
+      },
+      "teacher": {
+       "input_out_degree": 11.0,
+       "target_out_degree": 0.9166666666666666
+      }
+     }
+    }
+   ],
+   "k8": {
+    "checked": 620,
+    "bad": 0
+   },
+   "example": null
+  }
+ ],
+ "seconds": 42.5
+}
