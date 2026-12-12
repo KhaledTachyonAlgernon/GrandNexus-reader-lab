@@ -70,12 +70,59 @@ def verdict_support(items: list, goal: str) -> tuple:
     return v.answer, sorted({owner[sid] for sid in v.used if sid in owner})
 
 
+def path_idx(graph, a: str, b: str, depth: int = 3) -> list:
+    """Logbook 197: the graph retrieval shared by both memories. The item indices (edge property idx) on the paths of
+    at most `depth` links from a to b, in path order, deduplicated (Structured.path_graph_idx and Memory.path before
+    logbook 197, unchanged)."""
+    try:
+        paths = graph.find_paths(a, b, max_depth=depth)
+    except Exception:  # noqa: BLE001
+        return []
+    idx = []
+    for p in paths:
+        for x, y in zip(p, p[1:]):
+            for nb, eid, _t in graph.get_node_neighbors(x):
+                if nb == y:
+                    i = (getattr(graph.get_edge(eid), "properties", None) or {}).get("idx")
+                    if i is not None and i not in idx:
+                        idx.append(i)
+    return idx
+
+
+def reach_idx(graph, a: str, depth: int) -> list:
+    """Logbook 197: retrieval by reach, shared by both memories (Memory.reachable of logbook 120, unchanged): the
+    item indices on every outgoing link reachable from a, breadth first, at most `depth` links."""
+    seen, frontier, idx = {a}, [a], []
+    for _ in range(depth):
+        nxt = []
+        for x in frontier:
+            try:
+                nbs = graph.get_node_neighbors(x, direction="outgoing")
+            except Exception:  # noqa: BLE001  (NodeNotFoundError: a name never stored)
+                continue
+            for nb, eid, _t in nbs:
+                i = (getattr(graph.get_edge(eid), "properties", None) or {}).get("idx")
+                if i is not None and i not in idx:
+                    idx.append(i)
+                if nb not in seen:
+                    seen.add(nb)
+                    nxt.append(nb)
+        frontier = nxt
+    return idx
+
+
 class Structured:
     """The three structured pipelines, fed with the same extracted items."""
 
-    def __init__(self) -> None:
+    REACH_DEPTH = 6                                             # as Memory.REACH_DEPTH (logbook 120)
+
+    def __init__(self, reach: bool = False) -> None:
+        """reach (logbook 197, opt-in, off by default): an "is" question retrieves every item reachable from the person
+        in the graph (Memory's retrieval by reach, logbook 120) instead of the paths of at most 3 links to the name
+        asked. False: the retrieval of logbook 79-196, unchanged."""
         from grandnexus.graph.graph_engine import InMemoryGraphEngine
         from grandnexus.memory import semantic as S
+        self.reach = reach
         from grandnexus.memory.episodic import EpisodicMemory, EpisodicMemoryConfig
         self.S = S
         self.items: list = []                                   # every extracted item, by index
@@ -144,20 +191,9 @@ class Structured:
         return [self.items[i] for i in self.path_graph_idx(a, b)]
 
     def path_graph_idx(self, a: str, b: str) -> list:
-        """The indices of the items path_graph returns, in the same order (logbook 130)."""
-        try:
-            paths = self.graph.find_paths(a, b, max_depth=3)
-        except Exception:  # noqa: BLE001
-            return []
-        idx = []
-        for p in paths:
-            for x, y in zip(p, p[1:]):
-                for nb, eid, _t in self.graph.get_node_neighbors(x):
-                    if nb == y:
-                        i = (getattr(self.graph.get_edge(eid), "properties", None) or {}).get("idx")
-                        if i is not None and i not in idx:
-                            idx.append(i)
-        return idx
+        """The indices of the items path_graph returns, in the same order (logbook 130); shared retrieval (logbook 197),
+        by reach when the option is on."""
+        return reach_idx(self.graph, a, self.REACH_DEPTH) if self.reach else path_idx(self.graph, a, b)
 
     def path_semantic(self, a: str, b: str) -> list:
         parent, frontier = {a: None}, [a]
@@ -577,41 +613,14 @@ class Memory:
             return out
         if self.reach:
             return self.reachable(a)
-        try:
-            paths = self.graph.find_paths(a, b, max_depth=3)
-        except Exception:  # noqa: BLE001
-            return []
-        idx = []
-        for p in paths:
-            for x, y in zip(p, p[1:]):
-                for nb, eid, _t in self.graph.get_node_neighbors(x):
-                    if nb == y:
-                        i = (getattr(self.graph.get_edge(eid), "properties", None) or {}).get("idx")
-                        if i is not None and i not in idx:
-                            idx.append(i)
-        return [self.items[i] for i in idx]
+        return [self.items[i] for i in path_idx(self.graph, a, b)]          # shared retrieval (logbook 197)
 
     REACH_DEPTH = 6
 
     def reachable(self, a: str) -> list:
-        """The statements on every outgoing link reachable from a, breadth first, through the graph engine (logbook 120)."""
-        seen, frontier, idx = {a}, [a], []
-        for _ in range(self.REACH_DEPTH):
-            nxt = []
-            for x in frontier:
-                try:
-                    nbs = self.graph.get_node_neighbors(x, direction="outgoing")
-                except Exception:  # noqa: BLE001  (NodeNotFoundError: a name never stored)
-                    continue
-                for nb, eid, _t in nbs:
-                    i = (getattr(self.graph.get_edge(eid), "properties", None) or {}).get("idx")
-                    if i is not None and i not in idx:
-                        idx.append(i)
-                    if nb not in seen:
-                        seen.add(nb)
-                        nxt.append(nb)
-            frontier = nxt
-        return list(dict.fromkeys(self.items[i] for i in idx))
+        """The statements on every outgoing link reachable from a, breadth first, through the graph engine (logbook 120);
+        shared retrieval (logbook 197)."""
+        return list(dict.fromkeys(self.items[i] for i in reach_idx(self.graph, a, self.REACH_DEPTH)))
 
     def residence(self, goal: str, subject: str, trivial: bool) -> list:
         if trivial:

@@ -108,6 +108,7 @@ class LivingMemory:
         self.reader, self.ontology, self.question_note, self.repair = reader, ontology, question_note, repair
         self.corrections = False                # logbook 154: retroactive corrections on the LLM reader (sandbox, opt-in)
         self.revision = False                   # logbook 189: hypotheses revised by epoch (sandbox, opt-in)
+        self.grammar_reach = False              # logbook 197: grammar reader retrieves by reach (opt-in, default undecided)
         self.reset()
 
     # ---- state
@@ -128,6 +129,7 @@ class LivingMemory:
     def lab(self) -> Structured:
         if self._lab is None:
             self._lab = Structured()
+        self._lab.reach = self.grammar_reach      # logbook 197: the option applies from the next question on
         return self._lab
 
     @property

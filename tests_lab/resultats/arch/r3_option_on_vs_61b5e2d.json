@@ -1,0 +1,50 @@
+{
+ "ref": "61b5e2d",
+ "candidate": "WORKTREE",
+ "grammar_reach": true,
+ "head": "c2a765b3fabae1bc5292f65c73ec7aa2e2459e8a",
+ "mismatch": {},
+ "allowed": {
+  "A .q.n": {
+   "count": 2773,
+   "first": "A_s11_w0 step 9",
+   "paths": 6
+  },
+  "B .pre.n": {
+   "count": 2304,
+   "first": "B_p0.1_s11_w0_rev0 step 0",
+   "paths": 24
+  },
+  "E4 .q.n": {
+   "count": 4,
+   "first": "E4_hypotheses_grammar step 12",
+   "paths": 1
+  },
+  "E5 .q.n": {
+   "count": 2,
+   "first": "E5_lemma_grammar step 0",
+   "paths": 1
+  },
+  "F .q.n": {
+   "count": 44,
+   "first": "F_chain2_neg_grammar step 0",
+   "paths": 8
+  },
+  "F .q.a": {
+   "count": 4,
+   "first": "F_chain4_neg_grammar step 3",
+   "paths": 4
+  },
+  "F .q.miss": {
+   "count": 4,
+   "first": "F_chain4_neg_grammar step 3",
+   "paths": 4
+  },
+  "F .q.sup": {
+   "count": 4,
+   "first": "F_chain4_neg_grammar step 3",
+   "paths": 4
+  }
+ },
+ "paths_final_answers_differ": 4
+}
