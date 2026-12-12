@@ -67,6 +67,7 @@ _EXPERIMENTAL_NOTES = {
     "grandnexus.memory.semantic_v2": "variant of semantic, not loaded by any profile",
     "grandnexus.memory.working_v2": "variant of working, not loaded by any profile",
     "grandnexus.memory.memory_manager": "not loaded by any profile",
+    "grandnexus.memory.path_mining": "typed two-relation path mining, sandbox (logbook 199-200), not loaded by any profile",
     "grandnexus.cognition.perception.filters.attention_filter": "not loaded by any profile",
     "grandnexus.cognition.perception.filters.attention_filter_v2": "variant of attention_filter, not loaded by any profile",
 }
