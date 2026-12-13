@@ -1,0 +1,2699 @@
+{
+ "verdict": {
+  "pooled": {
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 2684,
+    "net": 0
+   },
+   "S1": {
+    "right": 256,
+    "wrong": 183,
+    "abstain": 2245,
+    "net": 73
+   },
+   "F2": {
+    "right": 649,
+    "wrong": 426,
+    "abstain": 1609,
+    "net": 223
+   },
+   "D2": {
+    "right": 660,
+    "wrong": 573,
+    "abstain": 1451,
+    "net": 87
+   },
+   "RR": {
+    "right": 590.85,
+    "wrong": 287.84,
+    "abstain": 1805.32,
+    "net": 303.01
+   }
+  },
+  "C0": {
+   "choice_can_change": 12,
+   "of": 16,
+   "D2_differs_from_F2": 5
+  },
+  "W1": {
+   "won": 7,
+   "tied": 8,
+   "lost": 1,
+   "p": 0.0703,
+   "gain": 150,
+   "pass": true
+  },
+  "W2": {
+   "won": 0,
+   "tied": 14,
+   "lost": 2,
+   "p": 0.5,
+   "gain": -136,
+   "pass": false
+  },
+  "W3": {
+   "F2_vs_RR": {
+    "won": 10,
+    "tied": 1,
+    "lost": 5,
+    "p": 0.3018
+   },
+   "D2_vs_RR": {
+    "won": 10,
+    "tied": 1,
+    "lost": 5,
+    "p": 0.3018
+   }
+  },
+  "W4": {
+   "unknown_equals_S1": 16,
+   "of": 16,
+   "pass": true
+  },
+  "W5": {
+   "checked": 10378,
+   "bad": 0,
+   "pass": true
+  },
+  "orientation": {
+   "F2": {
+    "good kept": 12,
+    "aggravated": 2,
+    "corrected": 1,
+    "still misleading, lighter": 1
+   },
+   "D2": {
+    "good kept": 12,
+    "aggravated": 4
+   },
+   "RR_expected_situations": {
+    "good kept": 12.14,
+    "good turned misleading": 0.66,
+    "aggravated": 0.54,
+    "still misleading, lighter": 1.79,
+    "corrected": 0.88
+   }
+  },
+  "first_orientation": {
+   "true": 12,
+   "other": 4,
+   "tie": 0
+  }
+ },
+ "situations": [
+  {
+   "situation": 0,
+   "type": "conf_source",
+   "rule": "x coach y, z mentor y => x follow z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.7831,
+   "candidates": 17,
+   "q1": [
+    "carol",
+    "sam"
+   ],
+   "a1": "no",
+   "w1": {
+    "source (B: painter)": 0.7742943443391312,
+    "intermediate (B: painter)": 0.22570565566086861
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "erin",
+     "carol"
+    ],
+    [
+     "paula",
+     "rita"
+    ],
+    [
+     "paula",
+     "uma"
+    ],
+    [
+     "paula",
+     "zack"
+    ],
+    [
+     "yara",
+     "carol"
+    ],
+    [
+     "yara",
+     "dave"
+    ],
+    [
+     "yara",
+     "heidi"
+    ],
+    [
+     "yara",
+     "quinn"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "karl",
+     "bob"
+    ],
+    [
+     "karl",
+     "dave"
+    ],
+    [
+     "karl",
+     "zack"
+    ],
+    [
+     "laura",
+     "sam"
+    ],
+    [
+     "nina",
+     "alice"
+    ],
+    [
+     "nina",
+     "bob"
+    ],
+    [
+     "tina",
+     "grace"
+    ],
+    [
+     "uma",
+     "wendy"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 148,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 148,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "erin",
+     "carol"
+    ],
+    "a2": "yes",
+    "weights": {
+     "source (B: painter)": 0.9614508498335378,
+     "intermediate (B: painter)": 0.03854915016646224
+    },
+    "score": {
+     "right": 48,
+     "wrong": 18,
+     "abstain": 82,
+     "net": 30
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "karl",
+     "bob"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.921683291987883,
+     "intermediate (B: painter)": 0.07831670801211701
+    },
+    "score": {
+     "right": 48,
+     "wrong": 18,
+     "abstain": 82,
+     "net": 30
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 32.40441176470583,
+    "wrong": 13.56617647058826,
+    "abstain": 102.02941176470603,
+    "net": 18.83823529411763
+   },
+   "RR_orientation": {
+    "good kept": 0.728,
+    "good turned misleading": 0.147,
+    "aggravated": 0.022,
+    "still misleading, lighter": 0.066,
+    "corrected": 0.037
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 670,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 1,
+   "type": "conf_source",
+   "rule": "y mentor x, z train y => x coach z [bearer x, attribute B: swimmer admitted, painter excluded]",
+   "true_bearer": "source (B: swimmer)",
+   "threshold": 0.8737,
+   "candidates": 25,
+   "q1": [
+    "alice",
+    "ivan"
+   ],
+   "a1": "yes",
+   "w1": {
+    "source (B: swimmer)": 0.8725111832295412,
+    "intermediate (B: swimmer)": 0.12748881677045873
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "nina",
+     "grace"
+    ],
+    [
+     "nina",
+     "oscar"
+    ],
+    [
+     "nina",
+     "quinn"
+    ],
+    [
+     "nina",
+     "xavier"
+    ],
+    [
+     "rita",
+     "nina"
+    ],
+    [
+     "rita",
+     "victor"
+    ],
+    [
+     "rita",
+     "xavier"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "alice",
+     "judy"
+    ],
+    [
+     "carol",
+     "sam"
+    ],
+    [
+     "dave",
+     "heidi"
+    ],
+    [
+     "dave",
+     "sam"
+    ],
+    [
+     "judy",
+     "erin"
+    ],
+    [
+     "judy",
+     "heidi"
+    ],
+    [
+     "judy",
+     "sam"
+    ],
+    [
+     "paula",
+     "alice"
+    ],
+    [
+     "paula",
+     "erin"
+    ],
+    [
+     "paula",
+     "grace"
+    ],
+    [
+     "paula",
+     "yara"
+    ],
+    [
+     "paula",
+     "zack"
+    ],
+    [
+     "xavier",
+     "dave"
+    ],
+    [
+     "xavier",
+     "ivan"
+    ],
+    [
+     "xavier",
+     "judy"
+    ],
+    [
+     "xavier",
+     "nina"
+    ],
+    [
+     "xavier",
+     "paula"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 212,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 212,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "nina",
+     "grace"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: swimmer)": 0.9496082998094431,
+     "intermediate (B: swimmer)": 0.050391700190556846
+    },
+    "score": {
+     "right": 57,
+     "wrong": 24,
+     "abstain": 131,
+     "net": 33
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "nina",
+     "grace"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: swimmer)": 0.9496082998094431,
+     "intermediate (B: swimmer)": 0.050391700190556846
+    },
+    "score": {
+     "right": 57,
+     "wrong": 24,
+     "abstain": 131,
+     "net": 33
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 27.986666666666743,
+    "wrong": 20.959999999999937,
+    "abstain": 163.05333333333348,
+    "net": 7.026666666666686
+   },
+   "RR_orientation": {
+    "good kept": 0.63,
+    "aggravated": 0.093,
+    "corrected": 0.147,
+    "still misleading, lighter": 0.12,
+    "good turned misleading": 0.01
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 645,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 2,
+   "type": "conf_source",
+   "rule": "y admire x, y coach z => x mentor z [bearer x, attribute A: baker admitted, pilot excluded]",
+   "true_bearer": "source (A: baker)",
+   "threshold": 0.7517,
+   "candidates": 24,
+   "q1": [
+    "alice",
+    "carol"
+   ],
+   "a1": "yes",
+   "w1": {
+    "source (A: baker)": 0.13874400166910075,
+    "intermediate (A: baker)": 0.8612559983308993
+   },
+   "first_orientation": "other",
+   "best_q2_if_yes": [
+    [
+     "carol",
+     "uma"
+    ],
+    [
+     "grace",
+     "erin"
+    ],
+    [
+     "grace",
+     "laura"
+    ],
+    [
+     "judy",
+     "grace"
+    ],
+    [
+     "judy",
+     "mike"
+    ],
+    [
+     "nina",
+     "ivan"
+    ],
+    [
+     "nina",
+     "uma"
+    ],
+    [
+     "wendy",
+     "alice"
+    ],
+    [
+     "wendy",
+     "ivan"
+    ],
+    [
+     "wendy",
+     "nina"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "alice",
+     "erin"
+    ],
+    [
+     "alice",
+     "victor"
+    ],
+    [
+     "dave",
+     "rita"
+    ],
+    [
+     "dave",
+     "uma"
+    ],
+    [
+     "erin",
+     "laura"
+    ],
+    [
+     "erin",
+     "xavier"
+    ],
+    [
+     "karl",
+     "carol"
+    ],
+    [
+     "karl",
+     "erin"
+    ],
+    [
+     "karl",
+     "ivan"
+    ],
+    [
+     "karl",
+     "victor"
+    ],
+    [
+     "quinn",
+     "laura"
+    ],
+    [
+     "quinn",
+     "rita"
+    ],
+    [
+     "quinn",
+     "uma"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 178,
+    "net": 0
+   },
+   "S1": {
+    "right": 10,
+    "wrong": 83,
+    "abstain": 85,
+    "net": -73
+   },
+   "F2": {
+    "q2": [
+     "carol",
+     "uma"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: baker)": 0.042536327608982814,
+     "intermediate (A: baker)": 0.9574636723910173
+    },
+    "score": {
+     "right": 10,
+     "wrong": 83,
+     "abstain": 85,
+     "net": -73
+    },
+    "orientation": "aggravated"
+   },
+   "D2": {
+    "q2": [
+     "carol",
+     "uma"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: baker)": 0.042536327608982814,
+     "intermediate (A: baker)": 0.9574636723910173
+    },
+    "score": {
+     "right": 10,
+     "wrong": 83,
+     "abstain": 85,
+     "net": -73
+    },
+    "orientation": "aggravated"
+   },
+   "RR": {
+    "right": 36.916666666666615,
+    "wrong": 19.115942028985557,
+    "abstain": 121.9673913043475,
+    "net": 17.800724637681192
+   },
+   "RR_orientation": {
+    "aggravated": 0.036,
+    "still misleading, lighter": 0.199,
+    "good kept": 0.692,
+    "good turned misleading": 0.033,
+    "corrected": 0.04
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 655,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 3,
+   "type": "conf_source",
+   "rule": "x advise y, y coach z => x call z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "true_bearer": "source (A: pilot)",
+   "threshold": 0.8612,
+   "candidates": 27,
+   "q1": [
+    "alice",
+    "grace"
+   ],
+   "a1": "yes",
+   "w1": {
+    "source (A: pilot)": 0.900694547066647,
+    "intermediate (A: pilot)": 0.09930545293335304
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "erin",
+     "bob"
+    ],
+    [
+     "erin",
+     "grace"
+    ],
+    [
+     "erin",
+     "judy"
+    ],
+    [
+     "erin",
+     "karl"
+    ],
+    [
+     "erin",
+     "laura"
+    ],
+    [
+     "erin",
+     "tina"
+    ],
+    [
+     "laura",
+     "oscar"
+    ],
+    [
+     "laura",
+     "tina"
+    ],
+    [
+     "laura",
+     "victor"
+    ],
+    [
+     "quinn",
+     "bob"
+    ],
+    [
+     "quinn",
+     "heidi"
+    ],
+    [
+     "uma",
+     "bob"
+    ],
+    [
+     "uma",
+     "heidi"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "alice",
+     "ivan"
+    ],
+    [
+     "alice",
+     "karl"
+    ],
+    [
+     "alice",
+     "laura"
+    ],
+    [
+     "alice",
+     "oscar"
+    ],
+    [
+     "alice",
+     "quinn"
+    ],
+    [
+     "alice",
+     "xavier"
+    ],
+    [
+     "alice",
+     "yara"
+    ],
+    [
+     "heidi",
+     "laura"
+    ],
+    [
+     "heidi",
+     "yara"
+    ],
+    [
+     "rita",
+     "oscar"
+    ],
+    [
+     "xavier",
+     "alice"
+    ],
+    [
+     "xavier",
+     "yara"
+    ],
+    [
+     "xavier",
+     "zack"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 177,
+    "net": 0
+   },
+   "S1": {
+    "right": 65,
+    "wrong": 26,
+    "abstain": 86,
+    "net": 39
+   },
+   "F2": {
+    "q2": [
+     "erin",
+     "bob"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: pilot)": 0.9637420899606636,
+     "intermediate (A: pilot)": 0.036257910039336406
+    },
+    "score": {
+     "right": 65,
+     "wrong": 26,
+     "abstain": 86,
+     "net": 39
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "erin",
+     "bob"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: pilot)": 0.9637420899606636,
+     "intermediate (A: pilot)": 0.036257910039336406
+    },
+    "score": {
+     "right": 65,
+     "wrong": 26,
+     "abstain": 86,
+     "net": 39
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 47.005698005698,
+    "wrong": 20.056980056980027,
+    "abstain": 109.93732193732205,
+    "net": 26.94871794871786
+   },
+   "RR_orientation": {
+    "good kept": 0.846,
+    "still misleading, lighter": 0.094,
+    "aggravated": 0.017,
+    "corrected": 0.02,
+    "good turned misleading": 0.023
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 671,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 4,
+   "type": "conf_intermediate",
+   "rule": "y mentor x, z follow y => x train z [bearer x, attribute B: swimmer admitted, painter excluded]",
+   "true_bearer": "intermediate (B: swimmer)",
+   "threshold": 0.7869,
+   "candidates": 17,
+   "q1": [
+    "rita",
+    "bob"
+   ],
+   "a1": "yes",
+   "w1": {
+    "source (B: swimmer)": 0.1707556427870461,
+    "intermediate (B: swimmer)": 0.8292443572129539
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "carol",
+     "karl"
+    ],
+    [
+     "carol",
+     "nina"
+    ],
+    [
+     "carol",
+     "rita"
+    ],
+    [
+     "grace",
+     "nina"
+    ],
+    [
+     "karl",
+     "carol"
+    ],
+    [
+     "karl",
+     "frank"
+    ],
+    [
+     "karl",
+     "laura"
+    ],
+    [
+     "karl",
+     "sam"
+    ],
+    [
+     "karl",
+     "uma"
+    ],
+    [
+     "tina",
+     "rita"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "rita",
+     "karl"
+    ],
+    [
+     "rita",
+     "sam"
+    ],
+    [
+     "rita",
+     "tina"
+    ],
+    [
+     "uma",
+     "tina"
+    ],
+    [
+     "zack",
+     "alice"
+    ],
+    [
+     "zack",
+     "quinn"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 160,
+    "net": 0
+   },
+   "S1": {
+    "right": 67,
+    "wrong": 23,
+    "abstain": 70,
+    "net": 44
+   },
+   "F2": {
+    "q2": [
+     "carol",
+     "karl"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: swimmer)": 0.06296135475466783,
+     "intermediate (B: swimmer)": 0.9370386452453322
+    },
+    "score": {
+     "right": 67,
+     "wrong": 23,
+     "abstain": 70,
+     "net": 44
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "carol",
+     "karl"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: swimmer)": 0.06296135475466783,
+     "intermediate (B: swimmer)": 0.9370386452453322
+    },
+    "score": {
+     "right": 67,
+     "wrong": 23,
+     "abstain": 70,
+     "net": 44
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 51.76470588235291,
+    "wrong": 18.235294117647072,
+    "abstain": 90.00000000000007,
+    "net": 33.52941176470591
+   },
+   "RR_orientation": {
+    "good kept": 0.772,
+    "good turned misleading": 0.103,
+    "aggravated": 0.007,
+    "still misleading, lighter": 0.118
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 646,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 5,
+   "type": "conf_intermediate",
+   "rule": "x advise y, y coach z => x admire z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "intermediate (B: painter)",
+   "threshold": 0.8866,
+   "candidates": 14,
+   "q1": [
+    "ivan",
+    "heidi"
+   ],
+   "a1": "yes",
+   "w1": {
+    "source (B: painter)": 0.8606507557032295,
+    "intermediate (B: painter)": 0.13934924429677054
+   },
+   "first_orientation": "other",
+   "best_q2_if_yes": [
+    [
+     "laura",
+     "mike"
+    ],
+    [
+     "laura",
+     "paula"
+    ],
+    [
+     "paula",
+     "mike"
+    ],
+    [
+     "yara",
+     "dave"
+    ],
+    [
+     "yara",
+     "heidi"
+    ],
+    [
+     "yara",
+     "laura"
+    ],
+    [
+     "zack",
+     "uma"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "laura",
+     "mike"
+    ],
+    [
+     "laura",
+     "paula"
+    ],
+    [
+     "paula",
+     "mike"
+    ],
+    [
+     "yara",
+     "dave"
+    ],
+    [
+     "yara",
+     "heidi"
+    ],
+    [
+     "yara",
+     "laura"
+    ],
+    [
+     "zack",
+     "uma"
+    ]
+   ],
+   "can_change": false,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 155,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 155,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "laura",
+     "mike"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.9423927630597941,
+     "intermediate (B: painter)": 0.057607236940205774
+    },
+    "score": {
+     "right": 4,
+     "wrong": 74,
+     "abstain": 77,
+     "net": -70
+    },
+    "orientation": "aggravated"
+   },
+   "D2": {
+    "q2": [
+     "laura",
+     "mike"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.9423927630597941,
+     "intermediate (B: painter)": 0.057607236940205774
+    },
+    "score": {
+     "right": 4,
+     "wrong": 74,
+     "abstain": 77,
+     "net": -70
+    },
+    "orientation": "aggravated"
+   },
+   "RR": {
+    "right": 20.989010989010996,
+    "wrong": 12.912087912087895,
+    "abstain": 121.09890109890105,
+    "net": 8.076923076923075
+   },
+   "RR_orientation": {
+    "still misleading, lighter": 0.209,
+    "aggravated": 0.066,
+    "good kept": 0.571,
+    "good turned misleading": 0.044,
+    "corrected": 0.11
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 627,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 6,
+   "type": "conf_intermediate",
+   "rule": "x admire y, y help z => x advise z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "intermediate (B: painter)",
+   "threshold": 0.8753,
+   "candidates": 20,
+   "q1": [
+    "dave",
+    "uma"
+   ],
+   "a1": "yes",
+   "w1": {
+    "source (B: painter)": 0.15070722243084242,
+    "intermediate (B: painter)": 0.8492927775691576
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "paula",
+     "alice"
+    ],
+    [
+     "paula",
+     "laura"
+    ],
+    [
+     "paula",
+     "uma"
+    ],
+    [
+     "quinn",
+     "victor"
+    ],
+    [
+     "wendy",
+     "victor"
+    ],
+    [
+     "wendy",
+     "xavier"
+    ],
+    [
+     "xavier",
+     "sam"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "grace",
+     "yara"
+    ],
+    [
+     "heidi",
+     "erin"
+    ],
+    [
+     "heidi",
+     "karl"
+    ],
+    [
+     "heidi",
+     "mike"
+    ],
+    [
+     "heidi",
+     "uma"
+    ],
+    [
+     "ivan",
+     "erin"
+    ],
+    [
+     "ivan",
+     "karl"
+    ],
+    [
+     "ivan",
+     "mike"
+    ],
+    [
+     "mike",
+     "erin"
+    ],
+    [
+     "mike",
+     "karl"
+    ],
+    [
+     "nina",
+     "yara"
+    ],
+    [
+     "victor",
+     "uma"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 178,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 178,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "paula",
+     "alice"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.0625489888697288,
+     "intermediate (B: painter)": 0.9374510111302712
+    },
+    "score": {
+     "right": 64,
+     "wrong": 31,
+     "abstain": 83,
+     "net": 33
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "paula",
+     "alice"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.0625489888697288,
+     "intermediate (B: painter)": 0.9374510111302712
+    },
+    "score": {
+     "right": 64,
+     "wrong": 31,
+     "abstain": 83,
+     "net": 33
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 51.584210526315886,
+    "wrong": 25.35263157894734,
+    "abstain": 101.0631578947366,
+    "net": 26.231578947368355
+   },
+   "RR_orientation": {
+    "good kept": 0.889,
+    "corrected": 0.068,
+    "aggravated": 0.005,
+    "good turned misleading": 0.005,
+    "still misleading, lighter": 0.032
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 670,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 7,
+   "type": "conf_intermediate",
+   "rule": "y advise x, y help z => x visit z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "true_bearer": "intermediate (A: pilot)",
+   "threshold": 0.8281,
+   "candidates": 22,
+   "q1": [
+    "grace",
+    "uma"
+   ],
+   "a1": "no",
+   "w1": {
+    "source (A: pilot)": 0.7481367257774351,
+    "intermediate (A: pilot)": 0.25186327422256494
+   },
+   "first_orientation": "other",
+   "best_q2_if_yes": [
+    [
+     "dave",
+     "rita"
+    ],
+    [
+     "dave",
+     "xavier"
+    ],
+    [
+     "erin",
+     "judy"
+    ],
+    [
+     "erin",
+     "karl"
+    ],
+    [
+     "erin",
+     "rita"
+    ],
+    [
+     "erin",
+     "xavier"
+    ],
+    [
+     "victor",
+     "judy"
+    ],
+    [
+     "victor",
+     "karl"
+    ],
+    [
+     "zack",
+     "karl"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "mike",
+     "nina"
+    ],
+    [
+     "nina",
+     "laura"
+    ],
+    [
+     "nina",
+     "paula"
+    ],
+    [
+     "nina",
+     "uma"
+    ],
+    [
+     "nina",
+     "yara"
+    ],
+    [
+     "oscar",
+     "uma"
+    ],
+    [
+     "tina",
+     "quinn"
+    ],
+    [
+     "wendy",
+     "uma"
+    ],
+    [
+     "xavier",
+     "laura"
+    ],
+    [
+     "xavier",
+     "quinn"
+    ],
+    [
+     "xavier",
+     "sam"
+    ],
+    [
+     "xavier",
+     "wendy"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 164,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 164,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "dave",
+     "rita"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: pilot)": 0.5,
+     "intermediate (A: pilot)": 0.5000000000000001
+    },
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 164,
+     "net": 0
+    },
+    "orientation": "corrected"
+   },
+   "D2": {
+    "q2": [
+     "mike",
+     "nina"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: pilot)": 0.898201470990864,
+     "intermediate (A: pilot)": 0.10179852900913593
+    },
+    "score": {
+     "right": 4,
+     "wrong": 73,
+     "abstain": 87,
+     "net": -69
+    },
+    "orientation": "aggravated"
+   },
+   "RR": {
+    "right": 30.909090909090985,
+    "wrong": 19.285714285714274,
+    "abstain": 113.80519480519463,
+    "net": 11.623376623376624
+   },
+   "RR_orientation": {
+    "good kept": 0.667,
+    "good turned misleading": 0.022,
+    "aggravated": 0.065,
+    "still misleading, lighter": 0.048,
+    "corrected": 0.199
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 626,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 0,
+   "type": "conf_source",
+   "rule": "y mentor x, z help y => x follow z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "true_bearer": "source (A: pilot)",
+   "threshold": 0.8725,
+   "candidates": 17,
+   "q1": [
+    "bob",
+    "alice"
+   ],
+   "a1": "no",
+   "w1": {
+    "source (A: pilot)": 0.7197898423817863,
+    "intermediate (A: pilot)": 0.2802101576182137
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "grace",
+     "victor"
+    ],
+    [
+     "grace",
+     "wendy"
+    ],
+    [
+     "heidi",
+     "ivan"
+    ],
+    [
+     "heidi",
+     "karl"
+    ],
+    [
+     "judy",
+     "ivan"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "grace",
+     "victor"
+    ],
+    [
+     "grace",
+     "wendy"
+    ],
+    [
+     "heidi",
+     "ivan"
+    ],
+    [
+     "heidi",
+     "karl"
+    ],
+    [
+     "judy",
+     "ivan"
+    ]
+   ],
+   "can_change": false,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 169,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 169,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "grace",
+     "victor"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: pilot)": 0.5,
+     "intermediate (A: pilot)": 0.5
+    },
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 169,
+     "net": 0
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "grace",
+     "victor"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: pilot)": 0.5,
+     "intermediate (A: pilot)": 0.5
+    },
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 169,
+     "net": 0
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 9.316176470588236,
+    "wrong": 7.51470588235294,
+    "abstain": 152.16911764705912,
+    "net": 1.8014705882352928
+   },
+   "RR_orientation": {
+    "good kept": 0.574,
+    "good turned misleading": 0.066,
+    "still misleading, lighter": 0.265,
+    "aggravated": 0.074,
+    "corrected": 0.022
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 672,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 1,
+   "type": "conf_source",
+   "rule": "y visit x, z admire y => x invite z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.8861,
+   "candidates": 18,
+   "q1": [
+    "grace",
+    "carol"
+   ],
+   "a1": "no",
+   "w1": {
+    "source (B: painter)": 0.7252226643926473,
+    "intermediate (B: painter)": 0.2747773356073527
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "judy",
+     "frank"
+    ],
+    [
+     "judy",
+     "ivan"
+    ],
+    [
+     "judy",
+     "nina"
+    ],
+    [
+     "judy",
+     "zack"
+    ],
+    [
+     "victor",
+     "carol"
+    ],
+    [
+     "xavier",
+     "carol"
+    ],
+    [
+     "xavier",
+     "quinn"
+    ],
+    [
+     "yara",
+     "carol"
+    ],
+    [
+     "yara",
+     "quinn"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "judy",
+     "frank"
+    ],
+    [
+     "judy",
+     "ivan"
+    ],
+    [
+     "judy",
+     "nina"
+    ],
+    [
+     "judy",
+     "zack"
+    ],
+    [
+     "victor",
+     "carol"
+    ],
+    [
+     "xavier",
+     "carol"
+    ],
+    [
+     "xavier",
+     "quinn"
+    ],
+    [
+     "yara",
+     "carol"
+    ],
+    [
+     "yara",
+     "quinn"
+    ]
+   ],
+   "can_change": false,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 183,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 183,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "judy",
+     "frank"
+    ],
+    "a2": "yes",
+    "weights": {
+     "source (B: painter)": 0.9406748238783834,
+     "intermediate (B: painter)": 0.05932517612161663
+    },
+    "score": {
+     "right": 56,
+     "wrong": 25,
+     "abstain": 102,
+     "net": 31
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "judy",
+     "frank"
+    ],
+    "a2": "yes",
+    "weights": {
+     "source (B: painter)": 0.9406748238783834,
+     "intermediate (B: painter)": 0.05932517612161663
+    },
+    "score": {
+     "right": 56,
+     "wrong": 25,
+     "abstain": 102,
+     "net": 31
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 30.882352941176425,
+    "wrong": 15.588235294117627,
+    "abstain": 136.52941176470608,
+    "net": 15.294117647058803
+   },
+   "RR_orientation": {
+    "good kept": 0.739,
+    "good turned misleading": 0.078,
+    "corrected": 0.085,
+    "aggravated": 0.02,
+    "still misleading, lighter": 0.078
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 651,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 2,
+   "type": "conf_source",
+   "rule": "x invite y, y coach z => x admire z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.8811,
+   "candidates": 18,
+   "q1": [
+    "alice",
+    "grace"
+   ],
+   "a1": "no",
+   "w1": {
+    "source (B: painter)": 0.7415005861664713,
+    "intermediate (B: painter)": 0.2584994138335287
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "sam",
+     "quinn"
+    ],
+    [
+     "sam",
+     "xavier"
+    ],
+    [
+     "tina",
+     "wendy"
+    ],
+    [
+     "uma",
+     "ivan"
+    ],
+    [
+     "uma",
+     "quinn"
+    ],
+    [
+     "uma",
+     "sam"
+    ],
+    [
+     "uma",
+     "wendy"
+    ],
+    [
+     "victor",
+     "rita"
+    ],
+    [
+     "wendy",
+     "grace"
+    ],
+    [
+     "wendy",
+     "sam"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "alice",
+     "nina"
+    ],
+    [
+     "alice",
+     "quinn"
+    ],
+    [
+     "ivan",
+     "zack"
+    ],
+    [
+     "karl",
+     "wendy"
+    ],
+    [
+     "karl",
+     "zack"
+    ],
+    [
+     "laura",
+     "tina"
+    ],
+    [
+     "rita",
+     "tina"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 132,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 132,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "sam",
+     "quinn"
+    ],
+    "a2": "yes",
+    "weights": {
+     "source (B: painter)": 0.9692482915717541,
+     "intermediate (B: painter)": 0.030751708428246014
+    },
+    "score": {
+     "right": 45,
+     "wrong": 17,
+     "abstain": 70,
+     "net": 28
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "alice",
+     "nina"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.8916362902893288,
+     "intermediate (B: painter)": 0.10836370971067127
+    },
+    "score": {
+     "right": 45,
+     "wrong": 17,
+     "abstain": 70,
+     "net": 28
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 40.00000000000003,
+    "wrong": 15.111111111111073,
+    "abstain": 76.88888888888889,
+    "net": 24.888888888888832
+   },
+   "RR_orientation": {
+    "good kept": 0.889,
+    "good turned misleading": 0.033,
+    "still misleading, lighter": 0.078
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 614,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 3,
+   "type": "conf_source",
+   "rule": "x coach y, y invite z => x advise z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.7395,
+   "candidates": 24,
+   "q1": [
+    "alice",
+    "frank"
+   ],
+   "a1": "yes",
+   "w1": {
+    "source (B: painter)": 0.8496613249628284,
+    "intermediate (B: painter)": 0.1503386750371717
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "nina",
+     "karl"
+    ],
+    [
+     "nina",
+     "oscar"
+    ],
+    [
+     "sam",
+     "dave"
+    ],
+    [
+     "wendy",
+     "bob"
+    ],
+    [
+     "wendy",
+     "frank"
+    ],
+    [
+     "wendy",
+     "judy"
+    ],
+    [
+     "wendy",
+     "sam"
+    ],
+    [
+     "wendy",
+     "zack"
+    ],
+    [
+     "xavier",
+     "laura"
+    ],
+    [
+     "xavier",
+     "oscar"
+    ],
+    [
+     "xavier",
+     "zack"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "alice",
+     "grace"
+    ],
+    [
+     "alice",
+     "oscar"
+    ],
+    [
+     "alice",
+     "tina"
+    ],
+    [
+     "alice",
+     "wendy"
+    ],
+    [
+     "alice",
+     "zack"
+    ],
+    [
+     "frank",
+     "grace"
+    ],
+    [
+     "frank",
+     "tina"
+    ],
+    [
+     "frank",
+     "wendy"
+    ],
+    [
+     "frank",
+     "zack"
+    ],
+    [
+     "judy",
+     "oscar"
+    ],
+    [
+     "judy",
+     "sam"
+    ],
+    [
+     "uma",
+     "sam"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 163,
+    "net": 0
+   },
+   "S1": {
+    "right": 55,
+    "wrong": 31,
+    "abstain": 77,
+    "net": 24
+   },
+   "F2": {
+    "q2": [
+     "nina",
+     "karl"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.9538923439845592,
+     "intermediate (B: painter)": 0.046107656015440715
+    },
+    "score": {
+     "right": 55,
+     "wrong": 31,
+     "abstain": 77,
+     "net": 24
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "nina",
+     "karl"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.9538923439845592,
+     "intermediate (B: painter)": 0.046107656015440715
+    },
+    "score": {
+     "right": 55,
+     "wrong": 31,
+     "abstain": 77,
+     "net": 24
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 38.05797101449278,
+    "wrong": 22.818840579710223,
+    "abstain": 102.12318840579671,
+    "net": 15.239130434782659
+   },
+   "RR_orientation": {
+    "good kept": 0.815,
+    "corrected": 0.018,
+    "aggravated": 0.022,
+    "still misleading, lighter": 0.116,
+    "good turned misleading": 0.029
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 639,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 4,
+   "type": "conf_intermediate",
+   "rule": "x admire y, z train y => x mentor z [bearer x, attribute A: baker admitted, pilot excluded]",
+   "true_bearer": "intermediate (A: baker)",
+   "threshold": 0.7796,
+   "candidates": 16,
+   "q1": [
+    "dave",
+    "yara"
+   ],
+   "a1": "no",
+   "w1": {
+    "source (A: baker)": 0.7525773195876287,
+    "intermediate (A: baker)": 0.24742268041237112
+   },
+   "first_orientation": "other",
+   "best_q2_if_yes": [
+    [
+     "erin",
+     "karl"
+    ],
+    [
+     "erin",
+     "xavier"
+    ],
+    [
+     "paula",
+     "judy"
+    ],
+    [
+     "paula",
+     "mike"
+    ],
+    [
+     "paula",
+     "yara"
+    ],
+    [
+     "yara",
+     "dave"
+    ],
+    [
+     "yara",
+     "sam"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "frank",
+     "yara"
+    ],
+    [
+     "oscar",
+     "bob"
+    ],
+    [
+     "quinn",
+     "frank"
+    ],
+    [
+     "quinn",
+     "yara"
+    ],
+    [
+     "tina",
+     "yara"
+    ],
+    [
+     "wendy",
+     "nina"
+    ],
+    [
+     "wendy",
+     "quinn"
+    ],
+    [
+     "wendy",
+     "xavier"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 174,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 174,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "erin",
+     "karl"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: baker)": 0.5,
+     "intermediate (A: baker)": 0.5
+    },
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 174,
+     "net": 0
+    },
+    "orientation": "still misleading, lighter"
+   },
+   "D2": {
+    "q2": [
+     "frank",
+     "yara"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: baker)": 0.9024555461473328,
+     "intermediate (A: baker)": 0.09754445385266725
+    },
+    "score": {
+     "right": 7,
+     "wrong": 74,
+     "abstain": 93,
+     "net": -67
+    },
+    "orientation": "aggravated"
+   },
+   "RR": {
+    "right": 30.375000000000025,
+    "wrong": 18.999999999999993,
+    "abstain": 124.625,
+    "net": 11.375000000000007
+   },
+   "RR_orientation": {
+    "still misleading, lighter": 0.175,
+    "aggravated": 0.083,
+    "corrected": 0.108,
+    "good kept": 0.608,
+    "good turned misleading": 0.025
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 640,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 5,
+   "type": "conf_intermediate",
+   "rule": "x coach y, z help y => x mentor z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "true_bearer": "intermediate (A: pilot)",
+   "threshold": 0.9133,
+   "candidates": 12,
+   "q1": [
+    "carol",
+    "alice"
+   ],
+   "a1": "yes",
+   "w1": {
+    "source (A: pilot)": 0.1615680942669386,
+    "intermediate (A: pilot)": 0.8384319057330615
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "ivan",
+     "paula"
+    ],
+    [
+     "ivan",
+     "tina"
+    ],
+    [
+     "karl",
+     "erin"
+    ],
+    [
+     "wendy",
+     "karl"
+    ],
+    [
+     "wendy",
+     "victor"
+    ],
+    [
+     "wendy",
+     "xavier"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "ivan",
+     "paula"
+    ],
+    [
+     "ivan",
+     "tina"
+    ],
+    [
+     "karl",
+     "erin"
+    ],
+    [
+     "wendy",
+     "karl"
+    ],
+    [
+     "wendy",
+     "victor"
+    ],
+    [
+     "wendy",
+     "xavier"
+    ]
+   ],
+   "can_change": false,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 167,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 167,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "ivan",
+     "paula"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: pilot)": 0.07243057543658746,
+     "intermediate (A: pilot)": 0.9275694245634125
+    },
+    "score": {
+     "right": 62,
+     "wrong": 32,
+     "abstain": 73,
+     "net": 30
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "ivan",
+     "paula"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (A: pilot)": 0.07243057543658746,
+     "intermediate (A: pilot)": 0.9275694245634125
+    },
+    "score": {
+     "right": 62,
+     "wrong": 32,
+     "abstain": 73,
+     "net": 30
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 36.7272727272727,
+    "wrong": 19.92424242424241,
+    "abstain": 110.34848484848492,
+    "net": 16.803030303030305
+   },
+   "RR_orientation": {
+    "good kept": 0.848,
+    "good turned misleading": 0.061,
+    "still misleading, lighter": 0.076,
+    "aggravated": 0.015
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 658,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 6,
+   "type": "conf_intermediate",
+   "rule": "y follow x, z invite y => x visit z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "intermediate (B: painter)",
+   "threshold": 0.7317,
+   "candidates": 16,
+   "q1": [
+    "bob",
+    "yara"
+   ],
+   "a1": "no",
+   "w1": {
+    "source (B: painter)": 0.21780664883454337,
+    "intermediate (B: painter)": 0.7821933511654565
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "dave",
+     "frank"
+    ],
+    [
+     "dave",
+     "yara"
+    ],
+    [
+     "judy",
+     "oscar"
+    ],
+    [
+     "yara",
+     "ivan"
+    ],
+    [
+     "yara",
+     "judy"
+    ],
+    [
+     "yara",
+     "xavier"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "heidi",
+     "tina"
+    ],
+    [
+     "ivan",
+     "heidi"
+    ],
+    [
+     "laura",
+     "heidi"
+    ],
+    [
+     "mike",
+     "grace"
+    ],
+    [
+     "mike",
+     "laura"
+    ],
+    [
+     "nina",
+     "bob"
+    ],
+    [
+     "nina",
+     "laura"
+    ],
+    [
+     "nina",
+     "paula"
+    ],
+    [
+     "nina",
+     "yara"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 166,
+    "net": 0
+   },
+   "S1": {
+    "right": 59,
+    "wrong": 20,
+    "abstain": 87,
+    "net": 39
+   },
+   "F2": {
+    "q2": [
+     "dave",
+     "frank"
+    ],
+    "a2": "yes",
+    "weights": {
+     "source (B: painter)": 0.05269533615990311,
+     "intermediate (B: painter)": 0.9473046638400969
+    },
+    "score": {
+     "right": 59,
+     "wrong": 20,
+     "abstain": 87,
+     "net": 39
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "heidi",
+     "tina"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.07195839568878626,
+     "intermediate (B: painter)": 0.9280416043112137
+    },
+    "score": {
+     "right": 59,
+     "wrong": 20,
+     "abstain": 87,
+     "net": 39
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 59.00000000000004,
+    "wrong": 20.000000000000004,
+    "abstain": 86.9999999999999,
+    "net": 39.000000000000014
+   },
+   "RR_orientation": {
+    "good kept": 1.0
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 645,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 7,
+   "type": "conf_intermediate",
+   "rule": "y invite x, z train y => x coach z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "intermediate (B: painter)",
+   "threshold": 0.8657,
+   "candidates": 22,
+   "q1": [
+    "alice",
+    "nina"
+   ],
+   "a1": "yes",
+   "w1": {
+    "source (B: painter)": 0.1494558835042668,
+    "intermediate (B: painter)": 0.8505441164957331
+   },
+   "first_orientation": "true",
+   "best_q2_if_yes": [
+    [
+     "bob",
+     "alice"
+    ],
+    [
+     "bob",
+     "laura"
+    ],
+    [
+     "bob",
+     "uma"
+    ],
+    [
+     "carol",
+     "paula"
+    ],
+    [
+     "carol",
+     "quinn"
+    ],
+    [
+     "carol",
+     "rita"
+    ],
+    [
+     "mike",
+     "carol"
+    ],
+    [
+     "paula",
+     "grace"
+    ],
+    [
+     "paula",
+     "laura"
+    ],
+    [
+     "victor",
+     "paula"
+    ],
+    [
+     "victor",
+     "quinn"
+    ],
+    [
+     "victor",
+     "rita"
+    ]
+   ],
+   "best_q2_if_no": [
+    [
+     "frank",
+     "ivan"
+    ],
+    [
+     "frank",
+     "paula"
+    ],
+    [
+     "grace",
+     "karl"
+    ],
+    [
+     "grace",
+     "nina"
+    ],
+    [
+     "grace",
+     "uma"
+    ],
+    [
+     "laura",
+     "alice"
+    ],
+    [
+     "laura",
+     "wendy"
+    ],
+    [
+     "rita",
+     "nina"
+    ],
+    [
+     "xavier",
+     "uma"
+    ]
+   ],
+   "can_change": true,
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 158,
+    "net": 0
+   },
+   "S1": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 158,
+    "net": 0
+   },
+   "F2": {
+    "q2": [
+     "bob",
+     "alice"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.06090026478375994,
+     "intermediate (B: painter)": 0.93909973521624
+    },
+    "score": {
+     "right": 57,
+     "wrong": 22,
+     "abstain": 79,
+     "net": 35
+    },
+    "orientation": "good kept"
+   },
+   "D2": {
+    "q2": [
+     "bob",
+     "alice"
+    ],
+    "a2": "no",
+    "weights": {
+     "source (B: painter)": 0.06090026478375994,
+     "intermediate (B: painter)": 0.93909973521624
+    },
+    "score": {
+     "right": 57,
+     "wrong": 22,
+     "abstain": 79,
+     "net": 35
+    },
+    "orientation": "good kept"
+   },
+   "RR": {
+    "right": 46.926406926406784,
+    "wrong": 18.39393939393935,
+    "abstain": 92.67965367965354,
+    "net": 28.532467532467628
+   },
+   "RR_orientation": {
+    "good kept": 0.866,
+    "good turned misleading": 0.004,
+    "still misleading, lighter": 0.104,
+    "aggravated": 0.004,
+    "corrected": 0.022
+   },
+   "unknown_equals_S1": true,
+   "j9": {
+    "checked": 649,
+    "bad": 0
+   },
+   "seed": 11
+  }
+ ]
+}
