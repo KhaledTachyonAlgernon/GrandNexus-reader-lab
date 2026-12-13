@@ -1,0 +1,1119 @@
+{
+ "seed": 11,
+ "verdict": {
+  "pooled": {
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 1439,
+    "net": 0
+   },
+   "G": {
+    "right": 129,
+    "wrong": 54,
+    "abstain": 1256,
+    "net": 75
+   },
+   "R": {
+    "right": 129,
+    "wrong": 54,
+    "abstain": 1256,
+    "net": 75
+   },
+   "G_unknown": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 1439,
+    "net": 0
+   }
+  },
+  "Q1": {
+   "won": 2,
+   "tied": 6,
+   "lost": 0,
+   "p": 0.5,
+   "net_G": 75,
+   "net_Z": 0,
+   "pass": true
+  },
+  "Q2": {
+   "won": 0,
+   "tied": 8,
+   "lost": 0,
+   "p": 1.0,
+   "net_G": 75,
+   "net_R": 75,
+   "same_question": 0,
+   "pass": true
+  },
+  "Q3": {
+   "G": {
+    "true bearer": 7,
+    "other bearer": 1,
+    "tie": 0
+   },
+   "R": {
+    "true bearer": 7,
+    "other bearer": 1,
+    "tie": 0
+   },
+   "passes_threshold": {
+    "G": 2,
+    "R": 2
+   }
+  },
+  "Q4": {
+   "unknown_equals_zero": 8,
+   "of": 8,
+   "pass": true
+  },
+  "Q5": {
+   "checked": 5168,
+   "bad": 0,
+   "pass": true
+  }
+ },
+ "situations": [
+  {
+   "situation": 0,
+   "type": "conf_source",
+   "rule": "y mentor x, z help y => x follow z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "true_bearer": "source (A: pilot)",
+   "threshold": 0.8725,
+   "rates": {
+    "source (A: pilot)": [
+     0.6667,
+     0.1437
+    ],
+    "intermediate (A: pilot)": [
+     0.6667,
+     0.1437
+    ]
+   },
+   "strategies": {
+    "Z": {
+     "question": null,
+     "weights": {
+      "source (A: pilot)": 0.5,
+      "intermediate (A: pilot)": 0.5
+     }
+    },
+    "G": {
+     "question": [
+      "bob",
+      "alice"
+     ],
+     "probabilities_before": {
+      "source (A: pilot)": {
+       "yes": 0.1437,
+       "no": 0.8562
+      },
+      "intermediate (A: pilot)": {
+       "yes": 0.6667,
+       "no": 0.3333
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (A: pilot)": 0.7197898423817863,
+      "intermediate (A: pilot)": 0.2802101576182137
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "R": {
+     "question": [
+      "nina",
+      "bob"
+     ],
+     "probabilities_before": {
+      "source (A: pilot)": {
+       "yes": 0.1437,
+       "no": 0.8562
+      },
+      "intermediate (A: pilot)": {
+       "yes": 0.6667,
+       "no": 0.3333
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (A: pilot)": 0.7197898423817863,
+      "intermediate (A: pilot)": 0.2802101576182137
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "G_unknown": {
+     "question": [
+      "bob",
+      "alice"
+     ],
+     "probabilities_before": {
+      "source (A: pilot)": {
+       "yes": 0.1437,
+       "no": 0.8562
+      },
+      "intermediate (A: pilot)": {
+       "yes": 0.6667,
+       "no": 0.3333
+      }
+     },
+     "answer": "unknown",
+     "weights": {
+      "source (A: pilot)": 0.5,
+      "intermediate (A: pilot)": 0.5
+     },
+     "favours": "tie",
+     "budget_used": 1,
+     "passes_threshold": false
+    }
+   },
+   "score": {
+    "Z": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 184
+    },
+    "G": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 184
+    },
+    "R": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 184
+    },
+    "G_unknown": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 184
+    }
+   },
+   "agreeing": {
+    "right": 73,
+    "wrong": 39,
+    "abstain": 85
+   },
+   "unknown_equals_zero": true,
+   "j9": {
+    "checked": 672,
+    "bad": 0
+   }
+  },
+  {
+   "situation": 1,
+   "type": "conf_source",
+   "rule": "y visit x, z admire y => x invite z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.8861,
+   "rates": {
+    "source (B: painter)": [
+     0.6629,
+     0.1103
+    ],
+    "intermediate (B: painter)": [
+     0.6629,
+     0.1103
+    ]
+   },
+   "strategies": {
+    "Z": {
+     "question": null,
+     "weights": {
+      "source (B: painter)": 0.5,
+      "intermediate (B: painter)": 0.5
+     }
+    },
+    "G": {
+     "question": [
+      "grace",
+      "carol"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.1103,
+       "no": 0.8897
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.6629,
+       "no": 0.3371
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (B: painter)": 0.7252226643926473,
+      "intermediate (B: painter)": 0.2747773356073527
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "R": {
+     "question": [
+      "uma",
+      "victor"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.1103,
+       "no": 0.8897
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.6629,
+       "no": 0.3371
+      }
+     },
+     "answer": "yes",
+     "weights": {
+      "source (B: painter)": 0.14269966930554165,
+      "intermediate (B: painter)": 0.8573003306944583
+     },
+     "favours": "other bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "G_unknown": {
+     "question": [
+      "grace",
+      "carol"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.1103,
+       "no": 0.8897
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.6629,
+       "no": 0.3371
+      }
+     },
+     "answer": "unknown",
+     "weights": {
+      "source (B: painter)": 0.5,
+      "intermediate (B: painter)": 0.5
+     },
+     "favours": "tie",
+     "budget_used": 1,
+     "passes_threshold": false
+    }
+   },
+   "score": {
+    "Z": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 199
+    },
+    "G": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 199
+    },
+    "R": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 199
+    },
+    "G_unknown": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 199
+    }
+   },
+   "agreeing": {
+    "right": 66,
+    "wrong": 39,
+    "abstain": 57
+   },
+   "unknown_equals_zero": true,
+   "j9": {
+    "checked": 651,
+    "bad": 0
+   }
+  },
+  {
+   "situation": 2,
+   "type": "conf_source",
+   "rule": "x invite y, y coach z => x admire z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.8811,
+   "rates": {
+    "source (B: painter)": [
+     0.6727,
+     0.0612
+    ],
+    "intermediate (B: painter)": [
+     0.6727,
+     0.0612
+    ]
+   },
+   "strategies": {
+    "Z": {
+     "question": null,
+     "weights": {
+      "source (B: painter)": 0.5,
+      "intermediate (B: painter)": 0.5
+     }
+    },
+    "G": {
+     "question": [
+      "alice",
+      "grace"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.0612,
+       "no": 0.9388
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.6727,
+       "no": 0.3273
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (B: painter)": 0.7415005861664713,
+      "intermediate (B: painter)": 0.2584994138335287
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "R": {
+     "question": [
+      "ivan",
+      "zack"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.0612,
+       "no": 0.9388
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.6727,
+       "no": 0.3273
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (B: painter)": 0.7415005861664713,
+      "intermediate (B: painter)": 0.2584994138335287
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "G_unknown": {
+     "question": [
+      "alice",
+      "grace"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.0612,
+       "no": 0.9388
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.6727,
+       "no": 0.3273
+      }
+     },
+     "answer": "unknown",
+     "weights": {
+      "source (B: painter)": 0.5,
+      "intermediate (B: painter)": 0.5
+     },
+     "favours": "tie",
+     "budget_used": 1,
+     "passes_threshold": false
+    }
+   },
+   "score": {
+    "Z": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 148
+    },
+    "G": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 148
+    },
+    "R": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 148
+    },
+    "G_unknown": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 148
+    }
+   },
+   "agreeing": {
+    "right": 67,
+    "wrong": 20,
+    "abstain": 60
+   },
+   "unknown_equals_zero": true,
+   "j9": {
+    "checked": 614,
+    "bad": 0
+   }
+  },
+  {
+   "situation": 3,
+   "type": "conf_source",
+   "rule": "x coach y, y invite z => x advise z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.7395,
+   "rates": {
+    "source (B: painter)": [
+     0.7637,
+     0.1351
+    ],
+    "intermediate (B: painter)": [
+     0.7637,
+     0.1351
+    ]
+   },
+   "strategies": {
+    "Z": {
+     "question": null,
+     "weights": {
+      "source (B: painter)": 0.5,
+      "intermediate (B: painter)": 0.5
+     }
+    },
+    "G": {
+     "question": [
+      "alice",
+      "frank"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.7637,
+       "no": 0.2363
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.1351,
+       "no": 0.8649
+      }
+     },
+     "answer": "yes",
+     "weights": {
+      "source (B: painter)": 0.8496613249628284,
+      "intermediate (B: painter)": 0.1503386750371717
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": true
+    },
+    "R": {
+     "question": [
+      "xavier",
+      "oscar"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.1351,
+       "no": 0.8649
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.7637,
+       "no": 0.2363
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (B: painter)": 0.7854349291975725,
+      "intermediate (B: painter)": 0.21456507080242754
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": true
+    },
+    "G_unknown": {
+     "question": [
+      "alice",
+      "frank"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.7637,
+       "no": 0.2363
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.1351,
+       "no": 0.8649
+      }
+     },
+     "answer": "unknown",
+     "weights": {
+      "source (B: painter)": 0.5,
+      "intermediate (B: painter)": 0.5
+     },
+     "favours": "tie",
+     "budget_used": 1,
+     "passes_threshold": false
+    }
+   },
+   "score": {
+    "Z": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 185
+    },
+    "G": {
+     "right": 64,
+     "wrong": 34,
+     "abstain": 87
+    },
+    "R": {
+     "right": 64,
+     "wrong": 34,
+     "abstain": 87
+    },
+    "G_unknown": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 185
+    }
+   },
+   "agreeing": {
+    "right": 63,
+    "wrong": 12,
+    "abstain": 93
+   },
+   "unknown_equals_zero": true,
+   "j9": {
+    "checked": 639,
+    "bad": 0
+   }
+  },
+  {
+   "situation": 4,
+   "type": "conf_intermediate",
+   "rule": "x admire y, z train y => x mentor z [bearer x, attribute A: baker admitted, pilot excluded]",
+   "true_bearer": "intermediate (A: baker)",
+   "threshold": 0.7796,
+   "rates": {
+    "source (A: baker)": [
+     0.7241,
+     0.1609
+    ],
+    "intermediate (A: baker)": [
+     0.7241,
+     0.1609
+    ]
+   },
+   "strategies": {
+    "Z": {
+     "question": null,
+     "weights": {
+      "source (A: baker)": 0.5,
+      "intermediate (A: baker)": 0.5
+     }
+    },
+    "G": {
+     "question": [
+      "dave",
+      "yara"
+     ],
+     "probabilities_before": {
+      "source (A: baker)": {
+       "yes": 0.1609,
+       "no": 0.8391
+      },
+      "intermediate (A: baker)": {
+       "yes": 0.7241,
+       "no": 0.2759
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (A: baker)": 0.7525773195876287,
+      "intermediate (A: baker)": 0.24742268041237112
+     },
+     "favours": "other bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "R": {
+     "question": [
+      "yara",
+      "sam"
+     ],
+     "probabilities_before": {
+      "source (A: baker)": {
+       "yes": 0.7241,
+       "no": 0.2759
+      },
+      "intermediate (A: baker)": {
+       "yes": 0.1609,
+       "no": 0.8391
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (A: baker)": 0.24742268041237112,
+      "intermediate (A: baker)": 0.7525773195876287
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "G_unknown": {
+     "question": [
+      "dave",
+      "yara"
+     ],
+     "probabilities_before": {
+      "source (A: baker)": {
+       "yes": 0.1609,
+       "no": 0.8391
+      },
+      "intermediate (A: baker)": {
+       "yes": 0.7241,
+       "no": 0.2759
+      }
+     },
+     "answer": "unknown",
+     "weights": {
+      "source (A: baker)": 0.5,
+      "intermediate (A: baker)": 0.5
+     },
+     "favours": "tie",
+     "budget_used": 1,
+     "passes_threshold": false
+    }
+   },
+   "score": {
+    "Z": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 188
+    },
+    "G": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 188
+    },
+    "R": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 188
+    },
+    "G_unknown": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 188
+    }
+   },
+   "agreeing": {
+    "right": 61,
+    "wrong": 34,
+    "abstain": 67
+   },
+   "unknown_equals_zero": true,
+   "j9": {
+    "checked": 640,
+    "bad": 0
+   }
+  },
+  {
+   "situation": 5,
+   "type": "conf_intermediate",
+   "rule": "x coach y, z help y => x mentor z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "true_bearer": "intermediate (A: pilot)",
+   "threshold": 0.9133,
+   "rates": {
+    "source (A: pilot)": [
+     0.6452,
+     0.1243
+    ],
+    "intermediate (A: pilot)": [
+     0.6452,
+     0.1243
+    ]
+   },
+   "strategies": {
+    "Z": {
+     "question": null,
+     "weights": {
+      "source (A: pilot)": 0.5,
+      "intermediate (A: pilot)": 0.5
+     }
+    },
+    "G": {
+     "question": [
+      "carol",
+      "alice"
+     ],
+     "probabilities_before": {
+      "source (A: pilot)": {
+       "yes": 0.1243,
+       "no": 0.8757
+      },
+      "intermediate (A: pilot)": {
+       "yes": 0.6452,
+       "no": 0.3548
+      }
+     },
+     "answer": "yes",
+     "weights": {
+      "source (A: pilot)": 0.1615680942669386,
+      "intermediate (A: pilot)": 0.8384319057330615
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "R": {
+     "question": [
+      "wendy",
+      "victor"
+     ],
+     "probabilities_before": {
+      "source (A: pilot)": {
+       "yes": 0.6452,
+       "no": 0.3548
+      },
+      "intermediate (A: pilot)": {
+       "yes": 0.1243,
+       "no": 0.8757
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (A: pilot)": 0.2883661612583251,
+      "intermediate (A: pilot)": 0.7116338387416749
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "G_unknown": {
+     "question": [
+      "carol",
+      "alice"
+     ],
+     "probabilities_before": {
+      "source (A: pilot)": {
+       "yes": 0.1243,
+       "no": 0.8757
+      },
+      "intermediate (A: pilot)": {
+       "yes": 0.6452,
+       "no": 0.3548
+      }
+     },
+     "answer": "unknown",
+     "weights": {
+      "source (A: pilot)": 0.5,
+      "intermediate (A: pilot)": 0.5
+     },
+     "favours": "tie",
+     "budget_used": 1,
+     "passes_threshold": false
+    }
+   },
+   "score": {
+    "Z": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 177
+    },
+    "G": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 177
+    },
+    "R": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 177
+    },
+    "G_unknown": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 177
+    }
+   },
+   "agreeing": {
+    "right": 78,
+    "wrong": 29,
+    "abstain": 73
+   },
+   "unknown_equals_zero": true,
+   "j9": {
+    "checked": 658,
+    "bad": 0
+   }
+  },
+  {
+   "situation": 6,
+   "type": "conf_intermediate",
+   "rule": "y follow x, z invite y => x visit z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "intermediate (B: painter)",
+   "threshold": 0.7317,
+   "rates": {
+    "source (B: painter)": [
+     0.764,
+     0.1526
+    ],
+    "intermediate (B: painter)": [
+     0.764,
+     0.1526
+    ]
+   },
+   "strategies": {
+    "Z": {
+     "question": null,
+     "weights": {
+      "source (B: painter)": 0.5,
+      "intermediate (B: painter)": 0.5
+     }
+    },
+    "G": {
+     "question": [
+      "bob",
+      "yara"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.764,
+       "no": 0.236
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.1526,
+       "no": 0.8474
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (B: painter)": 0.21780664883454337,
+      "intermediate (B: painter)": 0.7821933511654565
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": true
+    },
+    "R": {
+     "question": [
+      "mike",
+      "laura"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.764,
+       "no": 0.236
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.1526,
+       "no": 0.8474
+      }
+     },
+     "answer": "no",
+     "weights": {
+      "source (B: painter)": 0.21780664883454337,
+      "intermediate (B: painter)": 0.7821933511654565
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": true
+    },
+    "G_unknown": {
+     "question": [
+      "bob",
+      "yara"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.764,
+       "no": 0.236
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.1526,
+       "no": 0.8474
+      }
+     },
+     "answer": "unknown",
+     "weights": {
+      "source (B: painter)": 0.5,
+      "intermediate (B: painter)": 0.5
+     },
+     "favours": "tie",
+     "budget_used": 1,
+     "passes_threshold": false
+    }
+   },
+   "score": {
+    "Z": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 180
+    },
+    "G": {
+     "right": 65,
+     "wrong": 20,
+     "abstain": 95
+    },
+    "R": {
+     "right": 65,
+     "wrong": 20,
+     "abstain": 95
+    },
+    "G_unknown": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 180
+    }
+   },
+   "agreeing": {
+    "right": 50,
+    "wrong": 22,
+    "abstain": 87
+   },
+   "unknown_equals_zero": true,
+   "j9": {
+    "checked": 645,
+    "bad": 0
+   }
+  },
+  {
+   "situation": 7,
+   "type": "conf_intermediate",
+   "rule": "y invite x, z train y => x coach z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "intermediate (B: painter)",
+   "threshold": 0.8657,
+   "rates": {
+    "source (B: painter)": [
+     0.6747,
+     0.1186
+    ],
+    "intermediate (B: painter)": [
+     0.6747,
+     0.1186
+    ]
+   },
+   "strategies": {
+    "Z": {
+     "question": null,
+     "weights": {
+      "source (B: painter)": 0.5,
+      "intermediate (B: painter)": 0.5
+     }
+    },
+    "G": {
+     "question": [
+      "alice",
+      "nina"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.1186,
+       "no": 0.8814
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.6747,
+       "no": 0.3253
+      }
+     },
+     "answer": "yes",
+     "weights": {
+      "source (B: painter)": 0.1494558835042668,
+      "intermediate (B: painter)": 0.8505441164957331
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "R": {
+     "question": [
+      "grace",
+      "karl"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.1186,
+       "no": 0.8814
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.6747,
+       "no": 0.3253
+      }
+     },
+     "answer": "yes",
+     "weights": {
+      "source (B: painter)": 0.1494558835042668,
+      "intermediate (B: painter)": 0.8505441164957331
+     },
+     "favours": "true bearer",
+     "budget_used": 1,
+     "passes_threshold": false
+    },
+    "G_unknown": {
+     "question": [
+      "alice",
+      "nina"
+     ],
+     "probabilities_before": {
+      "source (B: painter)": {
+       "yes": 0.1186,
+       "no": 0.8814
+      },
+      "intermediate (B: painter)": {
+       "yes": 0.6747,
+       "no": 0.3253
+      }
+     },
+     "answer": "unknown",
+     "weights": {
+      "source (B: painter)": 0.5,
+      "intermediate (B: painter)": 0.5
+     },
+     "favours": "tie",
+     "budget_used": 1,
+     "passes_threshold": false
+    }
+   },
+   "score": {
+    "Z": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 178
+    },
+    "G": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 178
+    },
+    "R": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 178
+    },
+    "G_unknown": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 178
+    }
+   },
+   "agreeing": {
+    "right": 57,
+    "wrong": 32,
+    "abstain": 77
+   },
+   "unknown_equals_zero": true,
+   "j9": {
+    "checked": 649,
+    "bad": 0
+   }
+  }
+ ],
+ "seconds": 31.8
+}
