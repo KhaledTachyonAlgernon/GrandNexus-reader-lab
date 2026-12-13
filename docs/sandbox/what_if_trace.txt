@@ -5,7 +5,7 @@ Told: session 0: Bob is a baker. Every baker is calm. Bob lives in Rome. Ann liv
    hypothesis (copy only): retract "Ann lives in Paris."
    GrandNexus knows: ['paris']             | [COUNTERFACTUAL] under the hypothesis: ['lyon']
      - "Ann lives in Paris." (session 1)   |   - "Ann lives in Lyon." (session 0, told)
-   changed: yes; because: "Ann lives in Paris." (session 1) retracted under the hypothesis
+   verdict changed: yes; support changed: yes; because: "Ann lives in Paris." (session 1) retracted under the hypothesis
    original checked after the scenario: journal 9 entries, 7 statements, 11 reference answers + supports unchanged
 
 == S2 explicit addition: "Is Carol calm?"
@@ -13,7 +13,7 @@ Told: session 0: Bob is a baker. Every baker is calm. Bob lives in Rome. Ann liv
    GrandNexus knows: unknown   | [COUNTERFACTUAL] under the hypothesis: yes
      - (nothing cited)         |   - "Every baker is calm." (session 0, told)
                                |   - "Carol is a baker." (session 2, HYPOTHESIS)
-   changed: yes; because: "Carol is a baker." (session 2) added under the hypothesis
+   verdict changed: yes; support changed: yes; because: "Carol is a baker." (session 2) added under the hypothesis
    original checked after the scenario: journal 9 entries, 7 statements, 11 reference answers + supports unchanged
 
 == S3 modification without effect: "Is Bob calm?"
@@ -21,5 +21,28 @@ Told: session 0: Bob is a baker. Every baker is calm. Bob lives in Rome. Ann liv
    GrandNexus knows: yes                    | [COUNTERFACTUAL] under the hypothesis: yes
      - "Bob is a baker." (session 0)        |   - "Bob is a baker." (session 0, told)
      - "Every baker is calm." (session 0)   |   - "Every baker is calm." (session 0, told)
-   changed: no; because: no premise of this answer was changed
+   verdict changed: no; support changed: no; because: no premise of this answer was changed
    original checked after the scenario: journal 9 entries, 7 statements, 11 reference answers + supports unchanged
+
+-- logbook 227-228: S4, S5 --
+Told (case 2, session 0): Dan is a pilot. Every pilot is a traveller. Every traveller is brave. Eve is a nurse. Every nurse is kind. Eve is a teacher. Every teacher is kind.
+
+== S4 remove the only support: "Is Dan brave?"
+   hypothesis (copy only): retract "Every pilot is a traveller."
+   GrandNexus knows: yes                           | [COUNTERFACTUAL] under the hypothesis: unknown
+     - "Dan is a pilot." (session 0)               |   - (nothing cited)
+     - "Every pilot is a traveller." (session 0)   | 
+     - "Every traveller is brave." (session 0)     | 
+   verdict changed: yes; support changed: yes; because: "Every pilot is a traveller." (session 0) retracted under the hypothesis
+   justification for yes left among ALL statements of the copy: none (strict engine: unknown); citations checked: nothing cited (same check on the original memory: yes)
+   the retraction is not a proof of no: the answer is unknown, not no
+   original re-asked after the retraction: journal 8 entries, 7 statements, 8 reference verdicts + supports unchanged
+
+== S5 remove one support of two (cited chain A): "Is Eve kind?"
+   hypothesis (copy only): retract "Eve is a nurse."
+   GrandNexus knows: yes                    | [COUNTERFACTUAL] under the hypothesis: yes
+     - "Eve is a nurse." (session 0)        |   - "Eve is a teacher." (session 0, told)
+     - "Every nurse is kind." (session 0)   |   - "Every teacher is kind." (session 0, told)
+   verdict changed: no; support changed: yes; because: "Eve is a nurse." (session 0) retracted under the hypothesis
+   justification for yes left among ALL statements of the copy: yes (strict engine finds one); citations checked: no retracted source, each live in the copy, alone they rebuild the verdict (same check on the original memory: yes)
+   original re-asked after the retraction: journal 8 entries, 7 statements, 8 reference verdicts + supports unchanged

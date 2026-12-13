@@ -159,6 +159,13 @@
   "W4": true,
   "W1": true,
   "W5": true,
+  "X2": true,
+  "X1_S4": true,
+  "X4_S4": true,
+  "X3": true,
+  "X1_S5": true,
+  "X4_S5": true,
+  "X5_M3": true,
   "W6": true,
   "W7_core_unchanged": true
  },
@@ -479,5 +486,232 @@
    "W5_bad": [],
    "word_guess_changes": true
   }
- ]
+ ],
+ "case2": {
+  "told": [
+   [
+    "Dan is a pilot.",
+    "Every pilot is a traveller.",
+    "Every traveller is brave.",
+    "Eve is a nurse.",
+    "Every nurse is kind.",
+    "Eve is a teacher.",
+    "Every teacher is kind."
+   ]
+  ],
+  "reference": [
+   "Is Dan brave?",
+   "Is Dan a traveller?",
+   "Is Dan a pilot?",
+   "Is Eve kind?",
+   "Is Eve a nurse?",
+   "Is Eve a teacher?",
+   "Is Dan kind?",
+   "Is Eve brave?"
+  ],
+  "scenarios": [
+   {
+    "scenario": {
+     "id": "S4",
+     "title": "remove the only support",
+     "question": "Is Dan brave?"
+    },
+    "retracted": "Every pilot is a traveller.",
+    "result": {
+     "label": "COUNTERFACTUAL",
+     "question": "Is Dan brave?",
+     "hypothesis": [
+      {
+       "retract": "Every pilot is a traveller.",
+       "tellings": 1
+      }
+     ],
+     "knows": {
+      "answer": "yes",
+      "support": [
+       [
+        1,
+        0,
+        "Dan is a pilot."
+       ],
+       [
+        2,
+        0,
+        "Every pilot is a traveller."
+       ],
+       [
+        3,
+        0,
+        "Every traveller is brave."
+       ]
+      ]
+     },
+     "under_hypothesis": {
+      "answer": "unknown",
+      "support": [],
+      "question": "Is Dan brave?"
+     },
+     "changed": true,
+     "because": [
+      {
+       "premise": "Every pilot is a traveller.",
+       "session": 0,
+       "how": "retracted under the hypothesis"
+      }
+     ],
+     "copy_journal": [
+      [
+       "session"
+      ],
+      [
+       "tell",
+       "Dan is a pilot."
+      ],
+      [
+       "tell",
+       "Every pilot is a traveller."
+      ],
+      [
+       "tell",
+       "Every traveller is brave."
+      ],
+      [
+       "tell",
+       "Eve is a nurse."
+      ],
+      [
+       "tell",
+       "Every nurse is kind."
+      ],
+      [
+       "tell",
+       "Eve is a teacher."
+      ],
+      [
+       "tell",
+       "Every teacher is kind."
+      ],
+      [
+       "retract",
+       "Every pilot is a traveller.",
+       [
+        2
+       ]
+      ]
+     ]
+    },
+    "citations_ok": true,
+    "citation_problems": [],
+    "full_memory_verdict": "unknown",
+    "X1": true,
+    "X4": true,
+    "X4_bad": []
+   },
+   {
+    "scenario": {
+     "id": "S5",
+     "title": "remove one support of two (cited chain A)",
+     "question": "Is Eve kind?"
+    },
+    "retracted": "Eve is a nurse.",
+    "result": {
+     "label": "COUNTERFACTUAL",
+     "question": "Is Eve kind?",
+     "hypothesis": [
+      {
+       "retract": "Eve is a nurse.",
+       "tellings": 1
+      }
+     ],
+     "knows": {
+      "answer": "yes",
+      "support": [
+       [
+        4,
+        0,
+        "Eve is a nurse."
+       ],
+       [
+        5,
+        0,
+        "Every nurse is kind."
+       ]
+      ]
+     },
+     "under_hypothesis": {
+      "answer": "yes",
+      "support": [
+       [
+        6,
+        0,
+        "Eve is a teacher.",
+        "told"
+       ],
+       [
+        7,
+        0,
+        "Every teacher is kind.",
+        "told"
+       ]
+      ],
+      "question": "Is Eve kind?"
+     },
+     "changed": true,
+     "because": [
+      {
+       "premise": "Eve is a nurse.",
+       "session": 0,
+       "how": "retracted under the hypothesis"
+      }
+     ],
+     "copy_journal": [
+      [
+       "session"
+      ],
+      [
+       "tell",
+       "Dan is a pilot."
+      ],
+      [
+       "tell",
+       "Every pilot is a traveller."
+      ],
+      [
+       "tell",
+       "Every traveller is brave."
+      ],
+      [
+       "tell",
+       "Eve is a nurse."
+      ],
+      [
+       "tell",
+       "Every nurse is kind."
+      ],
+      [
+       "tell",
+       "Eve is a teacher."
+      ],
+      [
+       "tell",
+       "Every teacher is kind."
+      ],
+      [
+       "retract",
+       "Eve is a nurse.",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "citations_ok": true,
+    "citation_problems": [],
+    "full_memory_verdict": "yes",
+    "X1": true,
+    "X4": true,
+    "X4_bad": []
+   }
+  ]
+ }
 }
