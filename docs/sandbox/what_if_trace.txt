@@ -1,0 +1,25 @@
+What if...? (logbook 225-226) -- left: what GrandNexus knows (original memory, untouched); right: the answer on an isolated replayed copy under the hypothesis, labelled COUNTERFACTUAL.
+Told: session 0: Bob is a baker. Every baker is calm. Bob lives in Rome. Ann lives in Lyon. Carol is a pilot. Ann is a nurse. | session 1: Ann lives in Paris.
+
+== S1 retract the unique premise: "Where does Ann live?"
+   hypothesis (copy only): retract "Ann lives in Paris."
+   GrandNexus knows: ['paris']             | [COUNTERFACTUAL] under the hypothesis: ['lyon']
+     - "Ann lives in Paris." (session 1)   |   - "Ann lives in Lyon." (session 0, told)
+   changed: yes; because: "Ann lives in Paris." (session 1) retracted under the hypothesis
+   original checked after the scenario: journal 9 entries, 7 statements, 11 reference answers + supports unchanged
+
+== S2 explicit addition: "Is Carol calm?"
+   hypothesis (copy only): tell "Carol is a baker."
+   GrandNexus knows: unknown   | [COUNTERFACTUAL] under the hypothesis: yes
+     - (nothing cited)         |   - "Every baker is calm." (session 0, told)
+                               |   - "Carol is a baker." (session 2, HYPOTHESIS)
+   changed: yes; because: "Carol is a baker." (session 2) added under the hypothesis
+   original checked after the scenario: journal 9 entries, 7 statements, 11 reference answers + supports unchanged
+
+== S3 modification without effect: "Is Bob calm?"
+   hypothesis (copy only): retract "Bob lives in Rome."; tell "Bob lives in Nice."
+   GrandNexus knows: yes                    | [COUNTERFACTUAL] under the hypothesis: yes
+     - "Bob is a baker." (session 0)        |   - "Bob is a baker." (session 0, told)
+     - "Every baker is calm." (session 0)   |   - "Every baker is calm." (session 0, told)
+   changed: no; because: no premise of this answer was changed
+   original checked after the scenario: journal 9 entries, 7 statements, 11 reference answers + supports unchanged

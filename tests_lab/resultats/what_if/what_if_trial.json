@@ -1,0 +1,483 @@
+{
+ "logbook": "225-226",
+ "told": [
+  [
+   "Bob is a baker.",
+   "Every baker is calm.",
+   "Bob lives in Rome.",
+   "Ann lives in Lyon.",
+   "Carol is a pilot.",
+   "Ann is a nurse."
+  ],
+  [
+   "Ann lives in Paris."
+  ]
+ ],
+ "reference": [
+  "Is Bob calm?",
+  "Is Bob a baker?",
+  "Does Ann live in Paris?",
+  "Does Ann live in Lyon?",
+  "Where does Ann live?",
+  "Where did Ann live before?",
+  "Is Carol calm?",
+  "Is Carol a pilot?",
+  "Is Ann a nurse?",
+  "Does Bob live in Rome?",
+  "Is Ann calm?"
+ ],
+ "reference_answers": {
+  "Is Bob calm?": {
+   "answer": "yes",
+   "support": [
+    [
+     1,
+     0,
+     "Bob is a baker."
+    ],
+    [
+     2,
+     0,
+     "Every baker is calm."
+    ]
+   ]
+  },
+  "Is Bob a baker?": {
+   "answer": "yes",
+   "support": [
+    [
+     1,
+     0,
+     "Bob is a baker."
+    ]
+   ]
+  },
+  "Does Ann live in Paris?": {
+   "answer": "yes",
+   "support": [
+    [
+     8,
+     1,
+     "Ann lives in Paris."
+    ]
+   ]
+  },
+  "Does Ann live in Lyon?": {
+   "answer": "no",
+   "support": [
+    [
+     4,
+     0,
+     "Ann lives in Lyon."
+    ],
+    [
+     8,
+     1,
+     "Ann lives in Paris."
+    ]
+   ]
+  },
+  "Where does Ann live?": {
+   "answer": [
+    "paris"
+   ],
+   "support": [
+    [
+     8,
+     1,
+     "Ann lives in Paris."
+    ]
+   ]
+  },
+  "Where did Ann live before?": {
+   "answer": [
+    "lyon"
+   ],
+   "support": [
+    [
+     4,
+     0,
+     "Ann lives in Lyon."
+    ],
+    [
+     8,
+     1,
+     "Ann lives in Paris."
+    ]
+   ]
+  },
+  "Is Carol calm?": {
+   "answer": "unknown",
+   "support": []
+  },
+  "Is Carol a pilot?": {
+   "answer": "yes",
+   "support": [
+    [
+     5,
+     0,
+     "Carol is a pilot."
+    ]
+   ]
+  },
+  "Is Ann a nurse?": {
+   "answer": "yes",
+   "support": [
+    [
+     6,
+     0,
+     "Ann is a nurse."
+    ]
+   ]
+  },
+  "Does Bob live in Rome?": {
+   "answer": "yes",
+   "support": [
+    [
+     3,
+     0,
+     "Bob lives in Rome."
+    ]
+   ]
+  },
+  "Is Ann calm?": {
+   "answer": "unknown",
+   "support": []
+  }
+ },
+ "selftest": {
+  "M1_caught": true,
+  "M1_under": [
+   "lyon"
+  ],
+  "M2_caught": true
+ },
+ "checks": {
+  "W0": true,
+  "W2": true,
+  "W3": true,
+  "W4": true,
+  "W1": true,
+  "W5": true,
+  "W6": true,
+  "W7_core_unchanged": true
+ },
+ "scenarios": [
+  {
+   "scenario": {
+    "id": "S1",
+    "title": "retract the unique premise",
+    "question": "Where does Ann live?",
+    "retract": [
+     "Ann lives in Paris."
+    ],
+    "tell": []
+   },
+   "result": {
+    "label": "COUNTERFACTUAL",
+    "question": "Where does Ann live?",
+    "hypothesis": [
+     {
+      "retract": "Ann lives in Paris.",
+      "tellings": 1
+     }
+    ],
+    "knows": {
+     "answer": [
+      "paris"
+     ],
+     "support": [
+      [
+       8,
+       1,
+       "Ann lives in Paris."
+      ]
+     ]
+    },
+    "under_hypothesis": {
+     "answer": [
+      "lyon"
+     ],
+     "support": [
+      [
+       4,
+       0,
+       "Ann lives in Lyon.",
+       "told"
+      ]
+     ]
+    },
+    "changed": true,
+    "because": [
+     {
+      "premise": "Ann lives in Paris.",
+      "session": 1,
+      "how": "retracted under the hypothesis"
+     }
+    ],
+    "copy_journal": [
+     [
+      "session"
+     ],
+     [
+      "tell",
+      "Bob is a baker."
+     ],
+     [
+      "tell",
+      "Every baker is calm."
+     ],
+     [
+      "tell",
+      "Bob lives in Rome."
+     ],
+     [
+      "tell",
+      "Ann lives in Lyon."
+     ],
+     [
+      "tell",
+      "Carol is a pilot."
+     ],
+     [
+      "tell",
+      "Ann is a nurse."
+     ],
+     [
+      "session"
+     ],
+     [
+      "tell",
+      "Ann lives in Paris."
+     ],
+     [
+      "retract",
+      "Ann lives in Paris.",
+      [
+       8
+      ]
+     ]
+    ]
+   },
+   "W1": true,
+   "W1_diff": [],
+   "W5": true,
+   "W5_bad": [],
+   "word_guess_changes": true
+  },
+  {
+   "scenario": {
+    "id": "S2",
+    "title": "explicit addition",
+    "question": "Is Carol calm?",
+    "retract": [],
+    "tell": [
+     "Carol is a baker."
+    ]
+   },
+   "result": {
+    "label": "COUNTERFACTUAL",
+    "question": "Is Carol calm?",
+    "hypothesis": [
+     {
+      "tell": "Carol is a baker.",
+      "statements": 1
+     }
+    ],
+    "knows": {
+     "answer": "unknown",
+     "support": []
+    },
+    "under_hypothesis": {
+     "answer": "yes",
+     "support": [
+      [
+       2,
+       0,
+       "Every baker is calm.",
+       "told"
+      ],
+      [
+       10,
+       2,
+       "Carol is a baker.",
+       "HYPOTHESIS"
+      ]
+     ]
+    },
+    "changed": true,
+    "because": [
+     {
+      "premise": "Carol is a baker.",
+      "session": 2,
+      "how": "added under the hypothesis"
+     }
+    ],
+    "copy_journal": [
+     [
+      "session"
+     ],
+     [
+      "tell",
+      "Bob is a baker."
+     ],
+     [
+      "tell",
+      "Every baker is calm."
+     ],
+     [
+      "tell",
+      "Bob lives in Rome."
+     ],
+     [
+      "tell",
+      "Ann lives in Lyon."
+     ],
+     [
+      "tell",
+      "Carol is a pilot."
+     ],
+     [
+      "tell",
+      "Ann is a nurse."
+     ],
+     [
+      "session"
+     ],
+     [
+      "tell",
+      "Ann lives in Paris."
+     ],
+     [
+      "session"
+     ],
+     [
+      "tell",
+      "Carol is a baker."
+     ]
+    ]
+   },
+   "W1": true,
+   "W1_diff": [],
+   "W5": true,
+   "W5_bad": [],
+   "word_guess_changes": true
+  },
+  {
+   "scenario": {
+    "id": "S3",
+    "title": "modification without effect",
+    "question": "Is Bob calm?",
+    "retract": [
+     "Bob lives in Rome."
+    ],
+    "tell": [
+     "Bob lives in Nice."
+    ]
+   },
+   "result": {
+    "label": "COUNTERFACTUAL",
+    "question": "Is Bob calm?",
+    "hypothesis": [
+     {
+      "retract": "Bob lives in Rome.",
+      "tellings": 1
+     },
+     {
+      "tell": "Bob lives in Nice.",
+      "statements": 1
+     }
+    ],
+    "knows": {
+     "answer": "yes",
+     "support": [
+      [
+       1,
+       0,
+       "Bob is a baker."
+      ],
+      [
+       2,
+       0,
+       "Every baker is calm."
+      ]
+     ]
+    },
+    "under_hypothesis": {
+     "answer": "yes",
+     "support": [
+      [
+       1,
+       0,
+       "Bob is a baker.",
+       "told"
+      ],
+      [
+       2,
+       0,
+       "Every baker is calm.",
+       "told"
+      ]
+     ]
+    },
+    "changed": false,
+    "because": "no premise of this answer was changed",
+    "copy_journal": [
+     [
+      "session"
+     ],
+     [
+      "tell",
+      "Bob is a baker."
+     ],
+     [
+      "tell",
+      "Every baker is calm."
+     ],
+     [
+      "tell",
+      "Bob lives in Rome."
+     ],
+     [
+      "tell",
+      "Ann lives in Lyon."
+     ],
+     [
+      "tell",
+      "Carol is a pilot."
+     ],
+     [
+      "tell",
+      "Ann is a nurse."
+     ],
+     [
+      "session"
+     ],
+     [
+      "tell",
+      "Ann lives in Paris."
+     ],
+     [
+      "retract",
+      "Bob lives in Rome.",
+      [
+       3
+      ]
+     ],
+     [
+      "session"
+     ],
+     [
+      "tell",
+      "Bob lives in Nice."
+     ]
+    ]
+   },
+   "W1": true,
+   "W1_diff": [],
+   "W5": true,
+   "W5_bad": [],
+   "word_guess_changes": true
+  }
+ ]
+}
