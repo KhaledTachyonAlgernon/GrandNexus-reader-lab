@@ -175,22 +175,21 @@ def run_situation(seed: int, si: int, sit: dict, offsets=(3500, 3700)) -> dict:
         j9_checked += len(before)
         j9_bad += sum(x != "unknown" for x in before[:n] + after[:n]) + sum(x != "yes" for x in before[n:] + after[n:])
         gn.shutdown()
-        if sit["type"] == "intermediate" and r1:                  # logbook 209: mixed pairs of the learnt body evaluated
-            trace["mixed_evaluated"] += sum(1 for p, ys in PM.body_pairs_via(idx, r1["body"]).items()
-                                            if len({at[y][sit["attr"]] for y in ys}) > 1)
-        if sit["type"] == "intermediate" and r1:                  # every L1 conjecture (logbook 209: whatever the bearer)
-            for p in l1:
+        if sit["type"] == "intermediate" and r1:                  # logbook 211: mixed pairs of the LEARNT body
+            lbp = PM.body_pairs_via(idx, r1["body"])
+            mixed = {p for p, ys in lbp.items() if len({at[y][sit["attr"]] for y in ys}) > 1}
+            trace["mixed_evaluated"] += len(mixed)
+            for p in l1:                                          # every L1 conjecture, whatever the bearer
                 ys = d1[p]["cite"]
                 good = bool(ys) and all(at[y][sit["attr"]] == sit["value"] for y in ys)
                 trace["cited"] += 1
                 trace["cited_ok"] += good
-                vals = {at[y][sit["attr"]] for y in w["via"].get(p, ())}
-                if len(vals) > 1:
+                if p in mixed:
                     trace["mixed_conjectured"] += 1
-                    trace["mixed_cite_ok"] += good and len(ys) < len(w["via"][p])
+                    trace["mixed_cite_ok"] += good
                     if example is None and p in gold:
                         stopped = [(q, d) for q, d in sorted(d1.items()) if not d["conjecture"] and q in l2]
-                        example = {"world": wi, "pair": p, "paths": {y: at[y][sit["attr"]] for y in sorted(w["via"][p])},
+                        example = {"world": wi, "pair": p, "paths": {y: at[y][sit["attr"]] for y in sorted(lbp[p])},
                                    "decision": d1[p], "abstained": [stopped[0][0], stopped[0][1]] if stopped else None}
         row = {"world": wi}
         pairs = [(a, b) for a in w["people"] for b in w["people"] if a != b]

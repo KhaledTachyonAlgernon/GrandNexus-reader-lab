@@ -116,6 +116,7 @@
    "mixed_evaluated": 92,
    "mixed_conjectured": 92,
    "mixed_cite_ok": 92,
+   "mixed_abstained": 0,
    "pass": true
   },
   "B6": {
@@ -28227,5 +28228,5 @@
    "example": null
   }
  ],
- "seconds": 212.8
+ "seconds": 199.3
 }

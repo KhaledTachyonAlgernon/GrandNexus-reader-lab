@@ -115,8 +115,9 @@ def verdict(res: list, L1: str = "L1") -> dict:
         tr = {"cited": None, "note": "citations are L1's only"}
         out["B5"] = dict(tr, **{"pass": False})
     else:
-        out["B5"] = dict(tr, **{"pass": tr["cited"] > 0 and tr["cited_ok"] == tr["cited"] and tr["mixed_evaluated"] >= 50
-                                and tr["mixed_cite_ok"] == tr["mixed_conjectured"]})
+        tr["mixed_abstained"] = tr["mixed_evaluated"] - tr["mixed_conjectured"]
+        out["B5"] = dict(tr, **{"pass": tr["cited"] > 0 and tr["cited_ok"] == tr["cited"] and tr["mixed_conjectured"] >= 50
+                                and tr["mixed_cite_ok"] == tr["mixed_conjectured"]})          # logbook 211
     sb = lambda L, f: sum(a[L][f] for a in A["both"])                                        # noqa: E731
     silent = sum(1 for a in A["neither"] if a["L1"]["in_right"] + a["L1"]["in_wrong"] + a["L1"]["out_right"] + a["L1"]["out_wrong"] == 0)
     nw = lambda L: sum(a[L]["out_wrong"] + a[L]["in_wrong"] for a in A["neither"])          # noqa: E731
