@@ -1,0 +1,3191 @@
+{
+ "verdict": {
+  "V0": {
+   "situations_with_distinct_utilities": 9,
+   "of": 16,
+   "pass": true
+  },
+  "pooled": {
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 2684,
+    "net": 0
+   },
+   "A": {
+    "right": 189,
+    "wrong": 160,
+    "abstain": 2335,
+    "net": 29
+   },
+   "E": {
+    "right": 256,
+    "wrong": 183,
+    "abstain": 2245,
+    "net": 73
+   },
+   "R": {
+    "right": 298.3937165775401,
+    "wrong": 179.5942265795207,
+    "abstain": 2206.0120568429393,
+    "net": 118.79948999801941
+   }
+  },
+  "V1": {
+   "won": 3,
+   "tied": 8,
+   "lost": 5,
+   "p": 0.7266,
+   "net_E": 73,
+   "net_R_mean": 118.8,
+   "pass": false
+  },
+  "V2": {
+   "vs_A": {
+    "won": 1,
+    "tied": 15,
+    "lost": 0,
+    "p": 1.0,
+    "net_A": 29
+   },
+   "vs_Z": {
+    "won": 4,
+    "tied": 11,
+    "lost": 1,
+    "p": 0.375,
+    "net_Z": 0
+   },
+   "pass": true
+  },
+  "V3": {
+   "sum_expected": 127.7,
+   "realised": 73
+  },
+  "V4": {
+   "unknown_equals_zero": 16,
+   "of": 16,
+   "pass": true
+  },
+  "V5": {
+   "checked": 10378,
+   "bad": 0,
+   "pass": true
+  },
+  "favours": {
+   "E": {
+    "true bearer": 12,
+    "other bearer": 4,
+    "tie": 0
+   },
+   "A": {
+    "true bearer": 13,
+    "other bearer": 3,
+    "tie": 0
+   }
+  }
+ },
+ "situations": [
+  {
+   "situation": 0,
+   "type": "conf_source",
+   "rule": "x coach y, z mentor y => x follow z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.7831,
+   "candidates": 17,
+   "distinct_utilities": 2,
+   "all_tied": false,
+   "utilities": {
+    "carol,sam": {
+     "p_yes": 0.4198,
+     "U_yes": 26.4243,
+     "U_no": 0.0,
+     "EU": 11.0932
+    },
+    "erin,carol": {
+     "p_yes": 0.4198,
+     "U_yes": 21.2683,
+     "U_no": 0.0,
+     "EU": 8.9286
+    },
+    "karl,bob": {
+     "p_yes": 0.4198,
+     "U_yes": 26.4243,
+     "U_no": 0.0,
+     "EU": 11.0932
+    },
+    "karl,dave": {
+     "p_yes": 0.4198,
+     "U_yes": 26.4243,
+     "U_no": 0.0,
+     "EU": 11.0932
+    },
+    "karl,zack": {
+     "p_yes": 0.4198,
+     "U_yes": 26.4243,
+     "U_no": 0.0,
+     "EU": 11.0932
+    },
+    "laura,sam": {
+     "p_yes": 0.4198,
+     "U_yes": 26.4243,
+     "U_no": 0.0,
+     "EU": 11.0932
+    },
+    "nina,alice": {
+     "p_yes": 0.4198,
+     "U_yes": 26.4243,
+     "U_no": 0.0,
+     "EU": 11.0932
+    },
+    "nina,bob": {
+     "p_yes": 0.4198,
+     "U_yes": 26.4243,
+     "U_no": 0.0,
+     "EU": 11.0932
+    },
+    "paula,rita": {
+     "p_yes": 0.4198,
+     "U_yes": 21.2683,
+     "U_no": 0.0,
+     "EU": 8.9286
+    },
+    "paula,uma": {
+     "p_yes": 0.4198,
+     "U_yes": 21.2683,
+     "U_no": 0.0,
+     "EU": 8.9286
+    },
+    "paula,zack": {
+     "p_yes": 0.4198,
+     "U_yes": 21.2683,
+     "U_no": 0.0,
+     "EU": 8.9286
+    },
+    "tina,grace": {
+     "p_yes": 0.4198,
+     "U_yes": 26.4243,
+     "U_no": 0.0,
+     "EU": 11.0932
+    },
+    "uma,wendy": {
+     "p_yes": 0.4198,
+     "U_yes": 26.4243,
+     "U_no": 0.0,
+     "EU": 11.0932
+    },
+    "yara,carol": {
+     "p_yes": 0.4198,
+     "U_yes": 21.2683,
+     "U_no": 0.0,
+     "EU": 8.9286
+    },
+    "yara,dave": {
+     "p_yes": 0.4198,
+     "U_yes": 21.2683,
+     "U_no": 0.0,
+     "EU": 8.9286
+    },
+    "yara,heidi": {
+     "p_yes": 0.4198,
+     "U_yes": 21.2683,
+     "U_no": 0.0,
+     "EU": 8.9286
+    },
+    "yara,quinn": {
+     "p_yes": 0.4198,
+     "U_yes": 21.2683,
+     "U_no": 0.0,
+     "EU": 8.9286
+    }
+   },
+   "E": {
+    "question": [
+     "carol",
+     "sam"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (B: painter)": 0.7742943443391312,
+     "intermediate (B: painter)": 0.22570565566086861
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 148,
+     "net": 0
+    },
+    "EU": 11.0932
+   },
+   "A": {
+    "question": [
+     "carol",
+     "sam"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (B: painter)": 0.7742943443391312,
+     "intermediate (B: painter)": 0.22570565566086861
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 148,
+     "net": 0
+    },
+    "EU": 11.0932
+   },
+   "R": {
+    "right": 17.705882352941178,
+    "wrong": 10.411764705882353,
+    "abstain": 119.88235294117646,
+    "net": 7.294117647058823,
+    "favours": {
+     "true bearer": 14,
+     "other bearer": 3,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 148,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 69,
+    "wrong": 29,
+    "abstain": 82
+   },
+   "j9": {
+    "checked": 670,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 1,
+   "type": "conf_source",
+   "rule": "y mentor x, z train y => x coach z [bearer x, attribute B: swimmer admitted, painter excluded]",
+   "true_bearer": "source (B: swimmer)",
+   "threshold": 0.8737,
+   "candidates": 25,
+   "distinct_utilities": 1,
+   "all_tied": true,
+   "utilities": {
+    "alice,ivan": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "alice,judy": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "carol,sam": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "dave,heidi": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "dave,sam": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "judy,erin": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "judy,heidi": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "judy,sam": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "nina,grace": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "nina,oscar": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "nina,quinn": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "nina,xavier": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,alice": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,erin": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,grace": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,yara": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,zack": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "rita,nina": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "rita,victor": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "rita,xavier": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "xavier,dave": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "xavier,ivan": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "xavier,judy": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "xavier,nina": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "xavier,paula": {
+     "p_yes": 0.3854,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    }
+   },
+   "E": {
+    "question": [
+     "alice",
+     "ivan"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: swimmer)": 0.8725111832295412,
+     "intermediate (B: swimmer)": 0.12748881677045873
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 212,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "A": {
+    "question": [
+     "alice",
+     "ivan"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: swimmer)": 0.8725111832295412,
+     "intermediate (B: swimmer)": 0.12748881677045873
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 212,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "R": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstain": 212.0,
+    "net": 0.0,
+    "favours": {
+     "true bearer": 17,
+     "other bearer": 8,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 212,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 42,
+    "wrong": 10,
+    "abstain": 57
+   },
+   "j9": {
+    "checked": 645,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 2,
+   "type": "conf_source",
+   "rule": "y admire x, y coach z => x mentor z [bearer x, attribute A: baker admitted, pilot excluded]",
+   "true_bearer": "source (A: baker)",
+   "threshold": 0.7517,
+   "candidates": 24,
+   "distinct_utilities": 2,
+   "all_tied": false,
+   "utilities": {
+    "alice,carol": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "alice,erin": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "alice,victor": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "carol,uma": {
+     "p_yes": 0.44,
+     "U_yes": 28.8458,
+     "U_no": 22.4052,
+     "EU": 25.239
+    },
+    "dave,rita": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "dave,uma": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "erin,laura": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "erin,xavier": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "grace,erin": {
+     "p_yes": 0.44,
+     "U_yes": 28.8458,
+     "U_no": 22.4052,
+     "EU": 25.239
+    },
+    "grace,laura": {
+     "p_yes": 0.44,
+     "U_yes": 28.8458,
+     "U_no": 22.4052,
+     "EU": 25.239
+    },
+    "judy,grace": {
+     "p_yes": 0.44,
+     "U_yes": 28.8458,
+     "U_no": 22.4052,
+     "EU": 25.239
+    },
+    "judy,mike": {
+     "p_yes": 0.44,
+     "U_yes": 28.8458,
+     "U_no": 22.4052,
+     "EU": 25.239
+    },
+    "karl,carol": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "karl,erin": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "karl,ivan": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "karl,victor": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "nina,ivan": {
+     "p_yes": 0.44,
+     "U_yes": 28.8458,
+     "U_no": 22.4052,
+     "EU": 25.239
+    },
+    "nina,uma": {
+     "p_yes": 0.44,
+     "U_yes": 28.8458,
+     "U_no": 22.4052,
+     "EU": 25.239
+    },
+    "quinn,laura": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "quinn,rita": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "quinn,uma": {
+     "p_yes": 0.44,
+     "U_yes": 31.5607,
+     "U_no": 20.4778,
+     "EU": 25.3542
+    },
+    "wendy,alice": {
+     "p_yes": 0.44,
+     "U_yes": 28.8458,
+     "U_no": 22.4052,
+     "EU": 25.239
+    },
+    "wendy,ivan": {
+     "p_yes": 0.44,
+     "U_yes": 28.8458,
+     "U_no": 22.4052,
+     "EU": 25.239
+    },
+    "wendy,nina": {
+     "p_yes": 0.44,
+     "U_yes": 28.8458,
+     "U_no": 22.4052,
+     "EU": 25.239
+    }
+   },
+   "E": {
+    "question": [
+     "alice",
+     "carol"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (A: baker)": 0.13874400166910075,
+     "intermediate (A: baker)": 0.8612559983308993
+    },
+    "favours": "other bearer",
+    "score": {
+     "right": 10,
+     "wrong": 83,
+     "abstain": 85,
+     "net": -73
+    },
+    "EU": 25.3542
+   },
+   "A": {
+    "question": [
+     "alice",
+     "carol"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (A: baker)": 0.13874400166910075,
+     "intermediate (A: baker)": 0.8612559983308993
+    },
+    "favours": "other bearer",
+    "score": {
+     "right": 10,
+     "wrong": 83,
+     "abstain": 85,
+     "net": -73
+    },
+    "EU": 25.3542
+   },
+   "R": {
+    "right": 48.791666666666664,
+    "wrong": 37.875,
+    "abstain": 91.33333333333333,
+    "net": 10.916666666666666,
+    "favours": {
+     "true bearer": 19,
+     "other bearer": 5,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 178,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 43,
+    "wrong": 22,
+    "abstain": 71
+   },
+   "j9": {
+    "checked": 655,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 3,
+   "type": "conf_source",
+   "rule": "x advise y, y coach z => x call z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "true_bearer": "source (A: pilot)",
+   "threshold": 0.8612,
+   "candidates": 27,
+   "distinct_utilities": 2,
+   "all_tied": false,
+   "utilities": {
+    "alice,grace": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "alice,ivan": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "alice,karl": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "alice,laura": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "alice,oscar": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "alice,quinn": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "alice,xavier": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "alice,yara": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "erin,bob": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "erin,grace": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "erin,judy": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "erin,karl": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "erin,laura": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "erin,tina": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "heidi,laura": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "heidi,yara": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "laura,oscar": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "laura,tina": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "laura,victor": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "quinn,bob": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "quinn,heidi": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "rita,oscar": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "uma,bob": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "uma,heidi": {
+     "p_yes": 0.38,
+     "U_yes": 21.3352,
+     "U_no": 0.0,
+     "EU": 8.1073
+    },
+    "xavier,alice": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "xavier,yara": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    },
+    "xavier,zack": {
+     "p_yes": 0.38,
+     "U_yes": 22.5756,
+     "U_no": 0.0,
+     "EU": 8.5787
+    }
+   },
+   "E": {
+    "question": [
+     "alice",
+     "grace"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (A: pilot)": 0.900694547066647,
+     "intermediate (A: pilot)": 0.09930545293335304
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 65,
+     "wrong": 26,
+     "abstain": 86,
+     "net": 39
+    },
+    "EU": 8.5787
+   },
+   "A": {
+    "question": [
+     "alice",
+     "grace"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (A: pilot)": 0.900694547066647,
+     "intermediate (A: pilot)": 0.09930545293335304
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 65,
+     "wrong": 26,
+     "abstain": 86,
+     "net": 39
+    },
+    "EU": 8.5787
+   },
+   "R": {
+    "right": 29.555555555555557,
+    "wrong": 17.25925925925926,
+    "abstain": 130.1851851851852,
+    "net": 12.296296296296296,
+    "favours": {
+     "true bearer": 23,
+     "other bearer": 4,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 177,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 41,
+    "wrong": 26,
+    "abstain": 90
+   },
+   "j9": {
+    "checked": 671,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 4,
+   "type": "conf_intermediate",
+   "rule": "y mentor x, z follow y => x train z [bearer x, attribute B: swimmer admitted, painter excluded]",
+   "true_bearer": "intermediate (B: swimmer)",
+   "threshold": 0.7869,
+   "candidates": 17,
+   "distinct_utilities": 2,
+   "all_tied": false,
+   "utilities": {
+    "carol,karl": {
+     "p_yes": 0.4355,
+     "U_yes": 17.401,
+     "U_no": 0.0,
+     "EU": 7.5776
+    },
+    "carol,nina": {
+     "p_yes": 0.4355,
+     "U_yes": 17.401,
+     "U_no": 0.0,
+     "EU": 7.5776
+    },
+    "carol,rita": {
+     "p_yes": 0.4355,
+     "U_yes": 17.401,
+     "U_no": 0.0,
+     "EU": 7.5776
+    },
+    "grace,nina": {
+     "p_yes": 0.4355,
+     "U_yes": 17.401,
+     "U_no": 0.0,
+     "EU": 7.5776
+    },
+    "karl,carol": {
+     "p_yes": 0.4355,
+     "U_yes": 17.401,
+     "U_no": 0.0,
+     "EU": 7.5776
+    },
+    "karl,frank": {
+     "p_yes": 0.4355,
+     "U_yes": 17.401,
+     "U_no": 0.0,
+     "EU": 7.5776
+    },
+    "karl,laura": {
+     "p_yes": 0.4355,
+     "U_yes": 17.401,
+     "U_no": 0.0,
+     "EU": 7.5776
+    },
+    "karl,sam": {
+     "p_yes": 0.4355,
+     "U_yes": 17.401,
+     "U_no": 0.0,
+     "EU": 7.5776
+    },
+    "karl,uma": {
+     "p_yes": 0.4355,
+     "U_yes": 17.401,
+     "U_no": 0.0,
+     "EU": 7.5776
+    },
+    "rita,bob": {
+     "p_yes": 0.4355,
+     "U_yes": 22.3728,
+     "U_no": 0.0,
+     "EU": 9.7427
+    },
+    "rita,karl": {
+     "p_yes": 0.4355,
+     "U_yes": 22.3728,
+     "U_no": 0.0,
+     "EU": 9.7427
+    },
+    "rita,sam": {
+     "p_yes": 0.4355,
+     "U_yes": 22.3728,
+     "U_no": 0.0,
+     "EU": 9.7427
+    },
+    "rita,tina": {
+     "p_yes": 0.4355,
+     "U_yes": 22.3728,
+     "U_no": 0.0,
+     "EU": 9.7427
+    },
+    "tina,rita": {
+     "p_yes": 0.4355,
+     "U_yes": 17.401,
+     "U_no": 0.0,
+     "EU": 7.5776
+    },
+    "uma,tina": {
+     "p_yes": 0.4355,
+     "U_yes": 22.3728,
+     "U_no": 0.0,
+     "EU": 9.7427
+    },
+    "zack,alice": {
+     "p_yes": 0.4355,
+     "U_yes": 22.3728,
+     "U_no": 0.0,
+     "EU": 9.7427
+    },
+    "zack,quinn": {
+     "p_yes": 0.4355,
+     "U_yes": 22.3728,
+     "U_no": 0.0,
+     "EU": 9.7427
+    }
+   },
+   "E": {
+    "question": [
+     "rita",
+     "bob"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: swimmer)": 0.1707556427870461,
+     "intermediate (B: swimmer)": 0.8292443572129539
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 67,
+     "wrong": 23,
+     "abstain": 70,
+     "net": 44
+    },
+    "EU": 9.7427
+   },
+   "A": {
+    "question": [
+     "carol",
+     "karl"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (B: swimmer)": 0.24602573807721426,
+     "intermediate (B: swimmer)": 0.7539742619227857
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 160,
+     "net": 0
+    },
+    "EU": 7.5776
+   },
+   "R": {
+    "right": 28.176470588235293,
+    "wrong": 17.11764705882353,
+    "abstain": 114.70588235294117,
+    "net": 11.058823529411764,
+    "favours": {
+     "true bearer": 15,
+     "other bearer": 2,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 160,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 47,
+    "wrong": 17,
+    "abstain": 93
+   },
+   "j9": {
+    "checked": 646,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 5,
+   "type": "conf_intermediate",
+   "rule": "x advise y, y coach z => x admire z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "intermediate (B: painter)",
+   "threshold": 0.8866,
+   "candidates": 14,
+   "distinct_utilities": 1,
+   "all_tied": true,
+   "utilities": {
+    "ivan,heidi": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "ivan,rita": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "ivan,wendy": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "karl,victor": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "laura,mike": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "laura,paula": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,mike": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "quinn,grace": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "quinn,yara": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "sam,mike": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "yara,dave": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "yara,heidi": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "yara,laura": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "zack,uma": {
+     "p_yes": 0.3852,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    }
+   },
+   "E": {
+    "question": [
+     "ivan",
+     "heidi"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: painter)": 0.8606507557032295,
+     "intermediate (B: painter)": 0.13934924429677054
+    },
+    "favours": "other bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 155,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "A": {
+    "question": [
+     "ivan",
+     "heidi"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: painter)": 0.8606507557032295,
+     "intermediate (B: painter)": 0.13934924429677054
+    },
+    "favours": "other bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 155,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "R": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstain": 155.0,
+    "net": 0.0,
+    "favours": {
+     "true bearer": 10,
+     "other bearer": 4,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 155,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 63,
+    "wrong": 13,
+    "abstain": 63
+   },
+   "j9": {
+    "checked": 627,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 6,
+   "type": "conf_intermediate",
+   "rule": "x admire y, y help z => x advise z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "intermediate (B: painter)",
+   "threshold": 0.8753,
+   "candidates": 20,
+   "distinct_utilities": 1,
+   "all_tied": true,
+   "utilities": {
+    "dave,uma": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "grace,yara": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "heidi,erin": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "heidi,karl": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "heidi,mike": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "heidi,uma": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "ivan,erin": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "ivan,karl": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "ivan,mike": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "mike,erin": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "mike,karl": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "nina,yara": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,alice": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,laura": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,uma": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "quinn,victor": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "victor,uma": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "wendy,victor": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "wendy,xavier": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "xavier,sam": {
+     "p_yes": 0.3936,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    }
+   },
+   "E": {
+    "question": [
+     "dave",
+     "uma"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: painter)": 0.15070722243084242,
+     "intermediate (B: painter)": 0.8492927775691576
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 178,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "A": {
+    "question": [
+     "dave",
+     "uma"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: painter)": 0.15070722243084242,
+     "intermediate (B: painter)": 0.8492927775691576
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 178,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "R": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstain": 178.0,
+    "net": 0.0,
+    "favours": {
+     "true bearer": 18,
+     "other bearer": 2,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 178,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 60,
+    "wrong": 23,
+    "abstain": 78
+   },
+   "j9": {
+    "checked": 670,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 7,
+   "type": "conf_intermediate",
+   "rule": "y advise x, y help z => x visit z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "true_bearer": "intermediate (A: pilot)",
+   "threshold": 0.8281,
+   "candidates": 22,
+   "distinct_utilities": 2,
+   "all_tied": false,
+   "utilities": {
+    "dave,rita": {
+     "p_yes": 0.4069,
+     "U_yes": 18.4533,
+     "U_no": 0.0,
+     "EU": 7.5079
+    },
+    "dave,xavier": {
+     "p_yes": 0.4069,
+     "U_yes": 18.4533,
+     "U_no": 0.0,
+     "EU": 7.5079
+    },
+    "erin,judy": {
+     "p_yes": 0.4069,
+     "U_yes": 18.4533,
+     "U_no": 0.0,
+     "EU": 7.5079
+    },
+    "erin,karl": {
+     "p_yes": 0.4069,
+     "U_yes": 18.4533,
+     "U_no": 0.0,
+     "EU": 7.5079
+    },
+    "erin,rita": {
+     "p_yes": 0.4069,
+     "U_yes": 18.4533,
+     "U_no": 0.0,
+     "EU": 7.5079
+    },
+    "erin,xavier": {
+     "p_yes": 0.4069,
+     "U_yes": 18.4533,
+     "U_no": 0.0,
+     "EU": 7.5079
+    },
+    "grace,uma": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "mike,nina": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "nina,laura": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "nina,paula": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "nina,uma": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "nina,yara": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "oscar,uma": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "tina,quinn": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "victor,judy": {
+     "p_yes": 0.4069,
+     "U_yes": 18.4533,
+     "U_no": 0.0,
+     "EU": 7.5079
+    },
+    "victor,karl": {
+     "p_yes": 0.4069,
+     "U_yes": 18.4533,
+     "U_no": 0.0,
+     "EU": 7.5079
+    },
+    "wendy,uma": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "xavier,laura": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "xavier,quinn": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "xavier,sam": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "xavier,wendy": {
+     "p_yes": 0.4069,
+     "U_yes": 20.8498,
+     "U_no": 0.0,
+     "EU": 8.483
+    },
+    "zack,karl": {
+     "p_yes": 0.4069,
+     "U_yes": 18.4533,
+     "U_no": 0.0,
+     "EU": 7.5079
+    }
+   },
+   "E": {
+    "question": [
+     "grace",
+     "uma"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (A: pilot)": 0.7481367257774351,
+     "intermediate (A: pilot)": 0.25186327422256494
+    },
+    "favours": "other bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 164,
+     "net": 0
+    },
+    "EU": 8.483
+   },
+   "A": {
+    "question": [
+     "dave",
+     "rita"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (A: pilot)": 0.25186327422256494,
+     "intermediate (A: pilot)": 0.7481367257774351
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 164,
+     "net": 0
+    },
+    "EU": 7.5079
+   },
+   "R": {
+    "right": 21.636363636363637,
+    "wrong": 13.5,
+    "abstain": 128.86363636363637,
+    "net": 8.136363636363637,
+    "favours": {
+     "true bearer": 16,
+     "other bearer": 6,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 164,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 52,
+    "wrong": 19,
+    "abstain": 76
+   },
+   "j9": {
+    "checked": 626,
+    "bad": 0
+   },
+   "seed": 5
+  },
+  {
+   "situation": 0,
+   "type": "conf_source",
+   "rule": "y mentor x, z help y => x follow z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "true_bearer": "source (A: pilot)",
+   "threshold": 0.8725,
+   "candidates": 17,
+   "distinct_utilities": 1,
+   "all_tied": true,
+   "utilities": {
+    "bob,alice": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "bob,grace": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "carol,alice": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "carol,grace": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "grace,victor": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "grace,wendy": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "heidi,ivan": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "heidi,karl": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "judy,ivan": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "nina,bob": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "nina,erin": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,alice": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,grace": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "quinn,oscar": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "wendy,dave": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "wendy,victor": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "wendy,xavier": {
+     "p_yes": 0.4052,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    }
+   },
+   "E": {
+    "question": [
+     "bob",
+     "alice"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (A: pilot)": 0.7197898423817863,
+     "intermediate (A: pilot)": 0.2802101576182137
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 169,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "A": {
+    "question": [
+     "bob",
+     "alice"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (A: pilot)": 0.7197898423817863,
+     "intermediate (A: pilot)": 0.2802101576182137
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 169,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "R": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstain": 169.0,
+    "net": 0.0,
+    "favours": {
+     "true bearer": 12,
+     "other bearer": 5,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 169,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 69,
+    "wrong": 38,
+    "abstain": 68
+   },
+   "j9": {
+    "checked": 672,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 1,
+   "type": "conf_source",
+   "rule": "y visit x, z admire y => x invite z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.8861,
+   "candidates": 18,
+   "distinct_utilities": 1,
+   "all_tied": true,
+   "utilities": {
+    "grace,carol": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "judy,frank": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "judy,ivan": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "judy,nina": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "judy,zack": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "nina,carol": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "nina,dave": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "oscar,carol": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "uma,heidi": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "uma,ivan": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "uma,mike": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "uma,victor": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "victor,carol": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "xavier,carol": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "xavier,quinn": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "yara,carol": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "yara,quinn": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "zack,yara": {
+     "p_yes": 0.3866,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    }
+   },
+   "E": {
+    "question": [
+     "grace",
+     "carol"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (B: painter)": 0.7252226643926473,
+     "intermediate (B: painter)": 0.2747773356073527
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 183,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "A": {
+    "question": [
+     "grace",
+     "carol"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (B: painter)": 0.7252226643926473,
+     "intermediate (B: painter)": 0.2747773356073527
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 183,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "R": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstain": 183.0,
+    "net": 0.0,
+    "favours": {
+     "true bearer": 15,
+     "other bearer": 3,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 183,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 61,
+    "wrong": 37,
+    "abstain": 43
+   },
+   "j9": {
+    "checked": 651,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 2,
+   "type": "conf_source",
+   "rule": "x invite y, y coach z => x admire z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.8811,
+   "candidates": 18,
+   "distinct_utilities": 2,
+   "all_tied": false,
+   "utilities": {
+    "alice,grace": {
+     "p_yes": 0.367,
+     "U_yes": 17.0404,
+     "U_no": 0.0,
+     "EU": 6.2534
+    },
+    "alice,nina": {
+     "p_yes": 0.367,
+     "U_yes": 17.0404,
+     "U_no": 0.0,
+     "EU": 6.2534
+    },
+    "alice,quinn": {
+     "p_yes": 0.367,
+     "U_yes": 17.0404,
+     "U_no": 0.0,
+     "EU": 6.2534
+    },
+    "ivan,zack": {
+     "p_yes": 0.367,
+     "U_yes": 17.0404,
+     "U_no": 0.0,
+     "EU": 6.2534
+    },
+    "karl,wendy": {
+     "p_yes": 0.367,
+     "U_yes": 17.0404,
+     "U_no": 0.0,
+     "EU": 6.2534
+    },
+    "karl,zack": {
+     "p_yes": 0.367,
+     "U_yes": 17.0404,
+     "U_no": 0.0,
+     "EU": 6.2534
+    },
+    "laura,tina": {
+     "p_yes": 0.367,
+     "U_yes": 17.0404,
+     "U_no": 0.0,
+     "EU": 6.2534
+    },
+    "rita,tina": {
+     "p_yes": 0.367,
+     "U_yes": 17.0404,
+     "U_no": 0.0,
+     "EU": 6.2534
+    },
+    "sam,quinn": {
+     "p_yes": 0.367,
+     "U_yes": 15.0929,
+     "U_no": 0.0,
+     "EU": 5.5387
+    },
+    "sam,xavier": {
+     "p_yes": 0.367,
+     "U_yes": 15.0929,
+     "U_no": 0.0,
+     "EU": 5.5387
+    },
+    "tina,wendy": {
+     "p_yes": 0.367,
+     "U_yes": 15.0929,
+     "U_no": 0.0,
+     "EU": 5.5387
+    },
+    "uma,ivan": {
+     "p_yes": 0.367,
+     "U_yes": 15.0929,
+     "U_no": 0.0,
+     "EU": 5.5387
+    },
+    "uma,quinn": {
+     "p_yes": 0.367,
+     "U_yes": 15.0929,
+     "U_no": 0.0,
+     "EU": 5.5387
+    },
+    "uma,sam": {
+     "p_yes": 0.367,
+     "U_yes": 15.0929,
+     "U_no": 0.0,
+     "EU": 5.5387
+    },
+    "uma,wendy": {
+     "p_yes": 0.367,
+     "U_yes": 15.0929,
+     "U_no": 0.0,
+     "EU": 5.5387
+    },
+    "victor,rita": {
+     "p_yes": 0.367,
+     "U_yes": 15.0929,
+     "U_no": 0.0,
+     "EU": 5.5387
+    },
+    "wendy,grace": {
+     "p_yes": 0.367,
+     "U_yes": 15.0929,
+     "U_no": 0.0,
+     "EU": 5.5387
+    },
+    "wendy,sam": {
+     "p_yes": 0.367,
+     "U_yes": 15.0929,
+     "U_no": 0.0,
+     "EU": 5.5387
+    }
+   },
+   "E": {
+    "question": [
+     "alice",
+     "grace"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (B: painter)": 0.7415005861664713,
+     "intermediate (B: painter)": 0.2584994138335287
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 132,
+     "net": 0
+    },
+    "EU": 6.2534
+   },
+   "A": {
+    "question": [
+     "alice",
+     "grace"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (B: painter)": 0.7415005861664713,
+     "intermediate (B: painter)": 0.2584994138335287
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 132,
+     "net": 0
+    },
+    "EU": 6.2534
+   },
+   "R": {
+    "right": 25.444444444444443,
+    "wrong": 12.88888888888889,
+    "abstain": 93.66666666666667,
+    "net": 12.555555555555555,
+    "favours": {
+     "true bearer": 17,
+     "other bearer": 1,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 132,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 59,
+    "wrong": 14,
+    "abstain": 52
+   },
+   "j9": {
+    "checked": 614,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 3,
+   "type": "conf_source",
+   "rule": "x coach y, y invite z => x advise z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "source (B: painter)",
+   "threshold": 0.7395,
+   "candidates": 24,
+   "distinct_utilities": 2,
+   "all_tied": false,
+   "utilities": {
+    "alice,frank": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "alice,grace": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "alice,oscar": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "alice,tina": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "alice,wendy": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "alice,zack": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "frank,grace": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "frank,tina": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "frank,wendy": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "frank,zack": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "judy,oscar": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "judy,sam": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "nina,karl": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    },
+    "nina,oscar": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    },
+    "sam,dave": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    },
+    "uma,sam": {
+     "p_yes": 0.4494,
+     "U_yes": 29.1081,
+     "U_no": 19.8445,
+     "EU": 24.0079
+    },
+    "wendy,bob": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    },
+    "wendy,frank": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    },
+    "wendy,judy": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    },
+    "wendy,sam": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    },
+    "wendy,zack": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    },
+    "xavier,laura": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    },
+    "xavier,oscar": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    },
+    "xavier,zack": {
+     "p_yes": 0.4494,
+     "U_yes": 26.0619,
+     "U_no": 22.164,
+     "EU": 23.9159
+    }
+   },
+   "E": {
+    "question": [
+     "alice",
+     "frank"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: painter)": 0.8496613249628284,
+     "intermediate (B: painter)": 0.1503386750371717
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 55,
+     "wrong": 31,
+     "abstain": 77,
+     "net": 24
+    },
+    "EU": 24.0079
+   },
+   "A": {
+    "question": [
+     "alice",
+     "frank"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: painter)": 0.8496613249628284,
+     "intermediate (B: painter)": 0.1503386750371717
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 55,
+     "wrong": 31,
+     "abstain": 77,
+     "net": 24
+    },
+    "EU": 24.0079
+   },
+   "R": {
+    "right": 47.333333333333336,
+    "wrong": 37.166666666666664,
+    "abstain": 78.5,
+    "net": 10.166666666666666,
+    "favours": {
+     "true bearer": 20,
+     "other bearer": 4,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 163,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 54,
+    "wrong": 11,
+    "abstain": 88
+   },
+   "j9": {
+    "checked": 639,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 4,
+   "type": "conf_intermediate",
+   "rule": "x admire y, z train y => x mentor z [bearer x, attribute A: baker admitted, pilot excluded]",
+   "true_bearer": "intermediate (A: baker)",
+   "threshold": 0.7796,
+   "candidates": 16,
+   "distinct_utilities": 2,
+   "all_tied": false,
+   "utilities": {
+    "dave,yara": {
+     "p_yes": 0.4425,
+     "U_yes": 22.6426,
+     "U_no": 0.0,
+     "EU": 10.02
+    },
+    "erin,karl": {
+     "p_yes": 0.4425,
+     "U_yes": 19.721,
+     "U_no": 0.0,
+     "EU": 8.7271
+    },
+    "erin,xavier": {
+     "p_yes": 0.4425,
+     "U_yes": 19.721,
+     "U_no": 0.0,
+     "EU": 8.7271
+    },
+    "frank,yara": {
+     "p_yes": 0.4425,
+     "U_yes": 22.6426,
+     "U_no": 0.0,
+     "EU": 10.02
+    },
+    "oscar,bob": {
+     "p_yes": 0.4425,
+     "U_yes": 22.6426,
+     "U_no": 0.0,
+     "EU": 10.02
+    },
+    "paula,judy": {
+     "p_yes": 0.4425,
+     "U_yes": 19.721,
+     "U_no": 0.0,
+     "EU": 8.7271
+    },
+    "paula,mike": {
+     "p_yes": 0.4425,
+     "U_yes": 19.721,
+     "U_no": 0.0,
+     "EU": 8.7271
+    },
+    "paula,yara": {
+     "p_yes": 0.4425,
+     "U_yes": 19.721,
+     "U_no": 0.0,
+     "EU": 8.7271
+    },
+    "quinn,frank": {
+     "p_yes": 0.4425,
+     "U_yes": 22.6426,
+     "U_no": 0.0,
+     "EU": 10.02
+    },
+    "quinn,yara": {
+     "p_yes": 0.4425,
+     "U_yes": 22.6426,
+     "U_no": 0.0,
+     "EU": 10.02
+    },
+    "tina,yara": {
+     "p_yes": 0.4425,
+     "U_yes": 22.6426,
+     "U_no": 0.0,
+     "EU": 10.02
+    },
+    "wendy,nina": {
+     "p_yes": 0.4425,
+     "U_yes": 22.6426,
+     "U_no": 0.0,
+     "EU": 10.02
+    },
+    "wendy,quinn": {
+     "p_yes": 0.4425,
+     "U_yes": 22.6426,
+     "U_no": 0.0,
+     "EU": 10.02
+    },
+    "wendy,xavier": {
+     "p_yes": 0.4425,
+     "U_yes": 22.6426,
+     "U_no": 0.0,
+     "EU": 10.02
+    },
+    "yara,dave": {
+     "p_yes": 0.4425,
+     "U_yes": 19.721,
+     "U_no": 0.0,
+     "EU": 8.7271
+    },
+    "yara,sam": {
+     "p_yes": 0.4425,
+     "U_yes": 19.721,
+     "U_no": 0.0,
+     "EU": 8.7271
+    }
+   },
+   "E": {
+    "question": [
+     "dave",
+     "yara"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (A: baker)": 0.7525773195876287,
+     "intermediate (A: baker)": 0.24742268041237112
+    },
+    "favours": "other bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 174,
+     "net": 0
+    },
+    "EU": 10.02
+   },
+   "A": {
+    "question": [
+     "dave",
+     "yara"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (A: baker)": 0.7525773195876287,
+     "intermediate (A: baker)": 0.24742268041237112
+    },
+    "favours": "other bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 174,
+     "net": 0
+    },
+    "EU": 10.02
+   },
+   "R": {
+    "right": 20.75,
+    "wrong": 13.375,
+    "abstain": 139.875,
+    "net": 7.375,
+    "favours": {
+     "true bearer": 11,
+     "other bearer": 5,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 174,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 57,
+    "wrong": 32,
+    "abstain": 64
+   },
+   "j9": {
+    "checked": 640,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 5,
+   "type": "conf_intermediate",
+   "rule": "x coach y, z help y => x mentor z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "true_bearer": "intermediate (A: pilot)",
+   "threshold": 0.9133,
+   "candidates": 12,
+   "distinct_utilities": 1,
+   "all_tied": true,
+   "utilities": {
+    "carol,alice": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "carol,karl": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "carol,quinn": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "carol,rita": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "carol,wendy": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "ivan,paula": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "ivan,tina": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "karl,erin": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "quinn,dave": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "wendy,karl": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "wendy,victor": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "wendy,xavier": {
+     "p_yes": 0.3847,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    }
+   },
+   "E": {
+    "question": [
+     "carol",
+     "alice"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (A: pilot)": 0.1615680942669386,
+     "intermediate (A: pilot)": 0.8384319057330615
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 167,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "A": {
+    "question": [
+     "carol",
+     "alice"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (A: pilot)": 0.1615680942669386,
+     "intermediate (A: pilot)": 0.8384319057330615
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 167,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "R": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstain": 167.0,
+    "net": 0.0,
+    "favours": {
+     "true bearer": 10,
+     "other bearer": 2,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 167,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 70,
+    "wrong": 26,
+    "abstain": 67
+   },
+   "j9": {
+    "checked": 658,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 6,
+   "type": "conf_intermediate",
+   "rule": "y follow x, z invite y => x visit z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "intermediate (B: painter)",
+   "threshold": 0.7317,
+   "candidates": 16,
+   "distinct_utilities": 2,
+   "all_tied": false,
+   "utilities": {
+    "bob,yara": {
+     "p_yes": 0.4583,
+     "U_yes": 28.23,
+     "U_no": 20.6783,
+     "EU": 24.1395
+    },
+    "dave,frank": {
+     "p_yes": 0.4583,
+     "U_yes": 25.6341,
+     "U_no": 22.7723,
+     "EU": 24.084
+    },
+    "dave,yara": {
+     "p_yes": 0.4583,
+     "U_yes": 25.6341,
+     "U_no": 22.7723,
+     "EU": 24.084
+    },
+    "heidi,tina": {
+     "p_yes": 0.4583,
+     "U_yes": 28.23,
+     "U_no": 20.6783,
+     "EU": 24.1395
+    },
+    "ivan,heidi": {
+     "p_yes": 0.4583,
+     "U_yes": 28.23,
+     "U_no": 20.6783,
+     "EU": 24.1395
+    },
+    "judy,oscar": {
+     "p_yes": 0.4583,
+     "U_yes": 25.6341,
+     "U_no": 22.7723,
+     "EU": 24.084
+    },
+    "laura,heidi": {
+     "p_yes": 0.4583,
+     "U_yes": 28.23,
+     "U_no": 20.6783,
+     "EU": 24.1395
+    },
+    "mike,grace": {
+     "p_yes": 0.4583,
+     "U_yes": 28.23,
+     "U_no": 20.6783,
+     "EU": 24.1395
+    },
+    "mike,laura": {
+     "p_yes": 0.4583,
+     "U_yes": 28.23,
+     "U_no": 20.6783,
+     "EU": 24.1395
+    },
+    "nina,bob": {
+     "p_yes": 0.4583,
+     "U_yes": 28.23,
+     "U_no": 20.6783,
+     "EU": 24.1395
+    },
+    "nina,laura": {
+     "p_yes": 0.4583,
+     "U_yes": 28.23,
+     "U_no": 20.6783,
+     "EU": 24.1395
+    },
+    "nina,paula": {
+     "p_yes": 0.4583,
+     "U_yes": 28.23,
+     "U_no": 20.6783,
+     "EU": 24.1395
+    },
+    "nina,yara": {
+     "p_yes": 0.4583,
+     "U_yes": 28.23,
+     "U_no": 20.6783,
+     "EU": 24.1395
+    },
+    "yara,ivan": {
+     "p_yes": 0.4583,
+     "U_yes": 25.6341,
+     "U_no": 22.7723,
+     "EU": 24.084
+    },
+    "yara,judy": {
+     "p_yes": 0.4583,
+     "U_yes": 25.6341,
+     "U_no": 22.7723,
+     "EU": 24.084
+    },
+    "yara,xavier": {
+     "p_yes": 0.4583,
+     "U_yes": 25.6341,
+     "U_no": 22.7723,
+     "EU": 24.084
+    }
+   },
+   "E": {
+    "question": [
+     "bob",
+     "yara"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (B: painter)": 0.21780664883454337,
+     "intermediate (B: painter)": 0.7821933511654565
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 59,
+     "wrong": 20,
+     "abstain": 87,
+     "net": 39
+    },
+    "EU": 24.1395
+   },
+   "A": {
+    "question": [
+     "bob",
+     "yara"
+    ],
+    "answer": "no",
+    "weights": {
+     "source (B: painter)": 0.21780664883454337,
+     "intermediate (B: painter)": 0.7821933511654565
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 59,
+     "wrong": 20,
+     "abstain": 87,
+     "net": 39
+    },
+    "EU": 24.1395
+   },
+   "R": {
+    "right": 59.0,
+    "wrong": 20.0,
+    "abstain": 87.0,
+    "net": 39.0,
+    "favours": {
+     "true bearer": 16,
+     "other bearer": 0,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 166,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 39,
+    "wrong": 19,
+    "abstain": 78
+   },
+   "j9": {
+    "checked": 645,
+    "bad": 0
+   },
+   "seed": 11
+  },
+  {
+   "situation": 7,
+   "type": "conf_intermediate",
+   "rule": "y invite x, z train y => x coach z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "true_bearer": "intermediate (B: painter)",
+   "threshold": 0.8657,
+   "candidates": 22,
+   "distinct_utilities": 1,
+   "all_tied": true,
+   "utilities": {
+    "alice,nina": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "bob,alice": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "bob,laura": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "bob,uma": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "carol,paula": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "carol,quinn": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "carol,rita": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "frank,ivan": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "frank,paula": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "grace,karl": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "grace,nina": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "grace,uma": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "laura,alice": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "laura,wendy": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "mike,carol": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,grace": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "paula,laura": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "rita,nina": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "victor,paula": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "victor,quinn": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "victor,rita": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    },
+    "xavier,uma": {
+     "p_yes": 0.3966,
+     "U_yes": 0.0,
+     "U_no": 0.0,
+     "EU": 0.0
+    }
+   },
+   "E": {
+    "question": [
+     "alice",
+     "nina"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: painter)": 0.1494558835042668,
+     "intermediate (B: painter)": 0.8505441164957331
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 158,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "A": {
+    "question": [
+     "alice",
+     "nina"
+    ],
+    "answer": "yes",
+    "weights": {
+     "source (B: painter)": 0.1494558835042668,
+     "intermediate (B: painter)": 0.8505441164957331
+    },
+    "favours": "true bearer",
+    "score": {
+     "right": 0,
+     "wrong": 0,
+     "abstain": 158,
+     "net": 0
+    },
+    "EU": 0.0
+   },
+   "R": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "abstain": 158.0,
+    "net": 0.0,
+    "favours": {
+     "true bearer": 20,
+     "other bearer": 2,
+     "tie": 0
+    }
+   },
+   "Z": {
+    "right": 0,
+    "wrong": 0,
+    "abstain": 158,
+    "net": 0
+   },
+   "unknown_equals_zero": true,
+   "agreeing": {
+    "right": 51,
+    "wrong": 30,
+    "abstain": 67
+   },
+   "j9": {
+    "checked": 649,
+    "bad": 0
+   },
+   "seed": 11
+  }
+ ]
+}
