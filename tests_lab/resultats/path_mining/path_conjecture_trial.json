@@ -1,0 +1,729 @@
+{
+ "scenario": {
+  "held_out": {
+   "one_path": [
+    "bob",
+    "mike"
+   ],
+   "two_paths": [
+    "frank",
+    "rita"
+   ],
+   "divergence": [
+    "bob",
+    "sam"
+   ]
+  },
+  "facts": 113
+ },
+ "U3": {
+  "support_counter_all_pairs": [
+   24,
+   35
+  ],
+  "record": [
+   24,
+   34
+  ]
+ },
+ "T1": {
+  "agree": {
+   "claim": "advise(frank,rita)",
+   "status": "conjecture",
+   "rule": "x mentor y, y help z => x advise z",
+   "support": 24,
+   "counter": 34,
+   "condition": [
+    {
+     "bearer": "source (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    },
+    {
+     "bearer": "intermediate (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    }
+   ],
+   "bearers": [
+    "intermediate (job: pilot)",
+    "source (job: pilot)"
+   ],
+   "bearer": "undetermined",
+   "per_bearer": {
+    "source (job: pilot)": {
+     "prediction": "yes",
+     "reason": "frank is pilot"
+    },
+    "intermediate (job: pilot)": {
+     "prediction": "yes",
+     "reason": "admissible path via dave (pilot), judy (pilot)"
+    }
+   },
+   "conflicts": [],
+   "paths": [
+    {
+     "via": "dave",
+     "links": [
+      [
+       "mentor",
+       "frank",
+       "dave"
+      ],
+      [
+       "help",
+       "dave",
+       "rita"
+      ]
+     ],
+     "admissible_under": [
+      "intermediate (job: pilot)",
+      "source (job: pilot)"
+     ],
+     "cited": true,
+     "sentences": [
+      [
+       "Frank mentors Dave."
+      ],
+      [
+       "Dave helps Rita."
+      ]
+     ]
+    },
+    {
+     "via": "judy",
+     "links": [
+      [
+       "mentor",
+       "frank",
+       "judy"
+      ],
+      [
+       "help",
+       "judy",
+       "rita"
+      ]
+     ],
+     "admissible_under": [
+      "intermediate (job: pilot)",
+      "source (job: pilot)"
+     ],
+     "cited": true,
+     "sentences": [
+      [
+       "Frank mentors Judy."
+      ],
+      [
+       "Judy helps Rita."
+      ]
+     ]
+    }
+   ]
+  },
+  "diverge": {
+   "claim": "advise(bob,sam)",
+   "status": "abstain",
+   "rule": "x mentor y, y help z => x advise z",
+   "support": 24,
+   "counter": 34,
+   "condition": [
+    {
+     "bearer": "source (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    },
+    {
+     "bearer": "intermediate (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    }
+   ],
+   "bearers": [
+    "intermediate (job: pilot)",
+    "source (job: pilot)"
+   ],
+   "bearer": "ambiguous",
+   "per_bearer": {
+    "source (job: pilot)": {
+     "prediction": "yes",
+     "reason": "bob is pilot"
+    },
+    "intermediate (job: pilot)": {
+     "prediction": "no",
+     "reason": "excluded: carol is baker"
+    }
+   },
+   "divergence": {
+    "pair": [
+     "bob",
+     "sam"
+    ],
+    "question": "advise(bob,sam)?",
+    "yes_predicted_by": [
+     "source (job: pilot)"
+    ],
+    "no_predicted_by": [
+     "intermediate (job: pilot)"
+    ],
+    "if_yes": "favours source (job: pilot) x18.7",
+    "if_no": "favours intermediate (job: pilot) x3.4"
+   },
+   "conflicts": [],
+   "paths": [
+    {
+     "via": "carol",
+     "links": [
+      [
+       "mentor",
+       "bob",
+       "carol"
+      ],
+      [
+       "help",
+       "carol",
+       "sam"
+      ]
+     ],
+     "admissible_under": [
+      "source (job: pilot)"
+     ],
+     "cited": false,
+     "sentences": [
+      [
+       "Bob mentors Carol."
+      ],
+      [
+       "Carol helps Sam."
+      ]
+     ]
+    }
+   ]
+  },
+  "observation_pair": {
+   "claim": "advise(bob,sam)",
+   "status": "abstain",
+   "rule": "x mentor y, y help z => x advise z",
+   "support": 24,
+   "counter": 34,
+   "condition": [
+    {
+     "bearer": "source (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    },
+    {
+     "bearer": "intermediate (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    }
+   ],
+   "bearers": [
+    "intermediate (job: pilot)",
+    "source (job: pilot)"
+   ],
+   "bearer": "ambiguous",
+   "per_bearer": {
+    "source (job: pilot)": {
+     "prediction": "yes",
+     "reason": "bob is pilot"
+    },
+    "intermediate (job: pilot)": {
+     "prediction": "no",
+     "reason": "excluded: carol is baker"
+    }
+   },
+   "divergence": {
+    "pair": [
+     "bob",
+     "sam"
+    ],
+    "question": "advise(bob,sam)?",
+    "yes_predicted_by": [
+     "source (job: pilot)"
+    ],
+    "no_predicted_by": [
+     "intermediate (job: pilot)"
+    ],
+    "if_yes": "favours source (job: pilot) x18.7",
+    "if_no": "favours intermediate (job: pilot) x3.4"
+   },
+   "conflicts": [],
+   "paths": [
+    {
+     "via": "carol",
+     "links": [
+      [
+       "mentor",
+       "bob",
+       "carol"
+      ],
+      [
+       "help",
+       "carol",
+       "sam"
+      ]
+     ],
+     "admissible_under": [
+      "source (job: pilot)"
+     ],
+     "cited": false,
+     "sentences": [
+      [
+       "Bob mentors Carol."
+      ],
+      [
+       "Carol helps Sam."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "T3": {
+  "non_exclusive": {
+   "status": "conjecture",
+   "rule": "x mentor y, y help z => x advise z",
+   "condition": [],
+   "bearers": [],
+   "reason": "rule without context"
+  },
+  "context_unknown": {
+   "claim": "advise(bob,mike)",
+   "status": "abstain",
+   "rule": "x mentor y, y help z => x advise z",
+   "support": 24,
+   "counter": 34,
+   "condition": [
+    {
+     "bearer": "source (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    },
+    {
+     "bearer": "intermediate (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    }
+   ],
+   "bearers": [
+    "intermediate (job: pilot)",
+    "source (job: pilot)"
+   ],
+   "bearer": "context unknown",
+   "per_bearer": {
+    "source (job: pilot)": {
+     "prediction": "yes",
+     "reason": "bob is pilot"
+    },
+    "intermediate (job: pilot)": {
+     "prediction": "cannot say",
+     "reason": "context unknown: job of dave"
+    }
+   },
+   "conflicts": [],
+   "paths": [
+    {
+     "via": "dave",
+     "links": [
+      [
+       "mentor",
+       "bob",
+       "dave"
+      ],
+      [
+       "help",
+       "dave",
+       "mike"
+      ]
+     ],
+     "admissible_under": [
+      "source (job: pilot)"
+     ],
+     "cited": false,
+     "sentences": [
+      [
+       "Bob mentors Dave."
+      ],
+      [
+       "Dave helps Mike."
+      ]
+     ]
+    }
+   ]
+  },
+  "conflict": {
+   "claim": "advise(bob,mike)",
+   "status": "abstain",
+   "rule": "x mentor y, y help z => x advise z",
+   "support": 24,
+   "counter": 34,
+   "condition": [
+    {
+     "bearer": "source (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    },
+    {
+     "bearer": "intermediate (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    }
+   ],
+   "bearers": [
+    "intermediate (job: pilot)",
+    "source (job: pilot)"
+   ],
+   "bearer": "context unknown",
+   "per_bearer": {
+    "source (job: pilot)": {
+     "prediction": "yes",
+     "reason": "bob is pilot"
+    },
+    "intermediate (job: pilot)": {
+     "prediction": "cannot say",
+     "reason": "context unknown: job of dave"
+    }
+   },
+   "conflicts": [
+    {
+     "person": "dave",
+     "family": "job",
+     "values": [
+      "baker",
+      "pilot"
+     ]
+    }
+   ],
+   "paths": [
+    {
+     "via": "dave",
+     "links": [
+      [
+       "mentor",
+       "bob",
+       "dave"
+      ],
+      [
+       "help",
+       "dave",
+       "mike"
+      ]
+     ],
+     "admissible_under": [
+      "source (job: pilot)"
+     ],
+     "cited": false,
+     "sentences": [
+      [
+       "Bob mentors Dave."
+      ],
+      [
+       "Dave helps Mike."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "T4": {
+  "retracted": "Bob mentors Dave.",
+  "before": {
+   "claim": "advise(bob,mike)",
+   "status": "conjecture",
+   "rule": "x mentor y, y help z => x advise z",
+   "support": 24,
+   "counter": 34,
+   "condition": [
+    {
+     "bearer": "source (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    },
+    {
+     "bearer": "intermediate (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    }
+   ],
+   "bearers": [
+    "intermediate (job: pilot)",
+    "source (job: pilot)"
+   ],
+   "bearer": "undetermined",
+   "per_bearer": {
+    "source (job: pilot)": {
+     "prediction": "yes",
+     "reason": "bob is pilot"
+    },
+    "intermediate (job: pilot)": {
+     "prediction": "yes",
+     "reason": "admissible path via dave (pilot)"
+    }
+   },
+   "conflicts": [],
+   "paths": [
+    {
+     "via": "dave",
+     "links": [
+      [
+       "mentor",
+       "bob",
+       "dave"
+      ],
+      [
+       "help",
+       "dave",
+       "mike"
+      ]
+     ],
+     "admissible_under": [
+      "intermediate (job: pilot)",
+      "source (job: pilot)"
+     ],
+     "cited": true,
+     "sentences": [
+      [
+       "Bob mentors Dave."
+      ],
+      [
+       "Dave helps Mike."
+      ]
+     ]
+    }
+   ]
+  },
+  "after": {
+   "claim": "advise(bob,mike)",
+   "status": "no path",
+   "rule": "x mentor y, y help z => x advise z",
+   "support": 24,
+   "counter": 33,
+   "condition": [],
+   "bearers": [],
+   "conflicts": [],
+   "paths": []
+  },
+  "journal": [
+   138,
+   139,
+   [
+    "retract",
+    "Bob mentors Dave."
+   ]
+  ],
+  "strict": [
+   "unknown",
+   "unknown"
+  ]
+ },
+ "T5": {
+  "retracted": "Frank mentors Dave.",
+  "before": {
+   "claim": "advise(frank,rita)",
+   "status": "conjecture",
+   "rule": "x mentor y, y help z => x advise z",
+   "support": 24,
+   "counter": 32,
+   "condition": [
+    {
+     "bearer": "source (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    },
+    {
+     "bearer": "intermediate (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    }
+   ],
+   "bearers": [
+    "intermediate (job: pilot)",
+    "source (job: pilot)"
+   ],
+   "bearer": "undetermined",
+   "per_bearer": {
+    "source (job: pilot)": {
+     "prediction": "yes",
+     "reason": "frank is pilot"
+    },
+    "intermediate (job: pilot)": {
+     "prediction": "yes",
+     "reason": "admissible path via dave (pilot), judy (pilot)"
+    }
+   },
+   "conflicts": [],
+   "paths": [
+    {
+     "via": "dave",
+     "links": [
+      [
+       "mentor",
+       "frank",
+       "dave"
+      ],
+      [
+       "help",
+       "dave",
+       "rita"
+      ]
+     ],
+     "admissible_under": [
+      "intermediate (job: pilot)",
+      "source (job: pilot)"
+     ],
+     "cited": true,
+     "sentences": [
+      [
+       "Frank mentors Dave."
+      ],
+      [
+       "Dave helps Rita."
+      ]
+     ]
+    },
+    {
+     "via": "judy",
+     "links": [
+      [
+       "mentor",
+       "frank",
+       "judy"
+      ],
+      [
+       "help",
+       "judy",
+       "rita"
+      ]
+     ],
+     "admissible_under": [
+      "intermediate (job: pilot)",
+      "source (job: pilot)"
+     ],
+     "cited": true,
+     "sentences": [
+      [
+       "Frank mentors Judy."
+      ],
+      [
+       "Judy helps Rita."
+      ]
+     ]
+    }
+   ]
+  },
+  "after": {
+   "claim": "advise(frank,rita)",
+   "status": "conjecture",
+   "rule": "x mentor y, y help z => x advise z",
+   "support": 23,
+   "counter": 31,
+   "condition": [
+    {
+     "bearer": "source (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    },
+    {
+     "bearer": "intermediate (job: pilot)",
+     "attr": "job",
+     "admitted": "pilot",
+     "excluded": "baker"
+    }
+   ],
+   "bearers": [
+    "intermediate (job: pilot)",
+    "source (job: pilot)"
+   ],
+   "bearer": "undetermined",
+   "per_bearer": {
+    "source (job: pilot)": {
+     "prediction": "yes",
+     "reason": "frank is pilot"
+    },
+    "intermediate (job: pilot)": {
+     "prediction": "yes",
+     "reason": "admissible path via judy (pilot)"
+    }
+   },
+   "conflicts": [],
+   "paths": [
+    {
+     "via": "judy",
+     "links": [
+      [
+       "mentor",
+       "frank",
+       "judy"
+      ],
+      [
+       "help",
+       "judy",
+       "rita"
+      ]
+     ],
+     "admissible_under": [
+      "intermediate (job: pilot)",
+      "source (job: pilot)"
+     ],
+     "cited": true,
+     "sentences": [
+      [
+       "Frank mentors Judy."
+      ],
+      [
+       "Judy helps Rita."
+      ]
+     ]
+    }
+   ]
+  },
+  "journal": [
+   139,
+   140,
+   [
+    "retract",
+    "Frank mentors Dave."
+   ]
+  ],
+  "strict": [
+   "unknown",
+   "unknown"
+  ]
+ },
+ "T9_cost_ms": {
+  "tell_off": 0.051,
+  "tell_on": 0.064,
+  "path_conjecture": 1.68
+ },
+ "checks": {
+  "T2_off_by_default": true,
+  "T2_read_only": true,
+  "T1_agree": true,
+  "T1_diverge": true,
+  "U2_divergence_kept": true,
+  "U3_asked_pair_not_counted": true,
+  "T3_non_exclusive_default": true,
+  "T3_context_unknown": true,
+  "U1_unknown_no_vote": true,
+  "T3_conflict": true,
+  "U1_conflict_no_vote": true,
+  "T4": true,
+  "T5": true,
+  "T6_save_load": true
+ }
+}
