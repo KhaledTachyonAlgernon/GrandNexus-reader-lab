@@ -1,0 +1,1740 @@
+{
+ "seed": 11,
+ "verdict": {
+  "totals_confounded": {
+   "agree_conj": 742,
+   "agree_conj_right": 515,
+   "agree_abstain": 599,
+   "agree_abstain_gold": 63,
+   "diverge": 1455,
+   "diverge_abstained": 1455,
+   "diverge_obs_ok": 1455,
+   "diverge_gold": 590,
+   "single_right": 284,
+   "single_wrong": 416,
+   "undetermined_label_ok": 742,
+   "cite_ok": 742
+  },
+  "D1": {
+   "confounded_ok": 8,
+   "of": 8,
+   "controls_ok": 4,
+   "of_controls": 4,
+   "pass": true
+  },
+  "D2": {
+   "order_same": 12,
+   "of": 12,
+   "dumb_208_flips": 8,
+   "pass": true
+  },
+  "D3": {
+   "conjectures": 742,
+   "right": 515,
+   "precision": 0.694,
+   "labelled_undetermined": 742,
+   "citations_admissible": 742,
+   "agreeing_abstentions": 599,
+   "of_which_target_true": 63,
+   "pass": true
+  },
+  "D4": {
+   "diverging": 1455,
+   "abstained": 1455,
+   "observation_discriminates": 1455,
+   "target_true_among_them": 590,
+   "n208_single_right": 284,
+   "n208_single_wrong": 416,
+   "pass": true
+  },
+  "D4b": {
+   "pass": true
+  },
+  "D5": {
+   "same_as_208": 4,
+   "of": 4,
+   "pass": true
+  },
+  "D6": {
+   "checked": 7812,
+   "bad": 0,
+   "pass": true
+  },
+  "continue": true
+ },
+ "situations": [
+  {
+   "situation": 0,
+   "type": "conf_source",
+   "sit": {
+    "type": "conf_source",
+    "target": "follow",
+    "r1": "mentor",
+    "d1": "inverse",
+    "r2": "help",
+    "d2": "inverse",
+    "decoy": "admire",
+    "attr": "A",
+    "value": "pilot"
+   },
+   "rule": "y mentor x, z help y => x follow z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 340,
+    "differ": 0
+   },
+   "candidates": [
+    {
+     "role": "x",
+     "attr": "A",
+     "admitted": "pilot",
+     "excluded": "baker",
+     "separation": 0.3885,
+     "rate_admitted": 0.6666666666666666,
+     "rate_excluded": 0.14375
+    },
+    {
+     "role": "y",
+     "attr": "A",
+     "admitted": "pilot",
+     "excluded": "baker",
+     "separation": 0.3885,
+     "rate_admitted": 0.6666666666666666,
+     "rate_excluded": 0.14375
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "x",
+     "attr": "A",
+     "admitted": "pilot",
+     "excluded": "baker",
+     "separation": 0.3885,
+     "rate_admitted": 0.6666666666666666,
+     "rate_excluded": 0.14375
+    },
+    {
+     "role": "y",
+     "attr": "A",
+     "admitted": "pilot",
+     "excluded": "baker",
+     "separation": 0.3885,
+     "rate_admitted": 0.6666666666666666,
+     "rate_excluded": 0.14375
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "x",
+    "A"
+   ],
+   "single_208_reversed": [
+    "y",
+    "A"
+   ],
+   "counts": {
+    "agree_conj": 112,
+    "agree_conj_right": 73,
+    "agree_abstain": 85,
+    "agree_abstain_gold": 12,
+    "diverge": 186,
+    "diverge_abstained": 186,
+    "diverge_obs_ok": 186,
+    "diverge_gold": 69,
+    "single_right": 60,
+    "single_wrong": 24,
+    "undetermined_label_ok": 112,
+    "cite_ok": 112,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 672,
+    "bad": 0
+   },
+   "traces": {
+    "diverge": {
+     "world": 0,
+     "pair": [
+      "bob",
+      "alice"
+     ],
+     "decision": {
+      "conjecture": false,
+      "cite": [],
+      "bearer": "ambiguous",
+      "per_bearer": {
+       "source (A: pilot)": {
+        "conjecture": false,
+        "cite": [],
+        "reason": "excluded: bob is baker"
+       },
+       "intermediate (A: pilot)": {
+        "conjecture": true,
+        "cite": [
+         "ivan"
+        ],
+        "reason": "admissible path via ivan (pilot)"
+       }
+      },
+      "reason": "ambiguous bearer: source (A: pilot) says no; intermediate (A: pilot) says yes",
+      "observation": {
+       "pair": [
+        "bob",
+        "grace"
+       ],
+       "question": "follow(bob,grace)?",
+       "yes_predicted_by": [
+        "intermediate (A: pilot)"
+       ],
+       "no_predicted_by": [
+        "source (A: pilot)"
+       ],
+       "if_yes": "favours intermediate (A: pilot) x4.6",
+       "if_no": "favours source (A: pilot) x2.6"
+      }
+     },
+     "gold_after": false,
+     "n208_single": {
+      "conjecture": false,
+      "cite": [],
+      "reason": "excluded: bob is baker"
+     }
+    },
+    "agree": {
+     "world": 0,
+     "pair": [
+      "victor",
+      "nina"
+     ],
+     "decision": {
+      "conjecture": true,
+      "cite": [
+       "grace"
+      ],
+      "bearer": "undetermined",
+      "per_bearer": {
+       "source (A: pilot)": {
+        "conjecture": true,
+        "cite": [
+         "grace"
+        ],
+        "reason": "victor is pilot"
+       },
+       "intermediate (A: pilot)": {
+        "conjecture": true,
+        "cite": [
+         "grace"
+        ],
+        "reason": "admissible path via grace (pilot)"
+       }
+      },
+      "reason": "all compatible bearers admit it; bearer undetermined"
+     },
+     "gold_after": true
+    }
+   }
+  },
+  {
+   "situation": 1,
+   "type": "conf_source",
+   "sit": {
+    "type": "conf_source",
+    "target": "invite",
+    "r1": "visit",
+    "d1": "inverse",
+    "r2": "admire",
+    "d2": "inverse",
+    "decoy": "follow",
+    "attr": "B",
+    "value": "painter"
+   },
+   "rule": "y visit x, z admire y => x invite z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 323,
+    "differ": 0
+   },
+   "candidates": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.419,
+     "rate_admitted": 0.6629213483146067,
+     "rate_excluded": 0.1103448275862069
+    },
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.419,
+     "rate_admitted": 0.6629213483146067,
+     "rate_excluded": 0.1103448275862069
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.419,
+     "rate_admitted": 0.6629213483146067,
+     "rate_excluded": 0.1103448275862069
+    },
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.419,
+     "rate_admitted": 0.6629213483146067,
+     "rate_excluded": 0.1103448275862069
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "x",
+    "B"
+   ],
+   "single_208_reversed": [
+    "y",
+    "B"
+   ],
+   "counts": {
+    "agree_conj": 105,
+    "agree_conj_right": 66,
+    "agree_abstain": 57,
+    "agree_abstain_gold": 11,
+    "diverge": 201,
+    "diverge_abstained": 201,
+    "diverge_obs_ok": 201,
+    "diverge_gold": 73,
+    "single_right": 64,
+    "single_wrong": 26,
+    "undetermined_label_ok": 105,
+    "cite_ok": 105,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 651,
+    "bad": 0
+   },
+   "traces": {
+    "diverge": {
+     "world": 0,
+     "pair": [
+      "grace",
+      "carol"
+     ],
+     "decision": {
+      "conjecture": false,
+      "cite": [],
+      "bearer": "ambiguous",
+      "per_bearer": {
+       "source (B: painter)": {
+        "conjecture": false,
+        "cite": [],
+        "reason": "excluded: grace is swimmer"
+       },
+       "intermediate (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "karl"
+        ],
+        "reason": "admissible path via karl (painter)"
+       }
+      },
+      "reason": "ambiguous bearer: source (B: painter) says no; intermediate (B: painter) says yes",
+      "observation": {
+       "pair": [
+        "judy",
+        "frank"
+       ],
+       "question": "invite(judy,frank)?",
+       "yes_predicted_by": [
+        "source (B: painter)"
+       ],
+       "no_predicted_by": [
+        "intermediate (B: painter)"
+       ],
+       "if_yes": "favours source (B: painter) x6.0",
+       "if_no": "favours intermediate (B: painter) x2.6"
+      }
+     },
+     "gold_after": false,
+     "n208_single": {
+      "conjecture": false,
+      "cite": [],
+      "reason": "excluded: grace is swimmer"
+     }
+    },
+    "agree": {
+     "world": 0,
+     "pair": [
+      "karl",
+      "yara"
+     ],
+     "decision": {
+      "conjecture": true,
+      "cite": [
+       "wendy"
+      ],
+      "bearer": "undetermined",
+      "per_bearer": {
+       "source (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "wendy"
+        ],
+        "reason": "karl is painter"
+       },
+       "intermediate (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "wendy"
+        ],
+        "reason": "admissible path via wendy (painter)"
+       }
+      },
+      "reason": "all compatible bearers admit it; bearer undetermined"
+     },
+     "gold_after": false
+    }
+   }
+  },
+  {
+   "situation": 2,
+   "type": "conf_source",
+   "sit": {
+    "type": "conf_source",
+    "target": "admire",
+    "r1": "invite",
+    "d1": "forward",
+    "r2": "coach",
+    "d2": "forward",
+    "decoy": "follow",
+    "attr": "B",
+    "value": "painter"
+   },
+   "rule": "x invite y, y coach z => x admire z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 367,
+    "differ": 0
+   },
+   "candidates": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.496,
+     "rate_admitted": 0.6727272727272727,
+     "rate_excluded": 0.061224489795918366
+    },
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.496,
+     "rate_admitted": 0.6727272727272727,
+     "rate_excluded": 0.061224489795918366
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.496,
+     "rate_admitted": 0.6727272727272727,
+     "rate_excluded": 0.061224489795918366
+    },
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.496,
+     "rate_admitted": 0.6727272727272727,
+     "rate_excluded": 0.061224489795918366
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "x",
+    "B"
+   ],
+   "single_208_reversed": [
+    "y",
+    "B"
+   ],
+   "counts": {
+    "agree_conj": 87,
+    "agree_conj_right": 67,
+    "agree_abstain": 60,
+    "agree_abstain_gold": 8,
+    "diverge": 150,
+    "diverge_abstained": 150,
+    "diverge_obs_ok": 150,
+    "diverge_gold": 64,
+    "single_right": 55,
+    "single_wrong": 17,
+    "undetermined_label_ok": 87,
+    "cite_ok": 87,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 614,
+    "bad": 0
+   },
+   "traces": {
+    "diverge": {
+     "world": 0,
+     "pair": [
+      "alice",
+      "grace"
+     ],
+     "decision": {
+      "conjecture": false,
+      "cite": [],
+      "bearer": "ambiguous",
+      "per_bearer": {
+       "source (B: painter)": {
+        "conjecture": false,
+        "cite": [],
+        "reason": "excluded: alice is swimmer"
+       },
+       "intermediate (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "erin"
+        ],
+        "reason": "admissible path via erin (painter)"
+       }
+      },
+      "reason": "ambiguous bearer: source (B: painter) says no; intermediate (B: painter) says yes",
+      "observation": {
+       "pair": [
+        "alice",
+        "nina"
+       ],
+       "question": "admire(alice,nina)?",
+       "yes_predicted_by": [
+        "intermediate (B: painter)"
+       ],
+       "no_predicted_by": [
+        "source (B: painter)"
+       ],
+       "if_yes": "favours intermediate (B: painter) x11.0",
+       "if_no": "favours source (B: painter) x2.9"
+      }
+     },
+     "gold_after": false,
+     "n208_single": {
+      "conjecture": false,
+      "cite": [],
+      "reason": "excluded: alice is swimmer"
+     }
+    },
+    "agree": {
+     "world": 0,
+     "pair": [
+      "erin",
+      "tina"
+     ],
+     "decision": {
+      "conjecture": true,
+      "cite": [
+       "oscar"
+      ],
+      "bearer": "undetermined",
+      "per_bearer": {
+       "source (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "oscar"
+        ],
+        "reason": "erin is painter"
+       },
+       "intermediate (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "oscar"
+        ],
+        "reason": "admissible path via oscar (painter)"
+       }
+      },
+      "reason": "all compatible bearers admit it; bearer undetermined"
+     },
+     "gold_after": false
+    }
+   }
+  },
+  {
+   "situation": 3,
+   "type": "conf_source",
+   "sit": {
+    "type": "conf_source",
+    "target": "advise",
+    "r1": "coach",
+    "d1": "forward",
+    "r2": "invite",
+    "d2": "forward",
+    "decoy": "follow",
+    "attr": "B",
+    "value": "painter"
+   },
+   "rule": "x coach y, y invite z => x advise z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 367,
+    "differ": 0
+   },
+   "candidates": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.5051,
+     "rate_admitted": 0.7637362637362637,
+     "rate_excluded": 0.13513513513513514
+    },
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.5051,
+     "rate_admitted": 0.7637362637362637,
+     "rate_excluded": 0.13513513513513514
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.5051,
+     "rate_admitted": 0.7637362637362637,
+     "rate_excluded": 0.13513513513513514
+    },
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.5051,
+     "rate_admitted": 0.7637362637362637,
+     "rate_excluded": 0.13513513513513514
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "x",
+    "B"
+   ],
+   "single_208_reversed": [
+    "y",
+    "B"
+   ],
+   "counts": {
+    "agree_conj": 75,
+    "agree_conj_right": 63,
+    "agree_abstain": 93,
+    "agree_abstain_gold": 15,
+    "diverge": 187,
+    "diverge_abstained": 187,
+    "diverge_obs_ok": 187,
+    "diverge_gold": 75,
+    "single_right": 65,
+    "single_wrong": 34,
+    "undetermined_label_ok": 75,
+    "cite_ok": 75,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 639,
+    "bad": 0
+   },
+   "traces": {
+    "diverge": {
+     "world": 0,
+     "pair": [
+      "alice",
+      "frank"
+     ],
+     "decision": {
+      "conjecture": false,
+      "cite": [],
+      "bearer": "ambiguous",
+      "per_bearer": {
+       "source (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "sam"
+        ],
+        "reason": "alice is painter"
+       },
+       "intermediate (B: painter)": {
+        "conjecture": false,
+        "cite": [],
+        "reason": "excluded: sam is swimmer"
+       }
+      },
+      "reason": "ambiguous bearer: source (B: painter) says yes; intermediate (B: painter) says no",
+      "observation": {
+       "pair": [
+        "alice",
+        "grace"
+       ],
+       "question": "advise(alice,grace)?",
+       "yes_predicted_by": [
+        "source (B: painter)"
+       ],
+       "no_predicted_by": [
+        "intermediate (B: painter)"
+       ],
+       "if_yes": "favours source (B: painter) x5.7",
+       "if_no": "favours intermediate (B: painter) x3.7"
+      }
+     },
+     "gold_after": true,
+     "n208_single": {
+      "conjecture": true,
+      "cite": [
+       "sam"
+      ],
+      "reason": "alice is painter"
+     }
+    },
+    "agree": {
+     "world": 0,
+     "pair": [
+      "grace",
+      "karl"
+     ],
+     "decision": {
+      "conjecture": true,
+      "cite": [
+       "quinn"
+      ],
+      "bearer": "undetermined",
+      "per_bearer": {
+       "source (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "quinn"
+        ],
+        "reason": "grace is painter"
+       },
+       "intermediate (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "quinn"
+        ],
+        "reason": "admissible path via quinn (painter)"
+       }
+      },
+      "reason": "all compatible bearers admit it; bearer undetermined"
+     },
+     "gold_after": true
+    }
+   }
+  },
+  {
+   "situation": 4,
+   "type": "conf_intermediate",
+   "sit": {
+    "type": "conf_intermediate",
+    "target": "mentor",
+    "r1": "admire",
+    "d1": "forward",
+    "r2": "train",
+    "d2": "inverse",
+    "decoy": "help",
+    "attr": "A",
+    "value": "baker"
+   },
+   "rule": "x admire y, z train y => x mentor z [bearer x, attribute A: baker admitted, pilot excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 348,
+    "differ": 0
+   },
+   "candidates": [
+    {
+     "role": "x",
+     "attr": "A",
+     "admitted": "baker",
+     "excluded": "pilot",
+     "separation": 0.4307,
+     "rate_admitted": 0.7241379310344828,
+     "rate_excluded": 0.16091954022988506
+    },
+    {
+     "role": "y",
+     "attr": "A",
+     "admitted": "baker",
+     "excluded": "pilot",
+     "separation": 0.4307,
+     "rate_admitted": 0.7241379310344828,
+     "rate_excluded": 0.16091954022988506
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "x",
+     "attr": "A",
+     "admitted": "baker",
+     "excluded": "pilot",
+     "separation": 0.4307,
+     "rate_admitted": 0.7241379310344828,
+     "rate_excluded": 0.16091954022988506
+    },
+    {
+     "role": "y",
+     "attr": "A",
+     "admitted": "baker",
+     "excluded": "pilot",
+     "separation": 0.4307,
+     "rate_admitted": 0.7241379310344828,
+     "rate_excluded": 0.16091954022988506
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "x",
+    "A"
+   ],
+   "single_208_reversed": [
+    "y",
+    "A"
+   ],
+   "counts": {
+    "agree_conj": 95,
+    "agree_conj_right": 61,
+    "agree_abstain": 67,
+    "agree_abstain_gold": 5,
+    "diverge": 190,
+    "diverge_abstained": 190,
+    "diverge_obs_ok": 190,
+    "diverge_gold": 78,
+    "single_right": 8,
+    "single_wrong": 80,
+    "undetermined_label_ok": 95,
+    "cite_ok": 95,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 640,
+    "bad": 0
+   },
+   "traces": {
+    "agree": {
+     "world": 0,
+     "pair": [
+      "carol",
+      "frank"
+     ],
+     "decision": {
+      "conjecture": true,
+      "cite": [
+       "xavier"
+      ],
+      "bearer": "undetermined",
+      "per_bearer": {
+       "source (A: baker)": {
+        "conjecture": true,
+        "cite": [
+         "xavier"
+        ],
+        "reason": "carol is baker"
+       },
+       "intermediate (A: baker)": {
+        "conjecture": true,
+        "cite": [
+         "xavier"
+        ],
+        "reason": "admissible path via xavier (baker)"
+       }
+      },
+      "reason": "all compatible bearers admit it; bearer undetermined"
+     },
+     "gold_after": false
+    },
+    "diverge": {
+     "world": 0,
+     "pair": [
+      "dave",
+      "yara"
+     ],
+     "decision": {
+      "conjecture": false,
+      "cite": [],
+      "bearer": "ambiguous",
+      "per_bearer": {
+       "source (A: baker)": {
+        "conjecture": false,
+        "cite": [],
+        "reason": "excluded: dave is pilot"
+       },
+       "intermediate (A: baker)": {
+        "conjecture": true,
+        "cite": [
+         "karl"
+        ],
+        "reason": "admissible path via karl (baker)"
+       }
+      },
+      "reason": "ambiguous bearer: source (A: baker) says no; intermediate (A: baker) says yes",
+      "observation": {
+       "pair": [
+        "erin",
+        "karl"
+       ],
+       "question": "mentor(erin,karl)?",
+       "yes_predicted_by": [
+        "source (A: baker)"
+       ],
+       "no_predicted_by": [
+        "intermediate (A: baker)"
+       ],
+       "if_yes": "favours source (A: baker) x4.5",
+       "if_no": "favours intermediate (A: baker) x3.0"
+      }
+     },
+     "gold_after": false,
+     "n208_single": {
+      "conjecture": false,
+      "cite": [],
+      "reason": "excluded: dave is pilot"
+     }
+    }
+   }
+  },
+  {
+   "situation": 5,
+   "type": "conf_intermediate",
+   "sit": {
+    "type": "conf_intermediate",
+    "target": "mentor",
+    "r1": "coach",
+    "d1": "forward",
+    "r2": "help",
+    "d2": "inverse",
+    "decoy": "call",
+    "attr": "A",
+    "value": "pilot"
+   },
+   "rule": "x coach y, z help y => x mentor z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 340,
+    "differ": 0
+   },
+   "candidates": [
+    {
+     "role": "x",
+     "attr": "A",
+     "admitted": "pilot",
+     "excluded": "baker",
+     "separation": 0.3875,
+     "rate_admitted": 0.6451612903225806,
+     "rate_excluded": 0.12432432432432433
+    },
+    {
+     "role": "y",
+     "attr": "A",
+     "admitted": "pilot",
+     "excluded": "baker",
+     "separation": 0.3875,
+     "rate_admitted": 0.6451612903225806,
+     "rate_excluded": 0.12432432432432433
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "x",
+     "attr": "A",
+     "admitted": "pilot",
+     "excluded": "baker",
+     "separation": 0.3875,
+     "rate_admitted": 0.6451612903225806,
+     "rate_excluded": 0.12432432432432433
+    },
+    {
+     "role": "y",
+     "attr": "A",
+     "admitted": "pilot",
+     "excluded": "baker",
+     "separation": 0.3875,
+     "rate_admitted": 0.6451612903225806,
+     "rate_excluded": 0.12432432432432433
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "x",
+    "A"
+   ],
+   "single_208_reversed": [
+    "y",
+    "A"
+   ],
+   "counts": {
+    "agree_conj": 107,
+    "agree_conj_right": 78,
+    "agree_abstain": 73,
+    "agree_abstain_gold": 5,
+    "diverge": 179,
+    "diverge_abstained": 179,
+    "diverge_obs_ok": 179,
+    "diverge_gold": 76,
+    "single_right": 8,
+    "single_wrong": 71,
+    "undetermined_label_ok": 107,
+    "cite_ok": 107,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 658,
+    "bad": 0
+   },
+   "traces": {
+    "diverge": {
+     "world": 0,
+     "pair": [
+      "carol",
+      "alice"
+     ],
+     "decision": {
+      "conjecture": false,
+      "cite": [],
+      "bearer": "ambiguous",
+      "per_bearer": {
+       "source (A: pilot)": {
+        "conjecture": false,
+        "cite": [],
+        "reason": "excluded: carol is baker"
+       },
+       "intermediate (A: pilot)": {
+        "conjecture": true,
+        "cite": [
+         "yara"
+        ],
+        "reason": "admissible path via yara (pilot)"
+       }
+      },
+      "reason": "ambiguous bearer: source (A: pilot) says no; intermediate (A: pilot) says yes",
+      "observation": {
+       "pair": [
+        "carol",
+        "karl"
+       ],
+       "question": "mentor(carol,karl)?",
+       "yes_predicted_by": [
+        "intermediate (A: pilot)"
+       ],
+       "no_predicted_by": [
+        "source (A: pilot)"
+       ],
+       "if_yes": "favours intermediate (A: pilot) x5.2",
+       "if_no": "favours source (A: pilot) x2.5"
+      }
+     },
+     "gold_after": true,
+     "n208_single": {
+      "conjecture": false,
+      "cite": [],
+      "reason": "excluded: carol is baker"
+     }
+    },
+    "agree": {
+     "world": 0,
+     "pair": [
+      "heidi",
+      "grace"
+     ],
+     "decision": {
+      "conjecture": true,
+      "cite": [
+       "oscar"
+      ],
+      "bearer": "undetermined",
+      "per_bearer": {
+       "source (A: pilot)": {
+        "conjecture": true,
+        "cite": [
+         "oscar"
+        ],
+        "reason": "heidi is pilot"
+       },
+       "intermediate (A: pilot)": {
+        "conjecture": true,
+        "cite": [
+         "oscar"
+        ],
+        "reason": "admissible path via oscar (pilot)"
+       }
+      },
+      "reason": "all compatible bearers admit it; bearer undetermined"
+     },
+     "gold_after": false
+    }
+   }
+  },
+  {
+   "situation": 6,
+   "type": "conf_intermediate",
+   "sit": {
+    "type": "conf_intermediate",
+    "target": "visit",
+    "r1": "follow",
+    "d1": "inverse",
+    "r2": "invite",
+    "d2": "inverse",
+    "decoy": "coach",
+    "attr": "B",
+    "value": "painter"
+   },
+   "rule": "y follow x, z invite y => x visit z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 368,
+    "differ": 0
+   },
+   "candidates": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.4859,
+     "rate_admitted": 0.7640449438202247,
+     "rate_excluded": 0.15263157894736842
+    },
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.4859,
+     "rate_admitted": 0.7640449438202247,
+     "rate_excluded": 0.15263157894736842
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.4859,
+     "rate_admitted": 0.7640449438202247,
+     "rate_excluded": 0.15263157894736842
+    },
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.4859,
+     "rate_admitted": 0.7640449438202247,
+     "rate_excluded": 0.15263157894736842
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "x",
+    "B"
+   ],
+   "single_208_reversed": [
+    "y",
+    "B"
+   ],
+   "counts": {
+    "agree_conj": 72,
+    "agree_conj_right": 50,
+    "agree_abstain": 87,
+    "agree_abstain_gold": 4,
+    "diverge": 182,
+    "diverge_abstained": 182,
+    "diverge_obs_ok": 182,
+    "diverge_gold": 78,
+    "single_right": 13,
+    "single_wrong": 84,
+    "undetermined_label_ok": 72,
+    "cite_ok": 72,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 645,
+    "bad": 0
+   },
+   "traces": {
+    "diverge": {
+     "world": 0,
+     "pair": [
+      "bob",
+      "yara"
+     ],
+     "decision": {
+      "conjecture": false,
+      "cite": [],
+      "bearer": "ambiguous",
+      "per_bearer": {
+       "source (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "dave"
+        ],
+        "reason": "bob is painter"
+       },
+       "intermediate (B: painter)": {
+        "conjecture": false,
+        "cite": [],
+        "reason": "excluded: dave is swimmer"
+       }
+      },
+      "reason": "ambiguous bearer: source (B: painter) says yes; intermediate (B: painter) says no",
+      "observation": {
+       "pair": [
+        "dave",
+        "frank"
+       ],
+       "question": "visit(dave,frank)?",
+       "yes_predicted_by": [
+        "intermediate (B: painter)"
+       ],
+       "no_predicted_by": [
+        "source (B: painter)"
+       ],
+       "if_yes": "favours intermediate (B: painter) x5.0",
+       "if_no": "favours source (B: painter) x3.6"
+      }
+     },
+     "gold_after": false,
+     "n208_single": {
+      "conjecture": true,
+      "cite": [
+       "dave"
+      ],
+      "reason": "bob is painter"
+     }
+    },
+    "agree": {
+     "world": 0,
+     "pair": [
+      "carol",
+      "ivan"
+     ],
+     "decision": {
+      "conjecture": true,
+      "cite": [
+       "paula"
+      ],
+      "bearer": "undetermined",
+      "per_bearer": {
+       "source (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "paula"
+        ],
+        "reason": "carol is painter"
+       },
+       "intermediate (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "paula"
+        ],
+        "reason": "admissible path via paula (painter)"
+       }
+      },
+      "reason": "all compatible bearers admit it; bearer undetermined"
+     },
+     "gold_after": true
+    }
+   }
+  },
+  {
+   "situation": 7,
+   "type": "conf_intermediate",
+   "sit": {
+    "type": "conf_intermediate",
+    "target": "coach",
+    "r1": "invite",
+    "d1": "inverse",
+    "r2": "train",
+    "d2": "inverse",
+    "decoy": "mentor",
+    "attr": "B",
+    "value": "painter"
+   },
+   "rule": "y invite x, z train y => x coach z [bearer x, attribute B: painter admitted, swimmer excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 360,
+    "differ": 0
+   },
+   "candidates": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.4286,
+     "rate_admitted": 0.6746987951807228,
+     "rate_excluded": 0.11855670103092783
+    },
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.4286,
+     "rate_admitted": 0.6746987951807228,
+     "rate_excluded": 0.11855670103092783
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.4286,
+     "rate_admitted": 0.6746987951807228,
+     "rate_excluded": 0.11855670103092783
+    },
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.4286,
+     "rate_admitted": 0.6746987951807228,
+     "rate_excluded": 0.11855670103092783
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "x",
+    "B"
+   ],
+   "single_208_reversed": [
+    "y",
+    "B"
+   ],
+   "counts": {
+    "agree_conj": 89,
+    "agree_conj_right": 57,
+    "agree_abstain": 77,
+    "agree_abstain_gold": 3,
+    "diverge": 180,
+    "diverge_abstained": 180,
+    "diverge_obs_ok": 180,
+    "diverge_gold": 77,
+    "single_right": 11,
+    "single_wrong": 80,
+    "undetermined_label_ok": 89,
+    "cite_ok": 89,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 649,
+    "bad": 0
+   },
+   "traces": {
+    "diverge": {
+     "world": 0,
+     "pair": [
+      "alice",
+      "nina"
+     ],
+     "decision": {
+      "conjecture": false,
+      "cite": [],
+      "bearer": "ambiguous",
+      "per_bearer": {
+       "source (B: painter)": {
+        "conjecture": false,
+        "cite": [],
+        "reason": "excluded: alice is swimmer"
+       },
+       "intermediate (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "wendy"
+        ],
+        "reason": "admissible path via wendy (painter)"
+       }
+      },
+      "reason": "ambiguous bearer: source (B: painter) says no; intermediate (B: painter) says yes",
+      "observation": {
+       "pair": [
+        "bob",
+        "alice"
+       ],
+       "question": "coach(bob,alice)?",
+       "yes_predicted_by": [
+        "source (B: painter)"
+       ],
+       "no_predicted_by": [
+        "intermediate (B: painter)"
+       ],
+       "if_yes": "favours source (B: painter) x5.7",
+       "if_no": "favours intermediate (B: painter) x2.7"
+      }
+     },
+     "gold_after": true,
+     "n208_single": {
+      "conjecture": false,
+      "cite": [],
+      "reason": "excluded: alice is swimmer"
+     }
+    },
+    "agree": {
+     "world": 0,
+     "pair": [
+      "dave",
+      "quinn"
+     ],
+     "decision": {
+      "conjecture": true,
+      "cite": [
+       "bob"
+      ],
+      "bearer": "undetermined",
+      "per_bearer": {
+       "source (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "bob"
+        ],
+        "reason": "dave is painter"
+       },
+       "intermediate (B: painter)": {
+        "conjecture": true,
+        "cite": [
+         "bob"
+        ],
+        "reason": "admissible path via bob (painter)"
+       }
+      },
+      "reason": "all compatible bearers admit it; bearer undetermined"
+     },
+     "gold_after": true
+    }
+   }
+  },
+  {
+   "situation": 8,
+   "type": "source",
+   "sit": {
+    "type": "source",
+    "target": "visit",
+    "r1": "coach",
+    "d1": "inverse",
+    "r2": "call",
+    "d2": "inverse",
+    "decoy": "advise",
+    "attr": "B",
+    "value": "swimmer"
+   },
+   "rule": "y coach x, z call y => x visit z [bearer x, attribute B: swimmer admitted, painter excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 391,
+    "differ": 215
+   },
+   "candidates": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "swimmer",
+     "excluded": "painter",
+     "separation": 0.4996,
+     "rate_admitted": 0.7164179104477612,
+     "rate_excluded": 0.1
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "x",
+     "attr": "B",
+     "admitted": "swimmer",
+     "excluded": "painter",
+     "separation": 0.4996,
+     "rate_admitted": 0.7164179104477612,
+     "rate_excluded": 0.1
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "x",
+    "B"
+   ],
+   "single_208_reversed": [
+    "x",
+    "B"
+   ],
+   "counts": {
+    "agree_conj": 0,
+    "agree_conj_right": 0,
+    "agree_abstain": 0,
+    "agree_abstain_gold": 0,
+    "diverge": 0,
+    "diverge_abstained": 0,
+    "diverge_obs_ok": 0,
+    "diverge_gold": 0,
+    "single_right": 0,
+    "single_wrong": 0,
+    "undetermined_label_ok": 0,
+    "cite_ok": 0,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 651,
+    "bad": 0
+   },
+   "traces": {}
+  },
+  {
+   "situation": 9,
+   "type": "source",
+   "sit": {
+    "type": "source",
+    "target": "mentor",
+    "r1": "invite",
+    "d1": "forward",
+    "r2": "train",
+    "d2": "inverse",
+    "decoy": "call",
+    "attr": "A",
+    "value": "pilot"
+   },
+   "rule": "x invite y, z train y => x mentor z [bearer x, attribute A: pilot admitted, baker excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 353,
+    "differ": 186
+   },
+   "candidates": [
+    {
+     "role": "x",
+     "attr": "A",
+     "admitted": "pilot",
+     "excluded": "baker",
+     "separation": 0.4819,
+     "rate_admitted": 0.7301587301587301,
+     "rate_excluded": 0.12195121951219512
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "x",
+     "attr": "A",
+     "admitted": "pilot",
+     "excluded": "baker",
+     "separation": 0.4819,
+     "rate_admitted": 0.7301587301587301,
+     "rate_excluded": 0.12195121951219512
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "x",
+    "A"
+   ],
+   "single_208_reversed": [
+    "x",
+    "A"
+   ],
+   "counts": {
+    "agree_conj": 0,
+    "agree_conj_right": 0,
+    "agree_abstain": 0,
+    "agree_abstain_gold": 0,
+    "diverge": 0,
+    "diverge_abstained": 0,
+    "diverge_obs_ok": 0,
+    "diverge_gold": 0,
+    "single_right": 0,
+    "single_wrong": 0,
+    "undetermined_label_ok": 0,
+    "cite_ok": 0,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 660,
+    "bad": 0
+   },
+   "traces": {}
+  },
+  {
+   "situation": 10,
+   "type": "intermediate",
+   "sit": {
+    "type": "intermediate",
+    "target": "help",
+    "r1": "follow",
+    "d1": "inverse",
+    "r2": "coach",
+    "d2": "forward",
+    "decoy": "admire",
+    "attr": "B",
+    "value": "swimmer"
+   },
+   "rule": "y follow x, y coach z => x help z [bearer y, attribute B: swimmer admitted, painter excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 332,
+    "differ": 177
+   },
+   "candidates": [
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "swimmer",
+     "excluded": "painter",
+     "separation": 0.4978,
+     "rate_admitted": 0.7025316455696202,
+     "rate_excluded": 0.0783132530120482
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "swimmer",
+     "excluded": "painter",
+     "separation": 0.4978,
+     "rate_admitted": 0.7025316455696202,
+     "rate_excluded": 0.0783132530120482
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "y",
+    "B"
+   ],
+   "single_208_reversed": [
+    "y",
+    "B"
+   ],
+   "counts": {
+    "agree_conj": 0,
+    "agree_conj_right": 0,
+    "agree_abstain": 0,
+    "agree_abstain_gold": 0,
+    "diverge": 0,
+    "diverge_abstained": 0,
+    "diverge_obs_ok": 0,
+    "diverge_gold": 0,
+    "single_right": 0,
+    "single_wrong": 0,
+    "undetermined_label_ok": 0,
+    "cite_ok": 0,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 683,
+    "bad": 0
+   },
+   "traces": {}
+  },
+  {
+   "situation": 11,
+   "type": "intermediate",
+   "sit": {
+    "type": "intermediate",
+    "target": "invite",
+    "r1": "help",
+    "d1": "inverse",
+    "r2": "train",
+    "d2": "inverse",
+    "decoy": "coach",
+    "attr": "B",
+    "value": "painter"
+   },
+   "rule": "y help x, z train y => x invite z [bearer y, attribute B: painter admitted, swimmer excluded]",
+   "reader_mismatch_dev": 0,
+   "dev_confounding": {
+    "pairs": 321,
+    "differ": 174
+   },
+   "candidates": [
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.5617,
+     "rate_admitted": 0.7421383647798742,
+     "rate_excluded": 0.05844155844155844
+    }
+   ],
+   "candidates_reverse": [
+    {
+     "role": "y",
+     "attr": "B",
+     "admitted": "painter",
+     "excluded": "swimmer",
+     "separation": 0.5617,
+     "rate_admitted": 0.7421383647798742,
+     "rate_excluded": 0.05844155844155844
+    }
+   ],
+   "D1": true,
+   "single_208": [
+    "y",
+    "B"
+   ],
+   "single_208_reversed": [
+    "y",
+    "B"
+   ],
+   "counts": {
+    "agree_conj": 0,
+    "agree_conj_right": 0,
+    "agree_abstain": 0,
+    "agree_abstain_gold": 0,
+    "diverge": 0,
+    "diverge_abstained": 0,
+    "diverge_obs_ok": 0,
+    "diverge_gold": 0,
+    "single_right": 0,
+    "single_wrong": 0,
+    "undetermined_label_ok": 0,
+    "cite_ok": 0,
+    "order_same": true,
+    "control_same_as_208": true
+   },
+   "j9": {
+    "checked": 650,
+    "bad": 0
+   },
+   "traces": {}
+  }
+ ],
+ "seconds": 43.6
+}

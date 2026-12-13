@@ -341,3 +341,75 @@ def bearer_decide(idx, attrs: Dict[str, Dict[str, str]], rule: Optional[dict]) -
         else:
             out[(x, z)] = {"conjecture": False, "cite": [], "reason": "excluded: " + ", ".join(f"{y} is {attrs[y][attr]}" for y in exc)}
     return out
+
+
+# ---------------------------------------------------------------- bearers the observations cannot separate (logbook 213, sandbox)
+def bearer_candidates(rule: Optional[dict], min_support: int = 5, threshold: float = 0.3, min_excl: int = 20) -> List[dict]:
+    """Every candidate of the learnt body's table with a proposed and an excluded value (n°207 bars, best separation
+    per candidate), sorted by (role, attribute) so that the presentation order cannot matter. Several = undetermined."""
+    out = []
+    if rule is None:
+        return out
+    for (role, attr), cd in rule["table"].items():
+        best = None
+        for vp, dp in cd["values"].items():
+            if vp is None or not (dp["pure_s"] >= min_support and dp["lower"] >= threshold):
+                continue
+            for ve, de in cd["values"].items():
+                if ve is None or not (de["pure_s"] + de["pure_c"] >= min_excl and de["upper"] < threshold):
+                    continue
+                sep = dp["lower"] - de["upper"]
+                if best is None or (sep, vp, ve) > best[0]:
+                    best = ((sep, vp, ve), vp, ve, dp, de)
+        if best:
+            (sep, _a, _b), vp, ve, dp, de = best
+            out.append({"role": role, "attr": attr, "admitted": vp, "excluded": ve, "separation": round(sep, 4),
+                        "rate_admitted": dp["pure_s"] / (dp["pure_s"] + dp["pure_c"]),
+                        "rate_excluded": de["pure_s"] / max(1, de["pure_s"] + de["pure_c"])})
+    return sorted(out, key=lambda c: (c["role"], c["attr"], c["admitted"], c["excluded"]))
+
+
+def _label(c: dict) -> str:
+    return f"{'source' if c['role'] == 'x' else 'intermediate' if c['role'] == 'y' else 'target'} ({c['attr']}: {c['admitted']})"
+
+
+def bearer_decide_all(idx, attrs: Dict[str, Dict[str, str]], rule: Optional[dict], cands: List[dict]) -> Dict[Tuple[str, str], dict]:
+    """Logbook 213: each compatible bearer decides by n°207 semantics, shown separately ("per_bearer"); all conjecture
+    -> conjecture ("bearer undetermined" when several), citing the intermediates admissible under every bearer; all
+    abstain -> abstain; otherwise abstain "ambiguous bearer" with a discriminating observation (another pair of the same
+    memory on which the bearers disagree, else the pair itself). Output independent of the order of cands."""
+    out: Dict[Tuple[str, str], dict] = {}
+    if rule is None or not cands:
+        return out
+    cands = sorted(cands, key=lambda c: (c["role"], c["attr"], c["admitted"], c["excluded"]))
+    per = {}
+    for c in cands:
+        r = dict(rule, role=c["role"], attr=c["attr"], admitted=c["admitted"], excluded=c["excluded"])
+        per[_label(c)] = bearer_decide(idx, attrs, r)
+    labels = [_label(c) for c in cands]
+    pairs = sorted(per[labels[0]])
+    diverging = [p for p in pairs if len({per[l][p]["conjecture"] for l in labels}) > 1]
+    rates = {_label(c): (c["rate_admitted"], c["rate_excluded"]) for c in cands}
+    for p in pairs:
+        ds = {l: per[l][p] for l in labels}
+        votes = {d["conjecture"] for d in ds.values()}
+        status = "determined" if len(labels) == 1 else "undetermined"
+        if votes == {True}:
+            cite = sorted(set.intersection(*(set(d["cite"]) for d in ds.values())))
+            out[p] = {"conjecture": True, "cite": cite, "bearer": status, "per_bearer": ds,
+                      "reason": ds[labels[0]]["reason"] if len(labels) == 1 else "all compatible bearers admit it; bearer undetermined"}
+        elif votes == {False}:
+            out[p] = {"conjecture": False, "cite": [], "bearer": status, "per_bearer": ds,
+                      "reason": ds[labels[0]]["reason"] if len(labels) == 1 else "no compatible bearer admits it; bearer undetermined"}
+        else:
+            q = next((d for d in diverging if d != p), p)
+            yes = sorted(l for l in labels if per[l][q]["conjecture"])
+            no = sorted(l for l in labels if not per[l][q]["conjecture"])
+            ra, re_ = rates[yes[0]]
+            obs = {"pair": q, "question": f"{rule['target']}({q[0]},{q[1]})?", "yes_predicted_by": yes, "no_predicted_by": no,
+                   "if_yes": f"favours {', '.join(yes)} x{ra / max(re_, 1e-9):.1f}",
+                   "if_no": f"favours {', '.join(no)} x{(1 - re_) / max(1 - ra, 1e-9):.1f}"}
+            out[p] = {"conjecture": False, "cite": [], "bearer": "ambiguous", "per_bearer": ds,
+                      "reason": "ambiguous bearer: " + "; ".join(f"{l} says {'yes' if ds[l]['conjecture'] else 'no'}" for l in labels),
+                      "observation": obs}
+    return out
