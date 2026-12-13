@@ -3,6 +3,12 @@
 **An anchored translator and a reference engine that decide without inventing, and a laboratory to measure whether a loop learns.**
 Read this file first; `ROADMAP.md` holds the proposals for the next steps; `LOGBOOK.md` holds every hypothesis -> result -> decision (196 entries); `MODULES.md` gives the status of every module.
 
+## Quick guide
+
+- **Current runtime:** Start with `boot(profile="living")` for living memory or `boot(profile="minimal")` for the reference core. Bare `boot()` still selects `full`. Check [MODULES.md](MODULES.md) for runtime roles; some supported dependencies load only on first use.
+- **Experiments:** Start with [Handover](#handover-read-this-first-in-a-new-conversation) and [LOGBOOK.md](LOGBOOK.md). For example, `path_conjecture()` is a current prototype, disabled by default and separate from strict answers.
+- **Historical reference:** Start with [AUDITIONS.md](AUDITIONS.md) and `archive/`. Use the module map before reviving or moving old code: a module's age does not tell you whether it is still used.
+
 ## The core (what is demonstrated)
 | Part | File |
 |---|---|
