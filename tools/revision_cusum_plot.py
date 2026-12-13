@@ -19,8 +19,14 @@ FAM = {"G": ("GrandNexus revision (k)", "#1f6feb", "o"), "C": ("CUSUM per role (
        "W": ("window (w)", "#6e7781", "^")}
 keys = list(r["runs"])
 fig, axes = plt.subplots(2, 2, figsize=(11, 8.5), sharey="row")
+CURVE = "curve" in r["runs"][keys[0]]                     # logbook 232's JSON (tools/revision_worlds2.py)
+if CURVE:
+    FAM["Cf"] = ("CUSUM, noise frozen after 8 obs (h)", "#bf8700", "D")
 for ax, key in zip(axes.flat, keys):
-    agg = r["runs"][key]["aggregate"]
+    agg = r["runs"][key]["curve"] if CURVE else r["runs"][key]["aggregate"]
+    if CURVE:
+        for v in agg.values():
+            v["fa_per_world"] = v["false_rev_per_world"]
     for fam, (name, col, mk) in FAM.items():
         labs = [lab for lab in agg if lab.startswith(fam + " ")]
         xs = [agg[lab]["fa_per_world"] for lab in labs]
@@ -35,6 +41,14 @@ for ax, key in zip(axes.flat, keys):
         ax.plot([v["fa_per_world"] for v in o.values()], [v["delay_mean"] for v in o.values()], ls=":", color="#d1242f",
                 lw=1, label="CUSUM with true noise (post-hoc oracle)")
     cur = agg["current"]
+    if CURVE:
+        ax.scatter([cur["fa_per_world"]], [cur["delay_mean"]], color="black", marker="x", label="no revision")
+        ax.set_xscale("symlog", linthresh=0.5)
+        ax.set_title(key.replace("p 0.1", "noise 10%").replace("p 0.25", "noise 25%"), fontsize=10)
+        ax.set_xlabel("false revisions per world")
+        ax.set_ylabel("mean delay over full + relapse ruptures (obs.)")
+        ax.grid(alpha=0.3)
+        continue
     ax.scatter([cur["fa_per_world"]], [cur["delay_mean"]], color="black", marker="x", label="current (no revision)")
     ax.set_xscale("symlog", linthresh=0.5)
     ax.set_title(key.replace("p 0.1", "noise 10%").replace("p 0.25", "noise 25%"), fontsize=10)
@@ -42,8 +56,9 @@ for ax, key in zip(axes.flat, keys):
     ax.set_ylabel("mean delay, missed counted as censored (obs.)")
     ax.grid(alpha=0.3)
 axes.flat[0].legend(fontsize=7, loc="upper right")
-fig.suptitle("Logbook 230 (development, seeds 5 and 11, 40 worlds each): delay vs false alarms; label = parameter "
-             "(missed ruptures)", fontsize=10)
+TITLE = ("Logbook 232 (harder worlds, seeds 5 and 11, 100 worlds each): delay vs false revisions; label = parameter (missed ruptures)"
+         if CURVE else "Logbook 230 (development, seeds 5 and 11, 40 worlds each): delay vs false alarms; label = parameter (missed ruptures)")
+fig.suptitle(TITLE, fontsize=10)
 fig.tight_layout()
 fig.savefig(dst, dpi=130)
 print(f"written {dst}")
