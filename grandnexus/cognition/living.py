@@ -109,6 +109,7 @@ class LivingMemory:
         self.corrections = False                # logbook 154: retroactive corrections on the LLM reader (sandbox, opt-in)
         self.revision = False                   # logbook 189: hypotheses revised by epoch (sandbox, opt-in)
         self.grammar_reach = False              # logbook 197: grammar reader retrieves by reach (opt-in, default undecided)
+        self.path_conjectures = False           # logbook 221: opt-in flag read by path_mining.path_conjecture (prototype)
         self.reset()
 
     # ---- state

@@ -413,3 +413,111 @@ def bearer_decide_all(idx, attrs: Dict[str, Dict[str, str]], rule: Optional[dict
                       "reason": "ambiguous bearer: " + "; ".join(f"{l} says {'yes' if ds[l]['conjecture'] else 'no'}" for l in labels),
                       "observation": obs}
     return out
+
+
+# ---------------------------------------------------------------- conjecture record (logbook 221, prototype)
+def path_links(body, x: str, y: str, z: str) -> list:
+    """The two told links (verb, a, b) of the path x -> y -> z for a body (r1, d1, r2, d2)."""
+    r1, d1, r2, d2 = body
+    return [(r1, x, y) if d1 == FWD else (r1, y, x), (r2, y, z) if d2 == FWD else (r2, z, y)]
+
+
+def _unknown_wording(reason: str) -> str:
+    return reason.replace("information missing", "context unknown")
+
+
+def conjecture_record(idx, attrs: Dict[str, Dict[str, str]], rule: Optional[dict], cands: List[dict], pair: Tuple[str, str],
+                      conflicts: Optional[list] = None) -> dict:
+    """Assemble, for one pair, what n°208's bearer_learn and n°214's bearer_candidates / bearer_decide_all computed
+    (no decision logic here). status: 'conjecture', 'abstain', 'no path' (the pair carries no learnt path) or 'no rule'."""
+    x, z = pair
+    conflicts = conflicts or []
+    if rule is None:
+        return {"claim": None, "status": "no rule", "conflicts": conflicts}
+    target = rule["target"]
+    out = {"claim": f"{target}({x},{z})", "rule": describe(rule["body"], target), "support": rule["support"],
+           "counter": rule["counter"], "conflicts": conflicts}
+    ys = body_pairs_via(idx, rule["body"]).get(pair)
+    if not ys:
+        out.update(status="no path", condition=[], bearers=[], paths=[])
+        return out
+    if cands:
+        d = bearer_decide_all(idx, attrs, rule, cands)[pair]
+        labels = sorted(d["per_bearer"])
+        per = {l: {"prediction": "yes" if b["conjecture"] else "no conjecture", "reason": _unknown_wording(b["reason"])}
+               for l, b in d["per_bearer"].items()}
+        bearer = d["bearer"]
+    else:                                                        # a rule without context (n°208's bearer_decide)
+        d = bearer_decide(idx, attrs, rule)[pair]
+        labels, per, bearer = [], {}, "none"
+    paths = []
+    for y in sorted(ys):
+        adm = []
+        for c in cands:
+            p = x if c["role"] == "x" else z if c["role"] == "z" else y
+            if attrs.get(p, {}).get(c["attr"]) == c["admitted"]:
+                adm.append(_label(c))
+        paths.append({"via": y, "links": path_links(rule["body"], x, y, z), "admissible_under": sorted(adm),
+                      "cited": y in d["cite"]})
+    out.update(status="conjecture" if d["conjecture"] else "abstain", reason=_unknown_wording(d["reason"]),
+               condition=[{"bearer": _label(c), "attr": c["attr"], "admitted": c["admitted"], "excluded": c["excluded"]} for c in
+                          sorted(cands, key=lambda c: (c["role"], c["attr"]))],
+               bearers=labels, bearer=bearer, per_bearer=per, paths=paths)
+    if d.get("observation"):
+        out["divergence"] = d["observation"]
+    return out
+
+
+def path_conjecture(lm, question: str, families: Dict[str, dict]) -> Optional[dict]:
+    """Logbook 221-222 (prototype, grammar reader, opt-in by lm.path_conjectures, READ ONLY on the LivingMemory lm; kept in
+    this experimental module so that no core module imports it): for a relation question the memory does not
+    settle, the record of a two-link path conjecture: condition, compatible bearers, each bearer's prediction, the
+    pair's paths with the bearers that admit them and the told sentence of each link. Learns with path_mining's
+    bearer_learn / bearer_candidates / bearer_decide_all (rules and thresholds unchanged). families:
+    {name: {"values": [...], "exclusive": bool}} (exclusive False by default). Writes nothing: no item, no source,
+    no journal entry; never an answer of ask(). None when the option is off or the question is not a relation."""
+    if not lm.path_conjectures:
+        return None
+    if lm.reader != "grammar":
+        raise ValueError("path_conjecture: grammar reader only (prototype, logbook 221)")
+    from grandnexus.memory.living import ATOM
+    goals = lm.extractor.extract(question).goals
+    m = ATOM.match(goals[0]) if goals else None
+    if not m or m.group(1) or m.group(2) in ("is", "live"):
+        return None
+    target, a, b = m.group(2), m.group(3), m.group(4)
+    links, link_src, told_kinds = [], {}, {}
+    for i, it in enumerate(lm.lab.items):
+        mm = ATOM.match(it[1]) if it[0] == "fact" else None
+        if not mm or mm.group(1):
+            continue
+        rel, p, q = mm.group(2), mm.group(3), mm.group(4)
+        if rel == "is":
+            told_kinds.setdefault(p, set()).add(q)
+        elif rel != "live":
+            links.append((rel, p, q))
+            link_src.setdefault((rel, p, q), []).append(lm.lab.src[i])
+    attrs: Dict[str, Dict[str, str]] = {}
+    conflicts = []
+    for name, fam in sorted(families.items()):
+        values = list(fam.get("values", []))
+        for p, ks in sorted(told_kinds.items()):
+            told = sorted(v for v in values if v in ks)
+            if fam.get("exclusive", False):
+                if len(told) == 1:
+                    attrs.setdefault(p, {})[name] = told[0]
+                elif len(told) > 1:
+                    conflicts.append({"person": p, "family": name, "values": told})
+            else:
+                for v in told:
+                    attrs.setdefault(p, {})[f"{name}:{v}"] = v
+    idx = LinkIndex(links)
+    rule = bearer_learn([(idx, target_pairs(links, target))], [attrs], target) if links else None
+    cands = bearer_candidates(rule) if rule else []
+    involved = {a, b} | set(body_pairs_via(idx, rule["body"]).get((a, b), ())) if rule else {a, b}
+    rec = conjecture_record(idx, attrs, rule, cands, (a, b), [c for c in conflicts if c["person"] in involved])
+    for path in rec.get("paths", []):
+        path["sources"] = [lm._support(link_src.get(tuple(l), [])) for l in path["links"]]
+    rec["question"] = question
+    return rec
+
