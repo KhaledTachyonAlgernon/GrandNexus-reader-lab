@@ -1,0 +1,73 @@
+{
+ "pooled": {
+  "Z": {
+   "right": 0,
+   "wrong": 0,
+   "abstain": 2961,
+   "net": 0
+  },
+  "G": {
+   "right": 217,
+   "wrong": 176,
+   "abstain": 2568,
+   "net": 41
+  },
+  "R": {
+   "right": 387,
+   "wrong": 158,
+   "abstain": 2416,
+   "net": 229
+  },
+  "G_unknown": {
+   "right": 0,
+   "wrong": 0,
+   "abstain": 2961,
+   "net": 0
+  }
+ },
+ "Q1": {
+  "won": 3,
+  "tied": 12,
+  "lost": 1,
+  "p": 0.625,
+  "net_G": 41,
+  "net_Z": 0,
+  "pass": true
+ },
+ "Q2": {
+  "won": 1,
+  "tied": 11,
+  "lost": 4,
+  "p": 0.375,
+  "net_G": 41,
+  "net_R": 229,
+  "same_question": 0,
+  "pass": false
+ },
+ "Q3": {
+  "G": {
+   "true bearer": 13,
+   "other bearer": 3,
+   "tie": 0
+  },
+  "R": {
+   "true bearer": 15,
+   "other bearer": 1,
+   "tie": 0
+  },
+  "passes_threshold": {
+   "G": 4,
+   "R": 6
+  }
+ },
+ "Q4": {
+  "unknown_equals_zero": 16,
+  "of": 16,
+  "pass": true
+ },
+ "Q5": {
+  "checked": 10378,
+  "bad": 0,
+  "pass": true
+ }
+}
