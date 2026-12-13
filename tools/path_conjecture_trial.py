@@ -140,7 +140,18 @@ def main() -> None:
                       and all(all(s for s in p["sources"]) for p in r2["paths"]))
     ok["T1_diverge"] = (r3["status"] == "abstain" and r3["bearer"] == "ambiguous" and "divergence" in r3
                         and len({v["prediction"] for v in r3["per_bearer"].values()}) == 2)
-    res["T1"] = {"agree": short(r2), "diverge": short(r3)}
+    obs = r3.get("divergence", {}).get("pair")
+    ro = PM.path_conjecture(lm, q(obs), FAM) if obs else None
+    ok["U2_divergence_kept"] = bool(ro) and {v["prediction"] for v in ro["per_bearer"].values()} == {"yes", "no"}
+    # U3: the asked pair (carries the body, its link untold) is not a counter-example
+    from grandnexus.memory.living import ATOM as _A
+    links = [tuple(m.groups()[1:]) for m in (_A.match(it[1]) for it in lm.lab.items if it[0] == "fact")
+             if m and not m.group(1) and m.group(2) not in ("is", "live")]
+    body = tuple(r2["body"])
+    s_all, c_all = PM.count([(PM.LinkIndex(links), PM.target_pairs(links, "advise"))], body)
+    ok["U3_asked_pair_not_counted"] = (r2["support"] == s_all and r2["counter"] == c_all - 1)
+    res["U3"] = {"support_counter_all_pairs": [s_all, c_all], "record": [r2["support"], r2["counter"]]}
+    res["T1"] = {"agree": short(r2), "diverge": short(r3), "observation_pair": short(ro) if ro else None}
     # T3 families
     gn_d, lm_d, _ = build(sc, True)
     rd = PM.path_conjecture(lm_d, q(sc["two"]), FAM_DEFAULT)
@@ -151,11 +162,15 @@ def main() -> None:
     inter = [l for l in ru.get("per_bearer", {}) if l.startswith("intermediate")]
     ok["T3_context_unknown"] = bool(inter) and ru["per_bearer"][inter[0]]["reason"].startswith("context unknown") \
         and "excluded" not in ru["per_bearer"][inter[0]]["reason"]
+    ok["U1_unknown_no_vote"] = (ru["status"] == "abstain" and ru["bearer"] == "context unknown" and "divergence" not in ru
+                                and ru["per_bearer"][inter[0]]["prediction"] == "cannot say")
     other = "baker" if sc["job"][y1] == "pilot" else "pilot"
     gn_c, lm_c, _ = build(sc, True, extra=(f"{y1.capitalize()} is a {other}.",))
     rc = PM.path_conjecture(lm_c, q(sc["one"]), FAM)
     ok["T3_conflict"] = any(c["person"] == y1 and len(c["values"]) == 2 for c in rc["conflicts"]) and \
         rc["per_bearer"][inter[0]]["reason"].startswith("context unknown")
+    ok["U1_conflict_no_vote"] = (rc["status"] == "abstain" and rc["bearer"] == "context unknown" and "divergence" not in rc
+                                 and rc["per_bearer"][inter[0]]["prediction"] == "cannot say")
     res["T3"] = {"non_exclusive": {k: rd.get(k) for k in ("status", "rule", "condition", "bearers", "reason")},
                  "context_unknown": short(ru), "conflict": short(rc)}
     for g in (gn_off, gn_d, gn_u, gn_c):

@@ -99,11 +99,12 @@ def all_bodies(verbs: Iterable[str]) -> List[Tuple[str, str, str, str]]:
     return [(r1, d1, r2, d2) for r1, d1, r2, d2 in product(vs, (FWD, INV), vs, (FWD, INV))]
 
 
-def count(worlds: List[Tuple[object, Set[Tuple[str, str]]]], body) -> Tuple[int, int]:
-    """worlds: [(index, told target pairs)]; returns (support, counter) summed over the worlds (pairs within a world)."""
+def count(worlds: List[Tuple[object, Set[Tuple[str, str]]]], body, skip=frozenset()) -> Tuple[int, int]:
+    """worlds: [(index, told target pairs)]; returns (support, counter) summed over the worlds (pairs within a world).
+    skip (logbook 223): pairs counted neither as support nor as counter (an asked pair whose link is not observed)."""
     s = c = 0
     for idx, gold in worlds:
-        bp = body_pairs(idx, body)
+        bp = body_pairs(idx, body) - set(skip)
         s += len(bp & gold)
         c += len(bp - gold)
     return s, c
@@ -245,7 +246,7 @@ def bearer_values(role: str, attr: str, x: str, z: str, ys: Set[str], attrs: Dic
     return {attrs.get(p, {}).get(attr) for p in people}
 
 
-def bearer_table(worlds, attrs_list, body, candidates) -> Dict[tuple, dict]:
+def bearer_table(worlds, attrs_list, body, candidates, skip=frozenset()) -> Dict[tuple, dict]:
     """Per candidate (role, attr): per value, pure support / counter (pairs whose bearers all have that value) and the
     'at least one' counts; plus the number of mixed pairs. Logbook 207: only pure pairs attribute a scope."""
     bps = [body_pairs_via(idx, body) for idx, _g in worlds]
@@ -255,6 +256,8 @@ def bearer_table(worlds, attrs_list, body, candidates) -> Dict[tuple, dict]:
         mixed = {"s": 0, "c": 0}
         for (idx, gold), attrs, bp in zip(worlds, attrs_list, bps):
             for (x, z), ys in bp.items():
+                if (x, z) in skip:                                # logbook 223: not observed, not counted
+                    continue
                 V = bearer_values(role, attr, x, z, ys, attrs)
                 pos = (x, z) in gold
                 for v in V:
@@ -271,7 +274,7 @@ def bearer_table(worlds, attrs_list, body, candidates) -> Dict[tuple, dict]:
 
 
 def bearer_learn(worlds, attrs_list, target: str, roles=("x", "y", "z"), min_support: int = 5, threshold: float = 0.3,
-                 min_excl: int = 20) -> Optional[dict]:
+                 min_excl: int = 20, skip=frozenset()) -> Optional[dict]:
     """Best body (best lower bound over 'all' and every pure scope), then the bearer: the candidate with one proposed
     and one excluded value and the largest separation. None: nothing proposed."""
     attrs_names = sorted({a for at in attrs_list for d in at.values() for a in d})
@@ -279,11 +282,11 @@ def bearer_learn(worlds, attrs_list, target: str, roles=("x", "y", "z"), min_sup
     verbs = set().union(*(idx.verbs() for idx, _g in worlds)) - {target}
     best = None
     for body in all_bodies(verbs):
-        s, c = count(worlds, body)
+        s, c = count(worlds, body, skip)
         if s < min_support:
             continue
         lows = [wilson_lower(s, s + c)] if wilson_lower(s, s + c) >= threshold else []
-        table = bearer_table(worlds, attrs_list, body, cands)
+        table = bearer_table(worlds, attrs_list, body, cands, skip)
         for cd in table.values():
             for v, d in cd["values"].items():
                 if v is not None and d["pure_s"] >= min_support and d["lower"] >= threshold:
@@ -388,7 +391,11 @@ def bearer_decide_all(idx, attrs: Dict[str, Dict[str, str]], rule: Optional[dict
         per[_label(c)] = bearer_decide(idx, attrs, r)
     labels = [_label(c) for c in cands]
     pairs = sorted(per[labels[0]])
-    diverging = [p for p in pairs if len({per[l][p]["conjecture"] for l in labels}) > 1]
+
+    def state(d):                                     # logbook 223: 'cannot say' is not a 'no'
+        return "yes" if d["conjecture"] else "cannot say" if d["reason"].startswith("information missing") else "no"
+    states = {p: {state(per[l][p]) for l in labels} for p in pairs}
+    diverging = [p for p in pairs if {"yes", "no"} <= states[p]]
     rates = {_label(c): (c["rate_admitted"], c["rate_excluded"]) for c in cands}
     for p in pairs:
         ds = {l: per[l][p] for l in labels}
@@ -398,7 +405,11 @@ def bearer_decide_all(idx, attrs: Dict[str, Dict[str, str]], rule: Optional[dict
             cite = sorted(set.intersection(*(set(d["cite"]) for d in ds.values())))
             out[p] = {"conjecture": True, "cite": cite, "bearer": status, "per_bearer": ds,
                       "reason": ds[labels[0]]["reason"] if len(labels) == 1 else "all compatible bearers admit it; bearer undetermined"}
-        elif votes == {False}:
+        elif len(labels) > 1 and "yes" in states[p] and "no" not in states[p]:
+            out[p] = {"conjecture": False, "cite": [], "bearer": "context unknown", "per_bearer": ds,
+                      "reason": "context unknown: " + "; ".join(ds[l]["reason"][len("information missing: "):]
+                                                                for l in labels if state(ds[l]) == "cannot say")}
+        elif votes == {False} or "yes" not in states[p]:
             out[p] = {"conjecture": False, "cite": [], "bearer": status, "per_bearer": ds,
                       "reason": ds[labels[0]]["reason"] if len(labels) == 1 else "no compatible bearer admits it; bearer undetermined"}
         else:
@@ -435,7 +446,7 @@ def conjecture_record(idx, attrs: Dict[str, Dict[str, str]], rule: Optional[dict
     if rule is None:
         return {"claim": None, "status": "no rule", "conflicts": conflicts}
     target = rule["target"]
-    out = {"claim": f"{target}({x},{z})", "rule": describe(rule["body"], target), "support": rule["support"],
+    out = {"claim": f"{target}({x},{z})", "rule": describe(rule["body"], target), "body": list(rule["body"]), "support": rule["support"],
            "counter": rule["counter"], "conflicts": conflicts}
     ys = body_pairs_via(idx, rule["body"]).get(pair)
     if not ys:
@@ -444,7 +455,8 @@ def conjecture_record(idx, attrs: Dict[str, Dict[str, str]], rule: Optional[dict
     if cands:
         d = bearer_decide_all(idx, attrs, rule, cands)[pair]
         labels = sorted(d["per_bearer"])
-        per = {l: {"prediction": "yes" if b["conjecture"] else "no conjecture", "reason": _unknown_wording(b["reason"])}
+        per = {l: {"prediction": "yes" if b["conjecture"] else "cannot say" if b["reason"].startswith("information missing")
+                   else "no", "reason": _unknown_wording(b["reason"])}
                for l, b in d["per_bearer"].items()}
         bearer = d["bearer"]
     else:                                                        # a rule without context (n°208's bearer_decide)
@@ -512,7 +524,9 @@ def path_conjecture(lm, question: str, families: Dict[str, dict]) -> Optional[di
                 for v in told:
                     attrs.setdefault(p, {})[f"{name}:{v}"] = v
     idx = LinkIndex(links)
-    rule = bearer_learn([(idx, target_pairs(links, target))], [attrs], target) if links else None
+    gold = target_pairs(links, target)
+    skip = frozenset() if (a, b) in gold else frozenset({(a, b)})     # logbook 223: the asked pair is not a counter-example
+    rule = bearer_learn([(idx, gold)], [attrs], target, skip=skip) if links else None
     cands = bearer_candidates(rule) if rule else []
     involved = {a, b} | set(body_pairs_via(idx, rule["body"]).get((a, b), ())) if rule else {a, b}
     rec = conjecture_record(idx, attrs, rule, cands, (a, b), [c for c in conflicts if c["person"] in involved])
