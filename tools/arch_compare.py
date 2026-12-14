@@ -22,6 +22,7 @@ Paths:
   python -W ignore tools/arch_compare.py run --ref 61b5e2d --grammar-reach    # R3, option on
   python -W ignore tools/arch_compare.py run --ref 61b5e2d --candidate REF    # R0: reference vs itself
   python -W ignore tools/arch_compare.py selftest --ref 61b5e2d               # R1: six mutants must be flagged
+  python -W ignore tools/arch_compare.py run --ref bc5b6cc --premise-selection   # logbook 237, option on
   python -W ignore tools/arch_compare.py chain4                               # R3: the 4-link chain, option off / on
   python -W ignore tools/arch_compare.py trace --code <root> --out <file.json> [--grammar-reach]
 """
@@ -103,7 +104,7 @@ CHAIN4 = "F_chain4_neg"     # the case of logbook 197 (4 links: lucas, pilot, tr
 
 
 # ------------------------------------------------------------------------------------------------ trace (one version)
-def trace(code: str, out: str, grammar_reach: bool) -> dict:
+def trace(code: str, out: str, grammar_reach: bool, premise_selection: bool = False) -> dict:
     sys.path.insert(0, str(ROOT / "tools"))
     sys.path.insert(0, code)
     import logging
@@ -122,12 +123,26 @@ def trace(code: str, out: str, grammar_reach: bool) -> dict:
                 raise SystemExit("--grammar-reach: this version has no LivingMemory.grammar_reach")
             self.grammar_reach = True
         LivingMemory.__init__ = init_reach
+    if premise_selection:                         # logbook 237: the candidate option, exercised on every path
+        init_ps = LivingMemory.__init__
+
+        def init_sel(self, *a, **k):
+            init_ps(self, *a, **k)
+            if not hasattr(self, "premise_selection"):
+                raise SystemExit("--premise-selection: this version has no LivingMemory.premise_selection")
+            self.premise_selection = True
+        LivingMemory.__init__ = init_sel
 
     def sup(d):
         return [(u["session"], u["journal"], H(u["sentence"])) for u in d.get("support", [])]
 
+    checks = []
+
     def answer_rec(lm, q):
         d = lm.ask(q, detail=True)
+        if premise_selection and "selection" in d:     # logbook 237: full engine + citation replay, kept apart
+            import memory_bench
+            checks.append(memory_bench.check_answer(lm, d))
         r = {"a": list(d["answer"]) if isinstance(d["answer"], list) else d["answer"], "n": d.get("facts")}
         if "answers" in d:
             r["el"] = [(e["value"], e["polarity"], sup(e), e.get("support_complete")) for e in d["answers"]]
@@ -274,6 +289,10 @@ def trace(code: str, out: str, grammar_reach: bool) -> dict:
     blob = json.dumps(T, sort_keys=True, default=str)
     pathlib.Path(out).write_text(blob, encoding="utf-8")
     n = sum(len(v) if isinstance(v, list) else 1 for v in T.values())
+    if premise_selection:
+        pathlib.Path(out).with_suffix(".check.json").write_text(json.dumps(checks), encoding="utf-8")
+        bad = [c for c in checks if not c["pass"]]
+        print(f"premise selection checks: {len(checks)} closed answers, {len(bad)} fail (full engine or citation replay)")
     print(f"trace: {len(T)} paths, {n} observations, sha {H(blob)}")
     return T
 
@@ -400,14 +419,19 @@ def worktree(ref: str) -> pathlib.Path:
     return path
 
 
-def run_trace(code: pathlib.Path, out: pathlib.Path, grammar_reach: bool = False) -> dict:
+def run_trace(code: pathlib.Path, out: pathlib.Path, grammar_reach: bool = False, premise_selection: bool = False) -> dict:
     cmd = [sys.executable, "-W", "ignore", str(pathlib.Path(__file__).resolve()), "trace", "--code", str(code), "--out", str(out)]
     if grammar_reach:
         cmd.append("--grammar-reach")
+    if premise_selection:
+        cmd.append("--premise-selection")
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit(f"trace failed on {code}:\n{r.stderr[-3000:]}")
-    print("  " + r.stdout.strip().splitlines()[-1] + f"  [{code.name}{' +grammar_reach' if grammar_reach else ''}]")
+    for line in r.stdout.strip().splitlines()[:-1]:
+        print("  " + line)
+    print("  " + r.stdout.strip().splitlines()[-1] + f"  [{code.name}{' +grammar_reach' if grammar_reach else ''}"
+          f"{' +premise_selection' if premise_selection else ''}]")
     return json.loads(out.read_text(encoding="utf-8"))
 
 
@@ -443,10 +467,13 @@ def main(argv=None) -> int:
     t.add_argument("--code", required=True)
     t.add_argument("--out", required=True)
     t.add_argument("--grammar-reach", action="store_true")
+    t.add_argument("--premise-selection", action="store_true")
     r = sub.add_parser("run")
     r.add_argument("--ref", default="61b5e2d")
     r.add_argument("--candidate", default="WORKTREE", help="WORKTREE (this checkout) or REF (R0: the reference again)")
     r.add_argument("--grammar-reach", action="store_true", help="R3 option on: the candidate runs with grammar_reach")
+    r.add_argument("--premise-selection", action="store_true",
+                   help="logbook 237 option on: the candidate runs with premise_selection; only retrieved counts allowed")
     r.add_argument("--save", help="write the summary to this JSON file")
     s = sub.add_parser("selftest")
     s.add_argument("--ref", default="61b5e2d")
@@ -461,7 +488,7 @@ def main(argv=None) -> int:
             pathlib.Path(a.save).write_text(json.dumps(r, indent=1), encoding="utf-8")
         return 0
     if a.cmd == "trace":
-        trace(a.code, a.out, a.grammar_reach)
+        trace(a.code, a.out, a.grammar_reach, a.premise_selection)
         return 0
     ref = worktree(a.ref)
     tmp = pathlib.Path(tempfile.mkdtemp())
@@ -477,13 +504,16 @@ def main(argv=None) -> int:
         print(f"R1: {flagged}/{len(MUTANTS)} mutants flagged -> {'PASS' if flagged == len(MUTANTS) else 'FAIL'}")
         return 0 if flagged == len(MUTANTS) else 1
     cand = ref if a.candidate == "REF" else ROOT
-    C = run_trace(cand, tmp / "cand.json", a.grammar_reach)
-    c = compare(R, C, r3_allowed if a.grammar_reach else None)
+    C = run_trace(cand, tmp / "cand.json", a.grammar_reach, a.premise_selection)
+    c = compare(R, C, r3_allowed if a.grammar_reach else ((lambda p, f: f.endswith(".n")) if a.premise_selection else None))
+    if a.save:
+        (pathlib.Path(a.save).with_suffix(".traces.json")).write_text(json.dumps({"ref": R, "cand": C}), encoding="utf-8")
     show(c, f"{a.ref} vs {'reference again' if a.candidate == 'REF' else 'working tree'}{' with grammar_reach' if a.grammar_reach else ''}")
     n = sum(e["count"] for e in c["bad"].values())
     print("PASS: 0 mismatch outside what the protocol allows" if n == 0 else f"FAIL: {n} mismatches")
     if a.save:
         pathlib.Path(a.save).write_text(json.dumps({"ref": a.ref, "candidate": a.candidate, "grammar_reach": a.grammar_reach,
+            "premise_selection": a.premise_selection,
             "head": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
             "mismatch": {f"{k[0]} {k[1]}": {"count": e["count"], "first": e["first"], "paths": len(e["paths"])} for k, e in c["bad"].items()},
             "allowed": {f"{k[0]} {k[1]}": {"count": e["count"], "first": e["first"], "paths": len(e["paths"])} for k, e in c["allowed"].items()},

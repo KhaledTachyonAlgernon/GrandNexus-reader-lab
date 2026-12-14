@@ -312,6 +312,28 @@ def summary(recs, hot):
     return S
 
 
+def check_answer(lm, d: dict) -> dict:
+    """R4 option on (used by tools/arch_compare.py --premise-selection): a closed answer that went through the
+    selection, checked against the strict engine on every active premise, and its citations replayed alone."""
+    from grandnexus.memory.living import _line_key, verdict
+    from grandnexus.nexus_logic import decide, parse
+    goal, ans = d["goal"], d["answer"]
+    cited = {u["journal"] for u in d.get("support", [])}
+    if lm.reader == "grammar":
+        full = verdict(list(lm.lab.items), goal)
+        items = [it for it, src in zip(lm.lab.items, lm.lab.src)
+                 if src is not None and lm.sources[src[0]]["journal"] in cited]
+        replay = verdict(items, goal) if items else "unknown"
+    else:
+        lines = [l for l, _x in lm.mem.statements]
+        full = decide(parse("\n".join(lines + [f"? {goal}."]), require_anchor=False), use_knowledge=False).answer
+        kept = [l for l in lines if any(lm.sources[s]["journal"] in cited for s, _q in lm.mem.line_src.get(_line_key(l), []))]
+        replay = decide(parse("\n".join(kept + [f"? {goal}."]), require_anchor=False),
+                        use_knowledge=False).answer if kept else "unknown"
+    return {"goal": goal, "answer": ans, "full": full, "replay": replay,
+            "pass": full == ans and (ans == "unknown" or replay == ans)}
+
+
 def engine_guard() -> dict:
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     diff = subprocess.run(["git", "diff", "--stat", REFERENCE, "--", "grandnexus/nexus_logic"], cwd=ROOT,
