@@ -110,6 +110,8 @@ class LivingMemory:
         self.revision = False                   # logbook 189: hypotheses revised by epoch (sandbox, opt-in)
         self.grammar_reach = False              # logbook 197: grammar reader retrieves by reach (opt-in, default undecided)
         self.path_conjectures = False           # logbook 221: opt-in flag read by path_mining.path_conjecture (prototype)
+        self.premise_selection = False          # logbook 236-237: closed category questions select their premises by
+        self.premise_budget = None              # signed connections + consistency registry (experimental, opt-in)
         self.reset()
 
     # ---- state
@@ -137,6 +139,7 @@ class LivingMemory:
     def mem(self) -> Memory:
         if self._mem is None:
             self._mem = Memory(reach=self.repair >= 1, former=self.repair >= 2, names=self.repair >= 2)
+        self._mem.selection, self._mem.budget = self.premise_selection, self.premise_budget    # logbook 237
         return self._mem
 
     def new_session(self) -> int:
@@ -269,19 +272,24 @@ class LivingMemory:
 
     def _ask_grammar(self, question: str) -> dict:
         goals = self.extractor.extract(question).goals
-        return self._decide_grammar(goals[0] if goals else "")
+        return self._decide_grammar(goals[0] if goals else "", selection=self.premise_selection)
 
-    def _decide_grammar(self, g0: str) -> dict:
+    def _decide_grammar(self, g0: str, selection: bool = False) -> dict:
         """The strict verdict of one goal atom on the lab memory, with its support (logbook 130); the body of
         _ask_grammar, unchanged, so that open questions (logbook 135) decide each candidate exactly as a yes/no question."""
         m = ATOM.match(g0)
         if not m:
             return {"answer": "unknown", "facts": 0, "goal": g0 or None}
         _neg, rel, a, b = m.groups()
+        stats = None
         if rel == "live":
             evs = self.lab.live_events(g0)                       # one retrieval, as live_episodic
             items = [("fact", e.content) for e in evs]
             expl = [self.lab.event_items(e) for e in evs]
+        elif selection and rel == "is":                          # logbook 237: premise selection (opt-in; closed
+            idx, stats = self.lab.select_idx(a, b, self.premise_budget)    # questions only, open ones never pass it)
+            items = [self.lab.items[i] for i in idx]
+            expl = [[i] for i in idx]
         else:
             idx = self.lab.path_graph_idx(a, b)
             items = [self.lab.items[i] for i in idx]
@@ -289,8 +297,11 @@ class LivingMemory:
         ans = verdict(items, g0)
         _ans, used = verdict_support(items, g0)
         srcs = [self.lab.src[i] for k in used for i in expl[k]]
-        return {"answer": ans, "facts": len(items), "goal": g0, "support": self._support(srcs),
-                "support_complete": all(expl[k] for k in used) and _ans == ans}
+        out = {"answer": ans, "facts": len(items), "goal": g0, "support": self._support(srcs),
+               "support_complete": all(expl[k] for k in used) and _ans == ans}
+        if stats is not None:
+            out["selection"] = stats
+        return out
 
     # ---- open questions (logbook 135, track Q): grammar reader, canonical wording
     def _decide_items(self, items: list, expl: list, g0: str) -> dict:
@@ -649,8 +660,11 @@ class LivingMemory:
         if goal_of(question) is not None and (self.repair < 1 or template_fits(self.mem, question)):  # template, 0 call
             ans, n, goal, lines = self.mem.decide(question, detail=True)
             sup, ok = self._support_of_lines(lines, goal, ans) if goal else ([], True)
-            return {"answer": ans, "facts": n, "goal": goal, "route": "template", "lines": lines, "support": sup,
-                    "support_complete": ok}
+            out = {"answer": ans, "facts": n, "goal": goal, "route": "template", "lines": lines, "support": sup,
+                   "support_complete": ok}
+            if self.premise_selection and self.mem.last_selection is not None:
+                out["selection"] = self.mem.last_selection        # logbook 237
+            return out
         from grandnexus.nexus_logic import parse
         try:
             r = read_question(self.translator, question, question_block(self.mem, True, self.ontology, self.question_note))
@@ -663,9 +677,12 @@ class LivingMemory:
                     "lines": [], "support": [], "support_complete": True, "open_unhandled": True}             # goal): abstain
         ans, n, goal, lines = self.mem.decide_goal(prog, detail=True)
         sup, ok = self._support_of_lines(lines, goal, ans) if goal else ([], True)
-        return {"answer": ans, "facts": n, "goal": goal or (goal_of_program(prog) or (None,))[0], "route": "translator",
-                "program": r["program"], "lines": lines,       # route, program, lines: for tracing (logbook 119)
-                "support": sup, "support_complete": ok}
+        out = {"answer": ans, "facts": n, "goal": goal or (goal_of_program(prog) or (None,))[0], "route": "translator",
+               "program": r["program"], "lines": lines,       # route, program, lines: for tracing (logbook 119)
+               "support": sup, "support_complete": ok}
+        if self.premise_selection and self.mem.last_selection is not None:
+            out["selection"] = self.mem.last_selection        # logbook 237
+        return out
 
     # ---- persistence
     def save(self, path) -> pathlib.Path:

@@ -111,6 +111,164 @@ def reach_idx(graph, a: str, depth: int) -> list:
     return idx
 
 
+class PremiseIndex:
+    """Logbook 236-237 (experimental, opt-in): premise selection for a closed category question, directed by the
+    question and by the signs, plus a consistency registry kept at write time.
+
+    Premises are clauses. A fact is a ground literal (pos, pred, args); a rule of the fragment is a clause of unary
+    literals on one variable [(pos, pred), ...] ("Every a is b" = [(False, a), (True, b)], "No a is b" =
+    [(False, a), (False, b)], "a & b => c" = [(False, a), (False, b), (True, c)], NX "not b => c" = [(True, b),
+    (True, c)]). A rule outside the fragment (several variables, binary atoms) is kept as a key and its predicates are
+    marked: a selection that touches one of them falls back to every active premise (route fallback_fragment).
+
+    select(person, category): the connection closure from {q(p)} and {not q(p)}: for each literal to process, one
+    index access returns the premises that hold its complement (the person's facts, the rules grounded on the
+    person); each one is kept and its other literals are processed in turn; cycles end on processed literals. When the
+    premises are consistent, a linear refutation with set of support {not q(p)} (or {q(p)}) only uses premises of this
+    closure (completeness of SOS linear resolution when the rest is satisfiable), so the engine decides the same yes /
+    no on the closure as on everything.
+
+    Consistency registry: when a premise C is added (and no witness is held yet), the closure from C's own literals
+    (for a rule: on every known individual and on one fresh individual) is given to the reference engine through
+    `check(keys, goal)`, unless it is trivially satisfiable (every clause has a positive literal, or every clause a
+    negative one). If the engine finds it contradictory, its keys are the witness: every later selection forwards
+    them, so the engine itself answers 'contradictory' and cites (global contradiction kept, logbook 236 R1). The
+    registry depends on the premises only, never on a question. Retraction and load replay the journal, so the index
+    is rebuilt."""
+
+    FRESH = "zz_fresh_individual"
+
+    def __init__(self, check, fresh: bool = True) -> None:
+        self.check, self.fresh = check, fresh
+        self.lits: dict = {}                      # key -> ("fact", [ground literal]) or ("rule", [(pos, pred)])
+        self.facts: dict = defaultdict(list)       # ground literal -> fact keys
+        self.rules: dict = defaultdict(list)       # (pos, pred) -> rule keys
+        self.order: list = []                      # keys in telling order
+        self.individuals: list = []
+        self.out_preds: set = set()                # predicates of rules outside the fragment
+        self.witness: list = []                    # keys of a contradictory closure, [] if none found
+        self.write = {"adds": 0, "engine_checks": 0, "premises_checked": 0, "index_accesses": 0, "seconds": 0.0}
+
+    # ---- writes
+    def add_fact(self, key, lit: tuple) -> None:
+        self._new(key, ("fact", [lit]))
+        self.facts[lit].append(key)
+        if len(lit[2]) == 1 and lit[2][0] not in self.individuals:
+            self.individuals.append(lit[2][0])
+        self._consistency(key)
+
+    def add_rule(self, key, lits: list) -> None:
+        self._new(key, ("rule", list(lits)))
+        for l in dict.fromkeys(lits):
+            self.rules[l].append(key)
+        self._consistency(key)
+
+    def add_other(self, key, preds) -> None:
+        """A rule outside the fragment: its predicates make a selection fall back to every premise."""
+        self._new(key, ("other", []))
+        self.out_preds.update(preds)
+
+    def _new(self, key, entry) -> None:
+        if key not in self.lits:
+            self.order.append(key)
+        self.lits[key] = entry
+
+    def _consistency(self, key) -> None:
+        import time
+        t = time.perf_counter()
+        self.write["adds"] += 1
+        if not self.witness:
+            kind, lits = self.lits[key]
+            if kind == "fact":
+                starts = [(lits, None)]
+            else:
+                inds = self.individuals + ([self.FRESH] if self.fresh else [])
+                starts = [([(p, q, (i,)) for p, q in lits], i) for i in inds]
+            for ground, ind in starts:
+                st = self._stats()
+                inst = self._closure(ground, st, first=(key, ind))
+                self.write["index_accesses"] += st["index_accesses"]
+                clauses = [self._ground(k, i) for k, i in inst]
+                if all(any(l[0] for l in c) for c in clauses) or all(any(not l[0] for l in c) for c in clauses):
+                    continue                                   # trivially satisfiable: no engine call
+                keys = list(dict.fromkeys(k for k, _i in inst))
+                g = ground[0]
+                self.write["engine_checks"] += 1
+                self.write["premises_checked"] += len(keys)
+                if self.check(keys, g):
+                    self.witness = keys
+                    break
+        self.write["seconds"] += time.perf_counter() - t
+
+    # ---- reads
+    def _ground(self, key, ind) -> list:
+        kind, lits = self.lits[key]
+        return lits if kind == "fact" else [(p, q, (ind,)) for p, q in lits]
+
+    @staticmethod
+    def _stats() -> dict:
+        return {"index_accesses": 0, "visits": 0, "examined": set(), "fragment": False, "budget": False}
+
+    def _closure(self, start: list, st: dict, first=None, budget=None) -> list:
+        """Premise instances (key, individual or None) reached from the literals `start` (see the class docstring)."""
+        inst = [first] if first is not None else []
+        seen_inst = set(inst)
+        done, todo = set(), list(start)
+        while todo:
+            lit = todo.pop(0)
+            if lit in done:
+                continue
+            done.add(lit)
+            pos, pred, args = lit
+            if pred in self.out_preds:
+                st["fragment"] = True
+            comp = (not pos, pred, args)
+            st["index_accesses"] += 1
+            for k in self.facts.get(comp, ()):
+                st["visits"] += 1
+                st["examined"].add(k)
+                if (k, None) not in seen_inst:
+                    seen_inst.add((k, None))
+                    inst.append((k, None))
+            if len(args) != 1:
+                continue
+            st["index_accesses"] += 1
+            for k in self.rules.get((not pos, pred), ()):
+                st["visits"] += 1
+                st["examined"].add(k)
+                if (k, args[0]) in seen_inst:
+                    continue
+                seen_inst.add((k, args[0]))
+                inst.append((k, args[0]))
+                for p2, q2 in self.lits[k][1]:
+                    if (p2, q2) != (not pos, pred):
+                        todo.append((p2, q2, args))
+            if budget is not None and len(st["examined"]) > budget:
+                st["budget"] = True
+                break
+        return inst
+
+    def select(self, person: str, pred: str, budget=None) -> tuple:
+        """(keys to forward to the engine, route, counters) for the question pred(person)."""
+        st = self._stats()
+        inst = self._closure([(True, pred, (person,)), (False, pred, (person,))], st, budget=budget)
+        keys = list(dict.fromkeys(k for k, _i in inst))
+        route = "selection"
+        if st["fragment"]:
+            keys, route = list(self.order), "fallback_fragment"
+        elif st["budget"]:
+            keys, route = list(self.order), "budget_exhausted_full"
+        else:
+            keys += [k for k in self.witness if k not in keys]
+        return keys, route, {"route": route, "corpus": len(self.order), "forwarded": len(keys),
+                             "examined": len(st["examined"]), "visits": st["visits"],
+                             "index_accesses": st["index_accesses"], "consistency_reads": 1,
+                             "witness": len(self.witness),
+                             "global_rules": sum(1 for k in keys if self.lits[k][0] == "rule"
+                                                 and not (len(self.lits[k][1]) == 2 and not self.lits[k][1][0][0]))
+                                             + sum(1 for k in keys if self.lits[k][0] == "other")}
+
+
 class Structured:
     """The three structured pipelines, fed with the same extracted items."""
 
@@ -133,6 +291,7 @@ class Structured:
         self.sem = S.SemanticMemory(S.SemanticMemoryConfig())
         self.epi = EpisodicMemory(EpisodicMemoryConfig(single_valued_relations={"live": "not live({subject},{value})"}))
         self.episode = None
+        self.pindex = None                                      # logbook 237: PremiseIndex, built on first use
 
     def new_session(self) -> None:
         if self.episode is not None:
@@ -151,6 +310,8 @@ class Structured:
         i = len(self.items)
         self.items.append(item)
         self.src.append(src)
+        if self.pindex is not None:
+            self._index(i)
         if item[0] == "fact":
             m = ATOM.match(item[1])
             if not m:
@@ -169,6 +330,39 @@ class Structured:
         self.graph.add_edge(src, dst, "rel", properties={"idx": i})
         self.sem.add_relation(self.S.Relation(relation_id=str(uuid.uuid4()), source_concept_id=src,
                                               relation_type=self.S.RelationType.RELATED_TO, target_concept_id=dst, properties={"idx": i}))
+
+    # ---- logbook 237: premise selection (opt-in, LivingMemory.premise_selection)
+    def _index(self, i: int) -> None:
+        it = self.items[i]
+        if it[0] == "fact":
+            m = ATOM.match(it[1])
+            if not m:
+                return
+            neg, rel, a, b = m.groups()
+            if rel == "is":
+                self.pindex.add_fact(i, (not neg, b, (a,)))
+            else:
+                self.pindex.add_fact(i, (not neg, rel, (a, b)))
+        elif it[0] == "univ":
+            self.pindex.add_rule(i, [(False, it[1]), (not it[3].negated, it[2])])
+
+    def _inconsistent(self, keys: list, lit: tuple) -> bool:
+        pos, pred, args = lit
+        goal = f"is({args[0]},{pred})" if len(args) == 1 else f"{pred}({args[0]},{args[1]})"
+        return verdict([self.items[k] for k in keys], goal) == "contradictory"
+
+    def premise_index(self) -> "PremiseIndex":
+        """The premise index, built from every stored item on first use (its cost is reported apart)."""
+        if self.pindex is None:
+            self.pindex = PremiseIndex(self._inconsistent, fresh=False)    # grammar rules: a positive body only
+            for i in range(len(self.items)):
+                self._index(i)
+        return self.pindex
+
+    def select_idx(self, a: str, b: str, budget=None) -> tuple:
+        """(item indices to give the engine, counters) for the question is(a,b)."""
+        keys, _route, stats = self.premise_index().select(a, b, budget)
+        return sorted(keys), stats
 
     # ---- "is" questions: items on a path from the person to the asked concept
     def path_trivial(self, a: str, b: str) -> list:
@@ -438,6 +632,10 @@ class Memory:
         self.preds: set = set()
         self.consts: set = set()
         self.line_src: dict = defaultdict(list)    # logbook 130: normalised statement -> its sources, in telling order
+        self.statements: list = []                 # logbook 237: (line, literal or rule) of every stored statement
+        self.pindex = None                         # logbook 237: PremiseIndex, built on first use
+        self.selection, self.budget = False, None  # logbook 237: set by LivingMemory.premise_selection (opt-in)
+        self.last_selection = None                 # counters of the last selection (logbook 236 R3)
 
     def new_session(self) -> None:
         if self.episode is not None:
@@ -469,6 +667,7 @@ class Memory:
             if knowledge:
                 continue
             lit = _rename(lit, rn)
+            self._statement(str(lit), lit)
             a = lit.atom
             self.preds.add((a.pred, len(a.args)))
             self.consts.update(x for x in a.args if not x[:1].isupper())
@@ -494,6 +693,7 @@ class Memory:
                 continue
             if rn:
                 r = replace(r, body=tuple(_rename(b, rn) for b in r.body), head=_rename(r.head, rn))
+            self._statement(str(r), r)
             for x in list(r.body) + [r.head]:
                 self.preds.add((x.atom.pred, len(x.atom.args)))
             if len(r.body) == 1 and len(r.body[0].atom.args) == 1 and len(r.head.atom.args) == 1 and not r.body[0].neg:
@@ -506,6 +706,51 @@ class Memory:
                         and all(len(b.atom.args) == 1 and not b.neg for b in r.body)):
                     for b in dict.fromkeys(b.atom.pred for b in r.body):
                         self._edge(b, r.head.atom.pred, str(r))
+
+    # ---- logbook 237: premise selection (opt-in, LivingMemory.premise_selection)
+    def _statement(self, line: str, x) -> None:
+        line = line if line.rstrip().endswith(".") else line + "."
+        self.statements.append((line, x))
+        if self.pindex is not None:
+            self._index(line, x)
+
+    def _index(self, line: str, x) -> None:
+        if hasattr(x, "atom"):                                # a fact
+            self.pindex.add_fact(line, (not x.neg, x.atom.pred, tuple(str(a) for a in x.atom.args)))
+            return
+        lits = list(x.body) + [x.head]
+        var = {str(l.atom.args[0]) for l in lits if len(l.atom.args) == 1}
+        if all(len(l.atom.args) == 1 and str(l.atom.args[0])[:1].isupper() for l in lits) and len(var) == 1:
+            self.pindex.add_rule(line, [(b.neg, b.atom.pred) for b in x.body]
+                                 + [(not x.head.neg, x.head.atom.pred)])
+        else:
+            self.pindex.add_other(line, {l.atom.pred for l in lits})
+
+    def _inconsistent(self, keys: list, lit: tuple) -> bool:
+        from grandnexus.nexus_logic import decide, parse
+        pos, pred, args = lit
+        goal = f"{pred}({', '.join(args)})"
+        prog = parse("\n".join(list(keys) + [f"? {goal}."]), require_anchor=False)
+        return decide(prog, use_knowledge=False).answer == "contradictory"
+
+    def premise_index(self) -> "PremiseIndex":
+        """The premise index, built from every stored statement on first use (its cost is reported apart)."""
+        if self.pindex is None:
+            self.pindex = PremiseIndex(self._inconsistent, fresh=True)
+            for line, x in self.statements:
+                self._index(line, x)
+        return self.pindex
+
+    def _select_lines(self, goal: str):
+        """The lines to give the engine for a ground unary goal (pred(person) or not pred(person)) when the option is
+        on, else None (the retrieval of logbook 82-236)."""
+        m = re.fullmatch(r"\s*(not\s+)?(\w+)\(\s*([a-z0-9_]\w*)\s*\)\s*", goal)
+        if not self.selection or not m or m.group(2) in RESIDENCE_PREDS:
+            self.last_selection = None
+            return None
+        keys, _route, stats = self.premise_index().select(m.group(3), m.group(2), self.budget)
+        self.last_selection = stats
+        return list(keys)
 
     def add_former(self, person: str, city: str, src=None) -> None:
         """Logbook 176: a told former residence. Not a superseded current value (nothing closes it), so it is stored
@@ -655,8 +900,12 @@ class Memory:
             if who != start:
                 goal = re.sub(rf"\b{start}\b", who, goal, count=1)
                 start = who
-        items = self.residence(goal, start, trivial) if end == "lives_in" else self.path(start, end, trivial)
-        lines = list(dict.fromkeys(x if x.rstrip().endswith(".") else x + "." for x in items + self.global_rules))
+        sel = None if trivial else self._select_lines(goal)
+        if sel is not None:                                  # logbook 237: premise selection (opt-in)
+            items, lines = sel, sel
+        else:
+            items = self.residence(goal, start, trivial) if end == "lives_in" else self.path(start, end, trivial)
+            lines = list(dict.fromkeys(x if x.rstrip().endswith(".") else x + "." for x in items + self.global_rules))
         prog = parse("\n".join(lines + [f"? {goal}."]), require_anchor=False)
         ans = decide(prog, use_knowledge=False).answer
         return (ans, len(items), goal, lines) if detail else (ans, len(items))
@@ -686,6 +935,10 @@ class Memory:
                 for a, b in rn.items():
                     goal = re.sub(rf"\b{a}\b", b, goal)
         items: list = []
+        sel = None if (trivial or universal or len(lits) != 1) else self._select_lines(goal)
+        if sel is not None:                                  # logbook 237: premise selection (opt-in)
+            ans = decide(parse("\n".join(sel + [f"? {goal}."]), require_anchor=False), use_knowledge=False).answer
+            return (ans, len(sel), goal, sel) if detail else (ans, len(sel))
         if universal:
             found = self.path(lits[0].atom.pred, lits[-1].atom.pred, trivial)
             items += [x for x in found if x not in items]
