@@ -145,12 +145,13 @@ def cited_rows(b, rows, a, english, lm):
     """Logbook 238 (C3): the exact premises the engine used -> row indices of the case, through their provenance
     (one journal entry each, re-read); failures and whether the cited sentences equal that provenance."""
     used = a.get("support_items", []) if lm.reader == "grammar" else a.get("support_lines", [])
-    journals, bad = provenance(lm, used)
+    triples, bad = provenance(lm, used)
     sent_to_row = {}
     for i, r in enumerate(rows):
         sent_to_row.setdefault(b.english(r) if english else b.nx(r), i)
-    idx = {sent_to_row[lm.journal[j][1]] for j in journals}
-    return idx, bad, journals == {u["journal"] for u in a["support"]}, used
+    idx = {sent_to_row[lm.journal[j][1]] for _s, j, _t in triples}
+    cited = [(u["session"], u["journal"], u["sentence"]) for u in a["support"]]
+    return idx, bad, len(cited) == len(set(cited)) and set(cited) == triples, used
 
 
 def sufficient(b, rows, idx, case, ans) -> bool:
@@ -330,16 +331,23 @@ def summary(recs, hot):
     return S
 
 
+def journal_session(lm, j: int) -> int:
+    """Logbook 240 (P1): the session of journal position j, re-counted from the journal's own 'session' entries."""
+    return sum(1 for e in lm.journal[:j] if e[0] == "session") - 1
+
+
 def provenance(lm, used: list) -> tuple:
-    """Logbook 238 (C3): the exact premises the engine used -> (journal positions that hold them, failures). Each
-    premise is traced through the memory's own record (lab.src on the grammar reader, Memory.explain on NX) to one
-    journal entry, which is re-read: a told text, not retracted, whose own reading really holds that premise (partial
-    retractions honoured). A premise of the same entry that the engine did not use is never added."""
+    """Logbook 238-240 (C3): the exact premises the engine used -> (expected citation triples (session, journal,
+    sentence), failures). Each premise is traced through the memory's own record (lab.src on the grammar reader,
+    Memory.explain on NX) to one journal entry, which is re-read: a told text, not retracted, whose own reading really
+    holds that premise (grammar universal rules WITH their polarity, P2; partial retractions honoured on NX). The
+    session is re-counted from the journal and the sentence is the told text (or its anchored quote, which must occur
+    in it). A premise of the same entry that the engine did not use is never added."""
     from grandnexus.memory.living import _line_key
     from grandnexus.nexus_logic import parse
     from grandnexus.cognition.living import _stmt
     retracted, partial = lm.retracted(), lm.retracted_statements()
-    journals, bad = set(), []
+    triples, bad = set(), []
     for p in used:
         if lm.reader == "grammar":
             src = lm.lab.src[p]
@@ -349,7 +357,7 @@ def provenance(lm, used: list) -> tuple:
         if not srcs:
             bad.append((p, "no source"))
             continue
-        for sid, _quote in srcs:
+        for sid, quote in srcs:
             j = lm.sources[sid]["journal"]
             e = lm.journal[j] if j < len(lm.journal) else None
             if e is None or j in retracted or e[0] != ("tell" if lm.reader == "grammar" else "program"):
@@ -357,9 +365,10 @@ def provenance(lm, used: list) -> tuple:
                 continue
             if lm.reader == "grammar":
                 ex = lm.extractor.extract(e[1])
-                held = [("fact", x) for x in ex.facts] + [("univ", u["category"], u["clause"].obj) for u in ex.universals]
+                held = [("fact", x) for x in ex.facts] + [("univ", u["category"], u["clause"].obj, bool(u["clause"].negated))
+                                                          for u in ex.universals]
                 it = lm.lab.items[p]
-                ok = (it if it[0] == "fact" else it[:3]) in held
+                ok = (it if it[0] == "fact" else (*it[:3], bool(it[3].negated))) in held
             else:
                 gone = set(partial.get(j, []))
                 prog = parse("\n".join(l for l in e[2].splitlines() if _stmt(l) not in gone), source_text=e[1],
@@ -374,22 +383,25 @@ def provenance(lm, used: list) -> tuple:
                         held |= {_line_key(str(replace(r, body=tuple(_rename(x, rn) for x in r.body), head=_rename(r.head, rn))))
                                  for r in prog.rules if not r.knowledge}
                 ok = _line_key(p) in held
-            if not ok:
+            if quote and quote not in e[1]:
+                bad.append((p, f"journal {j}: quote not in the told text"))
+            elif not ok:
                 bad.append((p, f"journal {j} does not hold it"))
             else:
-                journals.add(j)
-    return journals, bad
+                triples.add((journal_session(lm, j), j, quote if quote else e[1]))
+    return triples, bad
 
 
 def check_answer(lm, d: dict) -> dict:
     """R4 option on (used by tools/arch_compare.py --premise-selection): a closed answer that went through the
-    selection, checked against the strict engine on every active premise; logbook 238 (C3): the exact premises the
-    engine used (support_items / support_lines), their provenance, the cited sentences = that provenance, and the
-    verdict replayed on those premises alone."""
+    selection, checked against the strict engine on every active premise; logbook 238-240 (C3): the exact premises the
+    engine used (support_items / support_lines), their provenance, each citation equal to one triple (session,
+    journal position, sentence) derived from the journal (no extra, no missing, no duplicate), and the verdict replayed
+    on those premises alone."""
     from grandnexus.memory.living import verdict
     from grandnexus.nexus_logic import decide, parse
     goal, ans = d["goal"], d["answer"]
-    cited = {u["journal"] for u in d.get("support", [])}
+    cited = [(u["session"], u["journal"], u["sentence"]) for u in d.get("support", [])]
     if lm.reader == "grammar":
         used = list(d.get("support_items", []))
         full = verdict(list(lm.lab.items), goal)
@@ -400,11 +412,11 @@ def check_answer(lm, d: dict) -> dict:
         full = decide(parse("\n".join(lines + [f"? {goal}."]), require_anchor=False), use_knowledge=False).answer
         replay = decide(parse("\n".join(used + [f"? {goal}."]), require_anchor=False),
                         use_knowledge=False).answer if used else "unknown"
-    journals, bad = provenance(lm, used)
-    ok = (full == ans and (ans == "unknown" or replay == ans) and not bad and journals == cited
-          and (ans != "unknown" or not used))
+    triples, bad = provenance(lm, used)
+    exact = len(cited) == len(set(cited)) and set(cited) == triples
+    ok = full == ans and (ans == "unknown" or replay == ans) and not bad and exact and (ans != "unknown" or not used)
     return {"goal": goal, "answer": ans, "full": full, "replay": replay, "used": len(used), "provenance_bad": bad,
-            "cited_equals_provenance": journals == cited, "pass": ok}
+            "cited_equals_provenance": exact, "pass": ok}
 
 
 def engine_guard() -> dict:

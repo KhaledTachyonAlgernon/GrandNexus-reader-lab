@@ -113,6 +113,60 @@ check("C3 an uncited premise of a cited entry is not reintroduced (exact check f
 fake2 = {"goal": goal, "answer": "yes", "support": [u for u in sup if "=>" in u["sentence"]], "support_lines": used}
 check("C3 cited sentences must equal the provenance of the used premises", not memory_bench.check_answer(lm, fake2)["pass"])
 
+# ---- logbook 240 (P1-P3): exact citation triples and grammar polarity; deliberately faulty controls
+import copy                                                   # noqa: E402
+from dataclasses import replace as _replace                   # noqa: E402
+
+
+def faulty_controls(label, lm, d):
+    """d: a true detailed answer through the selection. Each altered copy must be rejected by check_answer."""
+    check(f"P1 {label}: the true answer passes", memory_bench.check_answer(lm, d)["pass"], d["answer"])
+    sup = d["support"]
+    other = [k for k, e in enumerate(lm.journal) if e[0] in ("tell", "program") and k not in {u["journal"] for u in sup}]
+    muts = {
+        "wrong session": [dict(sup[0], session=sup[0]["session"] + 1)] + sup[1:],
+        "wrong journal position": [dict(sup[0], journal=other[0])] + sup[1:],
+        "altered sentence": [dict(sup[0], sentence=sup[0]["sentence"].replace(".", "!"))] + sup[1:],
+        "extra citation": sup + [{"session": memory_bench.journal_session(lm, other[0]), "journal": other[0],
+                                  "sentence": lm.journal[other[0]][1]}],
+        "missing citation": sup[1:],
+        "duplicated citation": sup + sup[:1],
+    }
+    for name, s2 in muts.items():
+        bad = dict(d, support=s2)
+        check(f"P3 {label}: {name} detected", not memory_bench.check_answer(lm, bad)["pass"])
+
+
+TELL = [("Ada is a pilot.", 0), ("Bob is a baker.", 0), ("Every pilot is a flyer.", 1), ("No baker is a flyer.", 2)]
+lm = LivingMemory(reader="grammar")
+lm.premise_selection = True
+for t, ses in TELL:
+    lm.tell(t, session=ses)
+d = lm.ask("Is Ada a flyer?", detail=True)
+check("P1 grammar: citations carry the journal's own session", d["answer"] == "yes" and
+      all(u["session"] == memory_bench.journal_session(lm, u["journal"]) for u in d["support"]), str(d["support"]))
+faulty_controls("grammar", lm, d)
+
+# P2: the stored universal rule with its polarity flipped (told 'Every pilot is a flyer', stored 'No pilot is a flyer')
+k = next(i for i, it in enumerate(lm.lab.items) if it[0] == "univ" and it[1] == "pilot")
+it = lm.lab.items[k]
+lm.lab.items[k] = (*it[:3], _replace(it[3], negated=not it[3].negated))
+lm.lab.pindex = None                                          # rebuilt from the altered store
+d2 = lm.ask("Is Ada a flyer?", detail=True)
+r = memory_bench.check_answer(lm, d2)
+ex = lm.extractor.extract(lm.journal[lm.sources[lm.lab.src[k][0]]["journal"]][1])
+old_ok = lm.lab.items[k][:3] in [("univ", u["category"], u["clause"].obj) for u in ex.universals]
+check("P2/P3 grammar: flipped rule polarity detected (the n°239 key without polarity accepted it)",
+      d2["answer"] == "no" and not r["pass"] and r["provenance_bad"] and old_ok, f"{d2['answer']} {r['provenance_bad']}")
+
+NXT = [["pilot(ada)."], ["baker(bob)."], ["pilot(V) => flyer(V)."]]
+lm = nx_memory(NXT)
+lm.new_session()
+lm._store_program("baker(V) => not flyer(V).", "baker(V) => not flyer(V).", parse("baker(V) => not flyer(V)."))
+ans, sel, goal, lines = nx_ask(lm, "flyer(ada)")
+sup, _ok = lm._support_of_lines(lines, goal, ans)
+faulty_controls("NX", lm, {"goal": goal, "answer": ans, "support": sup, "support_lines": lm._used_lines(lines, goal)[0]})
+
 # ---- option OFF: nothing built, output unchanged
 lm = nx_memory(DOT, selection=False)
 ans, _n, _g, _l = lm.mem.decide_goal(parse("? pilot(ada)."), detail=True)
