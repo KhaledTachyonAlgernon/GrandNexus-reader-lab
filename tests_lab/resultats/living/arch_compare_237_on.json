@@ -1,0 +1,57 @@
+{
+ "ref": "bc5b6cc",
+ "candidate": "WORKTREE",
+ "grammar_reach": false,
+ "premise_selection": true,
+ "head": "4d2bf8a8b1c675a921bea937ce10c4a741bec3fb",
+ "mismatch": {
+  "A .q.sup": {
+   "count": 332,
+   "first": "A_s11_w0 step 28",
+   "paths": 3
+  },
+  "F .q.a": {
+   "count": 8,
+   "first": "F_chain4_neg_grammar step 3",
+   "paths": 8
+  },
+  "F .q.miss": {
+   "count": 4,
+   "first": "F_chain4_neg_grammar step 3",
+   "paths": 4
+  },
+  "F .q.sup": {
+   "count": 8,
+   "first": "F_chain4_neg_grammar step 3",
+   "paths": 8
+  }
+ },
+ "allowed": {
+  "A .q.n": {
+   "count": 2479,
+   "first": "A_s11_w0 step 0",
+   "paths": 6
+  },
+  "D .q.n": {
+   "count": 84,
+   "first": "D_175_after_S01 step 0",
+   "paths": 29
+  },
+  "E4 .q.n": {
+   "count": 4,
+   "first": "E4_hypotheses_llm_legacy step 12",
+   "paths": 2
+  },
+  "E5 .q.n": {
+   "count": 3,
+   "first": "E5_lemma_grammar step 1",
+   "paths": 3
+  },
+  "F .q.n": {
+   "count": 68,
+   "first": "F_chain2_neg_grammar step 1",
+   "paths": 24
+  }
+ },
+ "paths_final_answers_differ": 8
+}

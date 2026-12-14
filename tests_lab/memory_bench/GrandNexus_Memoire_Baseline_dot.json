@@ -1,0 +1,4096 @@
+{
+  "reference_commit": "bc5b6ccdc748688727de07c5323a87193287318a",
+  "original_sha256": "2f2964b9ace413eab4701b65d6489fc6ea1a9129b4690f2b358dcee72dc92e02",
+  "extension_sha256": "89aa1d7a21fb30c02e7eefd194395fb38f3235b70149e80297424c59d826225d",
+  "n": 134,
+  "seconds": 39.777,
+  "current": {
+    "grammar": {
+      "ok": 72,
+      "yes->unknown": 28,
+      "no->unknown": 22,
+      "contradictory->unknown": 2,
+      "contradictory->yes": 2
+    },
+    "nx": {
+      "ok": 98,
+      "yes->unknown": 20,
+      "no->unknown": 14,
+      "contradictory->yes": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "f1-d2-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          9,
+          11,
+          36
+        ],
+        "nx": [
+          9,
+          11,
+          36
+        ]
+      }
+    },
+    {
+      "id": "f1-d2-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f1-d2-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "no",
+        "selected": 3,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          9,
+          11,
+          36
+        ],
+        "nx": [
+          9,
+          11,
+          36
+        ]
+      }
+    },
+    {
+      "id": "f1-d2-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f1-d4-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          14,
+          28,
+          30,
+          33
+        ],
+        "nx": [
+          2,
+          14,
+          28,
+          30,
+          33
+        ]
+      }
+    },
+    {
+      "id": "f1-d4-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f1-d4-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          14,
+          28,
+          30,
+          33
+        ],
+        "nx": [
+          2,
+          14,
+          28,
+          30,
+          33
+        ]
+      }
+    },
+    {
+      "id": "f1-d4-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f1-d8-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          9,
+          12,
+          15,
+          16,
+          17,
+          22,
+          25,
+          28,
+          33
+        ],
+        "nx": [
+          9,
+          12,
+          15,
+          16,
+          17,
+          22,
+          25,
+          28,
+          33
+        ]
+      }
+    },
+    {
+      "id": "f1-d8-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f1-d8-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          9,
+          12,
+          15,
+          16,
+          17,
+          22,
+          25,
+          28,
+          33
+        ],
+        "nx": [
+          9,
+          12,
+          15,
+          16,
+          17,
+          22,
+          25,
+          28,
+          33
+        ]
+      }
+    },
+    {
+      "id": "f1-d8-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f1-d12-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          3,
+          5,
+          6,
+          9,
+          10,
+          20,
+          22,
+          24,
+          28,
+          29,
+          33,
+          35
+        ],
+        "nx": [
+          2,
+          3,
+          5,
+          6,
+          9,
+          10,
+          20,
+          22,
+          24,
+          28,
+          29,
+          33,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f1-d12-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f1-d12-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          3,
+          5,
+          6,
+          9,
+          10,
+          20,
+          22,
+          24,
+          28,
+          29,
+          33,
+          35
+        ],
+        "nx": [
+          2,
+          3,
+          5,
+          6,
+          9,
+          10,
+          20,
+          22,
+          24,
+          28,
+          29,
+          33,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f1-d12-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f2-d2-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          15,
+          26,
+          36
+        ],
+        "nx": [
+          15,
+          26,
+          36
+        ]
+      }
+    },
+    {
+      "id": "f2-d2-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f2-d2-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "no",
+        "selected": 3,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          15,
+          26,
+          36
+        ],
+        "nx": [
+          15,
+          26,
+          36
+        ]
+      }
+    },
+    {
+      "id": "f2-d2-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f2-d4-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          6,
+          17,
+          23,
+          24,
+          26
+        ],
+        "nx": [
+          6,
+          17,
+          23,
+          24,
+          26
+        ]
+      }
+    },
+    {
+      "id": "f2-d4-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f2-d4-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          6,
+          17,
+          23,
+          24,
+          26
+        ],
+        "nx": [
+          6,
+          17,
+          23,
+          24,
+          26
+        ]
+      }
+    },
+    {
+      "id": "f2-d4-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f2-d8-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          3,
+          13,
+          21,
+          23,
+          25,
+          26,
+          29,
+          32,
+          33
+        ],
+        "nx": [
+          3,
+          13,
+          21,
+          23,
+          25,
+          26,
+          29,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "id": "f2-d8-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f2-d8-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          3,
+          13,
+          21,
+          23,
+          25,
+          26,
+          29,
+          32,
+          33
+        ],
+        "nx": [
+          3,
+          13,
+          21,
+          23,
+          25,
+          26,
+          29,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "id": "f2-d8-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f2-d12-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          4,
+          8,
+          9,
+          12,
+          13,
+          17,
+          18,
+          19,
+          23,
+          27,
+          30,
+          31,
+          32
+        ],
+        "nx": [
+          4,
+          8,
+          9,
+          12,
+          13,
+          17,
+          18,
+          19,
+          23,
+          27,
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "id": "f2-d12-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f2-d12-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          4,
+          8,
+          9,
+          12,
+          13,
+          17,
+          18,
+          19,
+          23,
+          27,
+          30,
+          31,
+          32
+        ],
+        "nx": [
+          4,
+          8,
+          9,
+          12,
+          13,
+          17,
+          18,
+          19,
+          23,
+          27,
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "id": "f2-d12-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f3-d2-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          7,
+          18,
+          32
+        ],
+        "nx": [
+          7,
+          18,
+          32
+        ]
+      }
+    },
+    {
+      "id": "f3-d2-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f3-d2-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "no",
+        "selected": 3,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          7,
+          18,
+          32
+        ],
+        "nx": [
+          7,
+          18,
+          32
+        ]
+      }
+    },
+    {
+      "id": "f3-d2-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f3-d4-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          5,
+          12,
+          16,
+          23,
+          25
+        ],
+        "nx": [
+          5,
+          12,
+          16,
+          23,
+          25
+        ]
+      }
+    },
+    {
+      "id": "f3-d4-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f3-d4-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          5,
+          12,
+          16,
+          23,
+          25
+        ],
+        "nx": [
+          5,
+          12,
+          16,
+          23,
+          25
+        ]
+      }
+    },
+    {
+      "id": "f3-d4-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f3-d8-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          7,
+          8,
+          15,
+          16,
+          17,
+          24,
+          25,
+          29,
+          34
+        ],
+        "nx": [
+          7,
+          8,
+          15,
+          16,
+          17,
+          24,
+          25,
+          29,
+          34
+        ]
+      }
+    },
+    {
+      "id": "f3-d8-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f3-d8-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          7,
+          8,
+          15,
+          16,
+          17,
+          24,
+          25,
+          29,
+          34
+        ],
+        "nx": [
+          7,
+          8,
+          15,
+          16,
+          17,
+          24,
+          25,
+          29,
+          34
+        ]
+      }
+    },
+    {
+      "id": "f3-d8-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f3-d12-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          5,
+          6,
+          8,
+          9,
+          14,
+          16,
+          19,
+          20,
+          25,
+          26,
+          27,
+          35,
+          36
+        ],
+        "nx": [
+          5,
+          6,
+          8,
+          9,
+          14,
+          16,
+          19,
+          20,
+          25,
+          26,
+          27,
+          35,
+          36
+        ]
+      }
+    },
+    {
+      "id": "f3-d12-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f3-d12-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          5,
+          6,
+          8,
+          9,
+          14,
+          16,
+          19,
+          20,
+          25,
+          26,
+          27,
+          35,
+          36
+        ],
+        "nx": [
+          5,
+          6,
+          8,
+          9,
+          14,
+          16,
+          19,
+          20,
+          25,
+          26,
+          27,
+          35,
+          36
+        ]
+      }
+    },
+    {
+      "id": "f3-d12-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f4-d2-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          6,
+          7,
+          29
+        ],
+        "nx": [
+          6,
+          7,
+          29
+        ]
+      }
+    },
+    {
+      "id": "f4-d2-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f4-d2-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "no",
+        "selected": 3,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          6,
+          7,
+          29
+        ],
+        "nx": [
+          6,
+          7,
+          29
+        ]
+      }
+    },
+    {
+      "id": "f4-d2-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f4-d4-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          3,
+          10,
+          13,
+          25,
+          27
+        ],
+        "nx": [
+          3,
+          10,
+          13,
+          25,
+          27
+        ]
+      }
+    },
+    {
+      "id": "f4-d4-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f4-d4-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          3,
+          10,
+          13,
+          25,
+          27
+        ],
+        "nx": [
+          3,
+          10,
+          13,
+          25,
+          27
+        ]
+      }
+    },
+    {
+      "id": "f4-d4-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f4-d8-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          5,
+          9,
+          15,
+          20,
+          25,
+          28,
+          30,
+          32,
+          35
+        ],
+        "nx": [
+          5,
+          9,
+          15,
+          20,
+          25,
+          28,
+          30,
+          32,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f4-d8-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f4-d8-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          5,
+          9,
+          15,
+          20,
+          25,
+          28,
+          30,
+          32,
+          35
+        ],
+        "nx": [
+          5,
+          9,
+          15,
+          20,
+          25,
+          28,
+          30,
+          32,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f4-d8-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f4-d12-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          3,
+          4,
+          8,
+          10,
+          15,
+          16,
+          24,
+          27,
+          28,
+          29,
+          34,
+          35
+        ],
+        "nx": [
+          2,
+          3,
+          4,
+          8,
+          10,
+          15,
+          16,
+          24,
+          27,
+          28,
+          29,
+          34,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f4-d12-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f4-d12-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          3,
+          4,
+          8,
+          10,
+          15,
+          16,
+          24,
+          27,
+          28,
+          29,
+          34,
+          35
+        ],
+        "nx": [
+          2,
+          3,
+          4,
+          8,
+          10,
+          15,
+          16,
+          24,
+          27,
+          28,
+          29,
+          34,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f4-d12-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f5-d2-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          9,
+          18,
+          33
+        ],
+        "nx": [
+          9,
+          18,
+          33
+        ]
+      }
+    },
+    {
+      "id": "f5-d2-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f5-d2-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "no",
+        "selected": 3,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          9,
+          18,
+          33
+        ],
+        "nx": [
+          9,
+          18,
+          33
+        ]
+      }
+    },
+    {
+      "id": "f5-d2-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f5-d4-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          8,
+          9,
+          21,
+          27,
+          35
+        ],
+        "nx": [
+          8,
+          9,
+          21,
+          27,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f5-d4-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f5-d4-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          8,
+          9,
+          21,
+          27,
+          35
+        ],
+        "nx": [
+          8,
+          9,
+          21,
+          27,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f5-d4-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f5-d8-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          5,
+          9,
+          11,
+          14,
+          24,
+          29,
+          30,
+          32,
+          33
+        ],
+        "nx": [
+          5,
+          9,
+          11,
+          14,
+          24,
+          29,
+          30,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "id": "f5-d8-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f5-d8-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          5,
+          9,
+          11,
+          14,
+          24,
+          29,
+          30,
+          32,
+          33
+        ],
+        "nx": [
+          5,
+          9,
+          11,
+          14,
+          24,
+          29,
+          30,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "id": "f5-d8-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f5-d12-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          3,
+          9,
+          10,
+          14,
+          16,
+          19,
+          20,
+          25,
+          29,
+          30,
+          31,
+          35
+        ],
+        "nx": [
+          2,
+          3,
+          9,
+          10,
+          14,
+          16,
+          19,
+          20,
+          25,
+          29,
+          30,
+          31,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f5-d12-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f5-d12-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          3,
+          9,
+          10,
+          14,
+          16,
+          19,
+          20,
+          25,
+          29,
+          30,
+          31,
+          35
+        ],
+        "nx": [
+          2,
+          3,
+          9,
+          10,
+          14,
+          16,
+          19,
+          20,
+          25,
+          29,
+          30,
+          31,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f5-d12-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f6-d2-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          18,
+          35
+        ],
+        "nx": [
+          2,
+          18,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f6-d2-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f6-d2-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "no",
+        "selected": 3,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          18,
+          35
+        ],
+        "nx": [
+          2,
+          18,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f6-d2-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 2,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f6-d4-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          12,
+          20,
+          31,
+          32,
+          34
+        ],
+        "nx": [
+          12,
+          20,
+          31,
+          32,
+          34
+        ]
+      }
+    },
+    {
+      "id": "f6-d4-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f6-d4-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "no",
+        "selected": 12,
+        "actually_forwarded": 12,
+        "full": "no",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          12,
+          20,
+          31,
+          32,
+          34
+        ],
+        "nx": [
+          12,
+          20,
+          31,
+          32,
+          34
+        ]
+      }
+    },
+    {
+      "id": "f6-d4-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f6-d8-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          4,
+          5,
+          11,
+          13,
+          16,
+          21,
+          25,
+          34,
+          36
+        ],
+        "nx": [
+          4,
+          5,
+          11,
+          13,
+          16,
+          21,
+          25,
+          34,
+          36
+        ]
+      }
+    },
+    {
+      "id": "f6-d8-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f6-d8-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 9
+      },
+      "full_support_lines": {
+        "grammar": [
+          4,
+          5,
+          11,
+          13,
+          16,
+          21,
+          25,
+          34,
+          36
+        ],
+        "nx": [
+          4,
+          5,
+          11,
+          13,
+          16,
+          21,
+          25,
+          34,
+          36
+        ]
+      }
+    },
+    {
+      "id": "f6-d8-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 8,
+        "actually_forwarded": 8,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f6-d12-pos-intact",
+      "expected": "yes",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          3,
+          4,
+          6,
+          12,
+          13,
+          17,
+          18,
+          19,
+          27,
+          29,
+          31,
+          35
+        ],
+        "nx": [
+          2,
+          3,
+          4,
+          6,
+          12,
+          13,
+          17,
+          18,
+          19,
+          27,
+          29,
+          31,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f6-d12-pos-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "f6-d12-neg-intact",
+      "expected": "no",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "no",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          3,
+          4,
+          6,
+          12,
+          13,
+          17,
+          18,
+          19,
+          27,
+          29,
+          31,
+          35
+        ],
+        "nx": [
+          2,
+          3,
+          4,
+          6,
+          12,
+          13,
+          17,
+          18,
+          19,
+          27,
+          29,
+          31,
+          35
+        ]
+      }
+    },
+    {
+      "id": "f6-d12-neg-cut",
+      "expected": "unknown",
+      "size": 36,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 11,
+        "actually_forwarded": 11,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "s5-contra_longue-intact",
+      "expected": "no",
+      "size": 8,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 6
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 5,
+        "actually_forwarded": 5,
+        "full": "no",
+        "full_proof_size": 6
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          8
+        ],
+        "nx": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "s5-contra_longue-cut",
+      "expected": "unknown",
+      "size": 7,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 3,
+        "actually_forwarded": 3,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "s5-negation_intermediaire-intact",
+      "expected": "yes",
+      "size": 7,
+      "nx": {
+        "current": "unknown",
+        "selected": 3,
+        "actually_forwarded": 4,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "nx": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "s5-negation_intermediaire-cut",
+      "expected": "unknown",
+      "size": 6,
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 3,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "nx": []
+      }
+    },
+    {
+      "id": "s5-cycle_ancre-intact",
+      "expected": "yes",
+      "size": 8,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 6,
+        "actually_forwarded": 6,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          4,
+          6,
+          7,
+          8
+        ],
+        "nx": [
+          1,
+          4,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "s5-cycle_ancre-cut",
+      "expected": "unknown",
+      "size": 7,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 1,
+        "actually_forwarded": 1,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "s5-cycle_sans_ancre-intact",
+      "expected": "unknown",
+      "size": 6,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 1,
+        "actually_forwarded": 1,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "s5-cycle_sans_ancre-cut",
+      "expected": "unknown",
+      "size": 5,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 1,
+        "actually_forwarded": 1,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "s5-preuve_alternative-intact",
+      "expected": "yes",
+      "size": 9,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 7,
+        "actually_forwarded": 7,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          5,
+          8
+        ],
+        "nx": [
+          2,
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "id": "s5-preuve_alternative-cut",
+      "expected": "yes",
+      "size": 8,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 6,
+        "actually_forwarded": 6,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "nx": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "s5-preuves_opposees-intact",
+      "expected": "contradictory",
+      "size": 9,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "contradictory",
+        "full_proof_size": 7
+      },
+      "nx": {
+        "current": "contradictory",
+        "selected": 7,
+        "actually_forwarded": 7,
+        "full": "contradictory",
+        "full_proof_size": 7
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "nx": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "s5-preuves_opposees-cut",
+      "expected": "no",
+      "size": 8,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 4
+      },
+      "nx": {
+        "current": "no",
+        "selected": 6,
+        "actually_forwarded": 6,
+        "full": "no",
+        "full_proof_size": 4
+      },
+      "full_support_lines": {
+        "grammar": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "nx": [
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "s5-conflit_global-intact",
+      "expected": "contradictory",
+      "size": 7,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "contradictory",
+        "full_proof_size": 2
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 3,
+        "actually_forwarded": 3,
+        "full": "contradictory",
+        "full_proof_size": 2
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          5
+        ],
+        "nx": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "id": "s5-conflit_global-cut",
+      "expected": "yes",
+      "size": 6,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 3,
+        "actually_forwarded": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          3,
+          6
+        ],
+        "nx": [
+          1,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "id": "s5-conjonction-intact",
+      "expected": "yes",
+      "size": 7,
+      "nx": {
+        "current": "yes",
+        "selected": 5,
+        "actually_forwarded": 5,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "nx": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "s5-conjonction-cut",
+      "expected": "unknown",
+      "size": 6,
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "nx": []
+      }
+    },
+    {
+      "id": "s5-cout-0",
+      "expected": "yes",
+      "size": 13,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 6,
+        "actually_forwarded": 6,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "nx": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "id": "s5-cout-64",
+      "expected": "yes",
+      "size": 77,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 38,
+        "actually_forwarded": 38,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          5,
+          9,
+          17,
+          22,
+          23,
+          27,
+          37,
+          38,
+          44,
+          54,
+          60,
+          63
+        ],
+        "nx": [
+          1,
+          5,
+          9,
+          17,
+          22,
+          23,
+          27,
+          37,
+          38,
+          44,
+          54,
+          60,
+          63
+        ]
+      }
+    },
+    {
+      "id": "s5-cout-512",
+      "expected": "yes",
+      "size": 525,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 262,
+        "actually_forwarded": 262,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          34,
+          43,
+          118,
+          153,
+          165,
+          251,
+          259,
+          271,
+          288,
+          296,
+          303,
+          370,
+          468
+        ],
+        "nx": [
+          34,
+          43,
+          118,
+          153,
+          165,
+          251,
+          259,
+          271,
+          288,
+          296,
+          303,
+          370,
+          468
+        ]
+      }
+    },
+    {
+      "id": "s11-contra_longue-intact",
+      "expected": "no",
+      "size": 8,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 6
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 5,
+        "actually_forwarded": 5,
+        "full": "no",
+        "full_proof_size": 6
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8
+        ],
+        "nx": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "s11-contra_longue-cut",
+      "expected": "unknown",
+      "size": 7,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 3,
+        "actually_forwarded": 3,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "s11-negation_intermediaire-intact",
+      "expected": "yes",
+      "size": 7,
+      "nx": {
+        "current": "unknown",
+        "selected": 3,
+        "actually_forwarded": 4,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "nx": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "s11-negation_intermediaire-cut",
+      "expected": "unknown",
+      "size": 6,
+      "nx": {
+        "current": "unknown",
+        "selected": 2,
+        "actually_forwarded": 3,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "nx": []
+      }
+    },
+    {
+      "id": "s11-cycle_ancre-intact",
+      "expected": "yes",
+      "size": 8,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 6,
+        "actually_forwarded": 6,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          5,
+          6,
+          7,
+          8
+        ],
+        "nx": [
+          1,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "s11-cycle_ancre-cut",
+      "expected": "unknown",
+      "size": 7,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 1,
+        "actually_forwarded": 1,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "s11-cycle_sans_ancre-intact",
+      "expected": "unknown",
+      "size": 6,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 1,
+        "actually_forwarded": 1,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "s11-cycle_sans_ancre-cut",
+      "expected": "unknown",
+      "size": 5,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 1,
+        "actually_forwarded": 1,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "grammar": [],
+        "nx": []
+      }
+    },
+    {
+      "id": "s11-preuve_alternative-intact",
+      "expected": "yes",
+      "size": 9,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 7,
+        "actually_forwarded": 7,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          4,
+          5
+        ],
+        "nx": [
+          1,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "s11-preuve_alternative-cut",
+      "expected": "yes",
+      "size": 8,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 6,
+        "actually_forwarded": 6,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          2,
+          3,
+          6,
+          7
+        ],
+        "nx": [
+          1,
+          2,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "s11-preuves_opposees-intact",
+      "expected": "contradictory",
+      "size": 9,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "contradictory",
+        "full_proof_size": 7
+      },
+      "nx": {
+        "current": "contradictory",
+        "selected": 7,
+        "actually_forwarded": 7,
+        "full": "contradictory",
+        "full_proof_size": 7
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "nx": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "s11-preuves_opposees-cut",
+      "expected": "no",
+      "size": 8,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "no",
+        "full_proof_size": 4
+      },
+      "nx": {
+        "current": "no",
+        "selected": 6,
+        "actually_forwarded": 6,
+        "full": "no",
+        "full_proof_size": 4
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "nx": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "s11-conflit_global-intact",
+      "expected": "contradictory",
+      "size": 7,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "contradictory",
+        "full_proof_size": 2
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 3,
+        "actually_forwarded": 3,
+        "full": "contradictory",
+        "full_proof_size": 2
+      },
+      "full_support_lines": {
+        "grammar": [
+          3,
+          4
+        ],
+        "nx": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "s11-conflit_global-cut",
+      "expected": "yes",
+      "size": 6,
+      "grammar": {
+        "current": "yes",
+        "selected": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "nx": {
+        "current": "yes",
+        "selected": 3,
+        "actually_forwarded": 3,
+        "full": "yes",
+        "full_proof_size": 3
+      },
+      "full_support_lines": {
+        "grammar": [
+          2,
+          5,
+          6
+        ],
+        "nx": [
+          2,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "s11-conjonction-intact",
+      "expected": "yes",
+      "size": 7,
+      "nx": {
+        "current": "yes",
+        "selected": 5,
+        "actually_forwarded": 5,
+        "full": "yes",
+        "full_proof_size": 5
+      },
+      "full_support_lines": {
+        "nx": [
+          1,
+          3,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "s11-conjonction-cut",
+      "expected": "unknown",
+      "size": 6,
+      "nx": {
+        "current": "unknown",
+        "selected": 4,
+        "actually_forwarded": 4,
+        "full": "unknown",
+        "full_proof_size": 0
+      },
+      "full_support_lines": {
+        "nx": []
+      }
+    },
+    {
+      "id": "s11-cout-0",
+      "expected": "yes",
+      "size": 13,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 6,
+        "actually_forwarded": 6,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "nx": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "id": "s11-cout-64",
+      "expected": "yes",
+      "size": 77,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 38,
+        "actually_forwarded": 38,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          7,
+          9,
+          12,
+          18,
+          38,
+          39,
+          40,
+          45,
+          51,
+          59,
+          69,
+          71,
+          76
+        ],
+        "nx": [
+          7,
+          9,
+          12,
+          18,
+          38,
+          39,
+          40,
+          45,
+          51,
+          59,
+          69,
+          71,
+          76
+        ]
+      }
+    },
+    {
+      "id": "s11-cout-512",
+      "expected": "yes",
+      "size": 525,
+      "grammar": {
+        "current": "unknown",
+        "selected": 0,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "nx": {
+        "current": "unknown",
+        "selected": 262,
+        "actually_forwarded": 262,
+        "full": "yes",
+        "full_proof_size": 13
+      },
+      "full_support_lines": {
+        "grammar": [
+          41,
+          74,
+          89,
+          188,
+          278,
+          315,
+          380,
+          389,
+          417,
+          423,
+          456,
+          462,
+          490
+        ],
+        "nx": [
+          41,
+          74,
+          89,
+          188,
+          278,
+          315,
+          380,
+          389,
+          417,
+          423,
+          456,
+          462,
+          490
+        ]
+      }
+    }
+  ]
+}
