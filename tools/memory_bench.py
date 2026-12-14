@@ -460,7 +460,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--out", default=str(ROOT / "tests_lab" / "resultats" / "living" / "memory_bench_238.json"))
+    r.add_argument("--out", default=str(ROOT / "tests_lab" / "resultats" / "living" / "memory_bench_240.json"))
     l = sub.add_parser("latency")
     l.add_argument("--case", required=True)
     a = ap.parse_args(argv)
@@ -499,7 +499,7 @@ def main(argv=None) -> int:
     print(f"hot checks: {'PASS' if S['hot']['pass'] else 'FAIL'} ({S['hot']['n']})")
     for f in fresh:
         print("   fresh process", json.dumps(f))
-    payload = {"logbook": 238, "guard": guard, "summary": S, "rows": recs}
+    payload = {"logbook": 240, "guard": guard, "summary": S, "rows": recs}
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
