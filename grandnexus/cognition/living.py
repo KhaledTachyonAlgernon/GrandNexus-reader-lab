@@ -301,6 +301,7 @@ class LivingMemory:
                "support_complete": all(expl[k] for k in used) and _ans == ans}
         if stats is not None:
             out["selection"] = stats
+            out["support_items"] = sorted({i for k in used for i in expl[k]})    # logbook 238 (C3): exact premises
         return out
 
     # ---- open questions (logbook 135, track Q): grammar reader, canonical wording
@@ -636,11 +637,16 @@ class LivingMemory:
     def _support_of_lines(self, lines: list, goal: str, ans: str) -> tuple:
         """The engine's used statements among the lines given to it, explained down to their sources (logbook 130).
         parse numbers one sid per line, s1 for lines[0]."""
+        used, answer = self._used_lines(lines, goal)
+        expl = [self.mem.explain(l) for l in used]
+        return self._support([s for e in expl for s in e]), all(expl) and answer == ans
+
+    @staticmethod
+    def _used_lines(lines: list, goal: str) -> tuple:
+        """(the lines the engine used, its answer) for goal on the given lines (the body of _support_of_lines)."""
         from grandnexus.nexus_logic import decide, parse
         v = decide(parse("\n".join(lines + [f"? {goal}."]), require_anchor=False), use_knowledge=False)
-        used = [lines[int(sid[1:]) - 1] for sid in v.used if sid[1:].isdigit() and int(sid[1:]) <= len(lines)]
-        expl = [self.mem.explain(l) for l in used]
-        return self._support([s for e in expl for s in e]), all(expl) and v.answer == ans
+        return [lines[int(sid[1:]) - 1] for sid in v.used if sid[1:].isdigit() and int(sid[1:]) <= len(lines)], v.answer
 
     def _ask_text(self, question: str, pipeline: str) -> dict:
         if self.reader != "grammar" or self.reasoner is None:
@@ -664,6 +670,7 @@ class LivingMemory:
                    "support_complete": ok}
             if self.premise_selection and self.mem.last_selection is not None:
                 out["selection"] = self.mem.last_selection        # logbook 237
+                out["support_lines"] = self._used_lines(lines, goal)[0] if goal else []    # logbook 238 (C3)
             return out
         from grandnexus.nexus_logic import parse
         try:
@@ -682,6 +689,7 @@ class LivingMemory:
                "support": sup, "support_complete": ok}
         if self.premise_selection and self.mem.last_selection is not None:
             out["selection"] = self.mem.last_selection        # logbook 237
+            out["support_lines"] = self._used_lines(lines, goal)[0] if goal else []    # logbook 238 (C3)
         return out
 
     # ---- persistence

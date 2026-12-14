@@ -104,11 +104,14 @@ def ask_nx(b, lm, case, detail=True):
     t = time.perf_counter()
     ans, n, goal, lines = lm.mem.decide_goal(parse(goal_line), detail=True)
     strict = time.perf_counter() - t
-    out = {"answer": ans, "lines": lines, "strict_s": strict, "selection": lm.mem.last_selection}
-    if detail:
+    out = {"answer": ans, "goal": goal, "lines": lines, "strict_s": strict, "selection": lm.mem.last_selection}
+    if detail:                                   # the detailed answer: the engine's used lines and their sources
         t = time.perf_counter()
+        out["support_lines"] = lm._used_lines(lines, goal)[0] if goal else []
         out["support"], out["support_complete"] = lm._support_of_lines(lines, goal, ans) if goal else ([], True)
-        out["detail_s"] = strict + time.perf_counter() - t
+        out["support_s"] = time.perf_counter() - t
+        out["missing_s"] = out["conjecture_s"] = 0.0            # not on the NX reader
+        out["detail_s"] = strict + out["support_s"]
     return out
 
 
@@ -121,25 +124,33 @@ def ask_grammar(lm, q, detail=True):
         t = time.perf_counter()
         d = lm.ask(q, detail=True)           # support, and missing() / conjecture() when unknown
         out.update(detail_s=time.perf_counter() - t, support=d["support"], support_complete=d["support_complete"],
-                   selection=d.get("selection"), facts=d["facts"])
+                   selection=d.get("selection"), facts=d["facts"], goal=d["goal"],
+                   support_items=d.get("support_items", []))
+        t = time.perf_counter()
+        lm._ask_grammar(q)                   # the support part alone (verdict + verdict_support + sources)
+        out["support_s"] = time.perf_counter() - t
+        out["missing_s"] = out["conjecture_s"] = 0.0
+        if ans == "unknown":
+            t = time.perf_counter()
+            lm.missing(q)
+            out["missing_s"] = time.perf_counter() - t
+            t = time.perf_counter()
+            lm.conjecture(q)
+            out["conjecture_s"] = time.perf_counter() - t
     return out
 
 
 # ------------------------------------------------------------------------------------------------ checks
-def cited_rows(b, rows, support, english, lm):
-    """Citations -> row indices of the case, through the journal (provenance: a told, non-retracted entry)."""
-    retracted = lm.retracted()
+def cited_rows(b, rows, a, english, lm):
+    """Logbook 238 (C3): the exact premises the engine used -> row indices of the case, through their provenance
+    (one journal entry each, re-read); failures and whether the cited sentences equal that provenance."""
+    used = a.get("support_items", []) if lm.reader == "grammar" else a.get("support_lines", [])
+    journals, bad = provenance(lm, used)
     sent_to_row = {}
     for i, r in enumerate(rows):
         sent_to_row.setdefault(b.english(r) if english else b.nx(r), i)
-    out, bad = set(), []
-    for u in support:
-        e = lm.journal[u["journal"]] if u["journal"] < len(lm.journal) else None
-        if e is None or e[0] not in ("tell", "program") or u["journal"] in retracted or e[1] != u["sentence"]:
-            bad.append(u["journal"])
-            continue
-        out.add(sent_to_row[u["sentence"]])
-    return out, bad
+    idx = {sent_to_row[lm.journal[j][1]] for j in journals}
+    return idx, bad, journals == {u["journal"] for u in a["support"]}, used
 
 
 def sufficient(b, rows, idx, case, ans) -> bool:
@@ -194,11 +205,15 @@ def run_case(b, case):
                 continue
             r["on"] = a["answer"]
             r["selection"] = a["selection"]
-            r["strict_s"], r["detail_s"] = a["strict_s"], a["detail_s"]
-            idx, bad = cited_rows(b, rows, a["support"], case["grammar"], lm)
+            for k in ("strict_s", "detail_s", "support_s", "missing_s", "conjecture_s"):
+                r[k] = a[k]
+            idx, bad, same, used = cited_rows(b, rows, a, case["grammar"], lm)
             r["cited"] = len(idx)
-            r["provenance_bad"] = bad
-            r["sufficient"] = sufficient(b, rows, idx, case, a["answer"])
+            r["provenance_bad"] = [list(map(str, x)) for x in bad]
+            r["cited_equals_provenance"] = same
+            r["sufficient"] = sufficient(b, rows, idx, case, a["answer"]) and len(idx) == len(used)
+            r["replay"] = check_answer(lm, {"goal": a["goal"], "answer": a["answer"], "support": a["support"],
+                                            "support_items": used, "support_lines": used})["pass"]
             r["support_complete"] = a["support_complete"]
         rec[rd] = r
     return rec
@@ -225,13 +240,12 @@ def hot_checks(b, allcases):
                     t = time.perf_counter()
                     n = lm.retract(b.english(rows[ri]))
                     retract_s = time.perf_counter() - t
-                    a1 = lm.ask(q, detail=True)
+                    x1 = ask_grammar(lm, q)
                     lm.save(path)
                     lm2 = grammar_memory(b, [], True)
                     lm2.load(path)
-                    a2 = lm2.ask(q, detail=True)
-                    sup1, sup2 = a1["support"], a2["support"]
-                    ans1, ans2 = a1["answer"], a2["answer"]
+                    x2 = ask_grammar(lm2, q)
+                    ans1, ans2 = x1["answer"], x2["answer"]
                 else:                        # NX has no retract (logbook 149): rebuild without the removed line
                     lm0 = nx_memory(b, rows, case["grammar"], True)
                     before = ask_nx(b, lm0, case)["answer"]
@@ -243,10 +257,11 @@ def hot_checks(b, allcases):
                     lm2 = nx_memory(b, [], case["grammar"], True)
                     lm2.load(path)
                     x2 = ask_nx(b, lm2, case)
-                    sup1, sup2, ans1, ans2 = x1["support"], x2["support"], x1["answer"], x2["answer"]
-                c1, bad1 = cited_rows(b, rows, sup1, case["grammar"], lm)
-                c2, bad2 = cited_rows(b, rows, sup2, case["grammar"], lm2)
+                    ans1, ans2 = x1["answer"], x2["answer"]
+                c1, bad1, same1, _u1 = cited_rows(b, rows, x1, case["grammar"], lm)
+                c2, bad2, same2, _u2 = cited_rows(b, rows, x2, case["grammar"], lm2)
                 ok = (n == 1 and ans1 == target and ans2 == target and ri not in c1 | c2 and not bad1 + bad2
+                      and same1 and same2
                       and sufficient(b, rows, c1, case, ans1) and sufficient(b, rows, c2, case, ans2))
                 out.append({"id": case["id"], "reader": rd, "before": before, "after": ans1, "after_reload": ans2,
                             "target": target, "removed_cited": ri in c1 | c2, "retract_s": round(retract_s, 4),
@@ -267,7 +282,10 @@ def summary(recs, hot):
         wrong = [r["id"] for r in rs if r[rd]["on"] in ("yes", "no") and r[rd]["on"] != r["expected"]]
         masked = [r["id"] for r in rs if r["expected"] == "contradictory" and r[rd]["on"] != "contradictory"]
         insuff = [r["id"] for r in rs if not r[rd]["sufficient"]]
-        prov = [r["id"] for r in rs if r[rd]["provenance_bad"]]
+        prov = [r["id"] for r in rs if r[rd]["provenance_bad"] or not r[rd]["cited_equals_provenance"]]
+        replay_fail = [r["id"] for r in rs if not r[rd]["replay"]]
+        c2 = [r["id"] for r in rs if r[rd]["selection"] and not (r[rd]["selection"]["forwarded"] <= r[rd]["selection"]["examined"]
+                                                               <= r[rd]["selection"]["visits"])]
         twins = {}
         for r in rs:
             if r["id"].endswith(("-cut", "-intact")):
@@ -293,7 +311,7 @@ def summary(recs, hot):
             for f in ("forwarded", "examined", "visits", "index_accesses"):
                 xs = [g[rd]["selection"][f] for g in grp]
                 c[f] = {"p50": pct(xs, .5), "p95": pct(xs, .95), "max": max(xs)}
-            for f in ("strict_s", "detail_s"):
+            for f in ("strict_s", "support_s", "missing_s", "conjecture_s", "detail_s"):
                 xs = [g[rd][f] for g in grp]
                 c[f] = {"p50": round(pct(xs, .5), 5), "p95": round(pct(xs, .95), 5), "max": round(max(xs), 5)}
             c["corpus"] = sorted({g["size"] for g in grp})
@@ -303,7 +321,7 @@ def summary(recs, hot):
                  "candidate_vs_key": sum(r[rd]["on"] == r["expected"] for r in rs),
                  "off_vs_key": sum(r[rd]["off"] == r["expected"] for r in rs),
                  "wrong_yes_no": wrong, "masked_contradiction": masked, "insufficient_citations": insuff,
-                 "bad_provenance": prov, "twins_all_unknown": [k for k, v in twins.items() if set(v.values()) == {"unknown"}
+                 "bad_provenance": prov, "replay_fail": replay_fail, "C2_count_violations": c2, "twins_all_unknown": [k for k, v in twins.items() if set(v.values()) == {"unknown"}
                                                                 and any(c["expected"] != "unknown" for c in rs if c["id"].startswith(k))],
                  "flag_80pct": flagged, "routes": routes, "volume": vol, "R3_volume_pass": vol_ok, "cost": cost,
                  "index_build_s_max": round(max(r[rd]["index_build_s"] for r in rs), 4),
@@ -312,26 +330,81 @@ def summary(recs, hot):
     return S
 
 
+def provenance(lm, used: list) -> tuple:
+    """Logbook 238 (C3): the exact premises the engine used -> (journal positions that hold them, failures). Each
+    premise is traced through the memory's own record (lab.src on the grammar reader, Memory.explain on NX) to one
+    journal entry, which is re-read: a told text, not retracted, whose own reading really holds that premise (partial
+    retractions honoured). A premise of the same entry that the engine did not use is never added."""
+    from grandnexus.memory.living import _line_key
+    from grandnexus.nexus_logic import parse
+    from grandnexus.cognition.living import _stmt
+    retracted, partial = lm.retracted(), lm.retracted_statements()
+    journals, bad = set(), []
+    for p in used:
+        if lm.reader == "grammar":
+            src = lm.lab.src[p]
+            srcs = [src] if src is not None else []
+        else:
+            srcs = lm.mem.explain(p)
+        if not srcs:
+            bad.append((p, "no source"))
+            continue
+        for sid, _quote in srcs:
+            j = lm.sources[sid]["journal"]
+            e = lm.journal[j] if j < len(lm.journal) else None
+            if e is None or j in retracted or e[0] != ("tell" if lm.reader == "grammar" else "program"):
+                bad.append((p, f"journal {j} not a live telling"))
+                continue
+            if lm.reader == "grammar":
+                ex = lm.extractor.extract(e[1])
+                held = [("fact", x) for x in ex.facts] + [("univ", u["category"], u["clause"].obj) for u in ex.universals]
+                it = lm.lab.items[p]
+                ok = (it if it[0] == "fact" else it[:3]) in held
+            else:
+                gone = set(partial.get(j, []))
+                prog = parse("\n".join(l for l in e[2].splitlines() if _stmt(l) not in gone), source_text=e[1],
+                             require_anchor=False)
+                held = {_line_key(str(l)) for l, _s, k in prog.facts if not k} | {_line_key(str(r)) for r in prog.rules if not r.knowledge}
+                if lm.mem.names:                   # logbook 176: constants as stored
+                    rn = lm.mem._renaming(prog)
+                    if rn:
+                        from grandnexus.memory.living import _rename
+                        from dataclasses import replace
+                        held |= {_line_key(str(_rename(l, rn))) for l, _s, k in prog.facts if not k}
+                        held |= {_line_key(str(replace(r, body=tuple(_rename(x, rn) for x in r.body), head=_rename(r.head, rn))))
+                                 for r in prog.rules if not r.knowledge}
+                ok = _line_key(p) in held
+            if not ok:
+                bad.append((p, f"journal {j} does not hold it"))
+            else:
+                journals.add(j)
+    return journals, bad
+
+
 def check_answer(lm, d: dict) -> dict:
     """R4 option on (used by tools/arch_compare.py --premise-selection): a closed answer that went through the
-    selection, checked against the strict engine on every active premise, and its citations replayed alone."""
-    from grandnexus.memory.living import _line_key, verdict
+    selection, checked against the strict engine on every active premise; logbook 238 (C3): the exact premises the
+    engine used (support_items / support_lines), their provenance, the cited sentences = that provenance, and the
+    verdict replayed on those premises alone."""
+    from grandnexus.memory.living import verdict
     from grandnexus.nexus_logic import decide, parse
     goal, ans = d["goal"], d["answer"]
     cited = {u["journal"] for u in d.get("support", [])}
     if lm.reader == "grammar":
+        used = list(d.get("support_items", []))
         full = verdict(list(lm.lab.items), goal)
-        items = [it for it, src in zip(lm.lab.items, lm.lab.src)
-                 if src is not None and lm.sources[src[0]]["journal"] in cited]
-        replay = verdict(items, goal) if items else "unknown"
+        replay = verdict([lm.lab.items[i] for i in used], goal) if used else "unknown"
     else:
+        used = list(d.get("support_lines", []))
         lines = [l for l, _x in lm.mem.statements]
         full = decide(parse("\n".join(lines + [f"? {goal}."]), require_anchor=False), use_knowledge=False).answer
-        kept = [l for l in lines if any(lm.sources[s]["journal"] in cited for s, _q in lm.mem.line_src.get(_line_key(l), []))]
-        replay = decide(parse("\n".join(kept + [f"? {goal}."]), require_anchor=False),
-                        use_knowledge=False).answer if kept else "unknown"
-    return {"goal": goal, "answer": ans, "full": full, "replay": replay,
-            "pass": full == ans and (ans == "unknown" or replay == ans)}
+        replay = decide(parse("\n".join(used + [f"? {goal}."]), require_anchor=False),
+                        use_knowledge=False).answer if used else "unknown"
+    journals, bad = provenance(lm, used)
+    ok = (full == ans and (ans == "unknown" or replay == ans) and not bad and journals == cited
+          and (ans != "unknown" or not used))
+    return {"goal": goal, "answer": ans, "full": full, "replay": replay, "used": len(used), "provenance_bad": bad,
+            "cited_equals_provenance": journals == cited, "pass": ok}
 
 
 def engine_guard() -> dict:
@@ -375,7 +448,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--out", default=str(ROOT / "tests_lab" / "resultats" / "living" / "memory_bench_237.json"))
+    r.add_argument("--out", default=str(ROOT / "tests_lab" / "resultats" / "living" / "memory_bench_238.json"))
     l = sub.add_parser("latency")
     l.add_argument("--case", required=True)
     a = ap.parse_args(argv)
@@ -405,7 +478,8 @@ def main(argv=None) -> int:
         print(f"{rd}: n={s['n']} R1 equal to full engine {s['R1_equal_full']}/{s['n']} "
               f"(candidate vs key {s['candidate_vs_key']}, OFF vs key {s['off_vs_key']}); wrong yes/no {len(s['wrong_yes_no'])}, "
               f"masked contradictions {len(s['masked_contradiction'])}, insufficient citations {len(s['insufficient_citations'])}, "
-              f"bad provenance {len(s['bad_provenance'])}, twins all unknown {len(s['twins_all_unknown'])}; routes {s['routes']}; "
+              f"bad provenance {len(s['bad_provenance'])}, replay fail {len(s['replay_fail'])}, "
+              f"C2 count violations {len(s['C2_count_violations'])}, twins all unknown {len(s['twins_all_unknown'])}; routes {s['routes']}; "
               f">=80% flags {len(s['flag_80pct'])}; R3 volume {'PASS' if s['R3_volume_pass'] else 'FAIL'}")
         for k, v in s["volume"].items():
             print(f"   {k}: corpus {v['corpus']} forwarded {v['forwarded']} examined {v['examined']} visits {v['visits']} "
@@ -413,11 +487,11 @@ def main(argv=None) -> int:
     print(f"hot checks: {'PASS' if S['hot']['pass'] else 'FAIL'} ({S['hot']['n']})")
     for f in fresh:
         print("   fresh process", json.dumps(f))
-    payload = {"logbook": 237, "guard": guard, "summary": S, "rows": recs}
+    payload = {"logbook": 238, "guard": guard, "summary": S, "rows": recs}
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{out.relative_to(ROOT)} sha256 {sha(out)[:16]}  ({S['seconds']} s)")
+    print(f"{out} sha256 {sha(out)[:16]}  ({S['seconds']} s)")
     return 0
 
 

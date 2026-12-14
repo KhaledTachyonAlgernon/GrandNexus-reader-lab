@@ -147,7 +147,9 @@ class PremiseIndex:
         self.individuals: list = []
         self.out_preds: set = set()                # predicates of rules outside the fragment
         self.witness: list = []                    # keys of a contradictory closure, [] if none found
-        self.write = {"adds": 0, "engine_checks": 0, "premises_checked": 0, "index_accesses": 0, "seconds": 0.0}
+        self.witness_kind = None                   # "closure" or "exhaustive" (logbook 238)
+        self.write = {"adds": 0, "engine_checks": 0, "premises_checked": 0, "index_accesses": 0,
+                      "exhaustive_checks": 0, "seconds": 0.0}
 
     # ---- writes
     def add_fact(self, key, lit: tuple) -> None:
@@ -167,6 +169,7 @@ class PremiseIndex:
         """A rule outside the fragment: its predicates make a selection fall back to every premise."""
         self._new(key, ("other", []))
         self.out_preds.update(preds)
+        self._consistency(key)
 
     def _new(self, key, entry) -> None:
         if key not in self.lits:
@@ -177,8 +180,8 @@ class PremiseIndex:
         import time
         t = time.perf_counter()
         self.write["adds"] += 1
-        if not self.witness:
-            kind, lits = self.lits[key]
+        kind, lits = self.lits[key]
+        if not self.witness and kind != "other":
             if kind == "fact":
                 starts = [(lits, None)]
             else:
@@ -196,8 +199,19 @@ class PremiseIndex:
                 self.write["engine_checks"] += 1
                 self.write["premises_checked"] += len(keys)
                 if self.check(keys, g):
-                    self.witness = keys
+                    self.witness, self.witness_kind = keys, "closure"
                     break
+        if not self.witness and self.out_preds:
+            # Logbook 238 (Dot's counterexample): a rule outside the fragment (binary atoms, several variables) can make
+            # a component independent of the question contradictory, and the closure cannot follow it. Conservative
+            # and labelled: while such a rule is stored, every write checks ALL active premises with the engine; a
+            # contradiction makes every premise the witness (kind "exhaustive"), so a selection forwards everything.
+            keys = list(self.order)
+            self.write["engine_checks"] += 1
+            self.write["exhaustive_checks"] += 1
+            self.write["premises_checked"] += len(keys)
+            if self.check(keys, (True, "zz_probe", (self.FRESH,))):
+                self.witness, self.witness_kind = keys, "exhaustive"
         self.write["seconds"] += time.perf_counter() - t
 
     # ---- reads
@@ -258,12 +272,18 @@ class PremiseIndex:
             keys, route = list(self.order), "fallback_fragment"
         elif st["budget"]:
             keys, route = list(self.order), "budget_exhausted_full"
+        elif self.witness_kind == "exhaustive":
+            keys, route = list(self.order), "contradiction_exhaustive"
         else:
             keys += [k for k in self.witness if k not in keys]
+        for k in keys:                     # logbook 238 (C2): everything forwarded is read, so counted as examined
+            if k not in st["examined"]:
+                st["examined"].add(k)
+                st["visits"] += 1
         return keys, route, {"route": route, "corpus": len(self.order), "forwarded": len(keys),
                              "examined": len(st["examined"]), "visits": st["visits"],
                              "index_accesses": st["index_accesses"], "consistency_reads": 1,
-                             "witness": len(self.witness),
+                             "witness": len(self.witness), "witness_kind": self.witness_kind,
                              "global_rules": sum(1 for k in keys if self.lits[k][0] == "rule"
                                                  and not (len(self.lits[k][1]) == 2 and not self.lits[k][1][0][0]))
                                              + sum(1 for k in keys if self.lits[k][0] == "other")}
