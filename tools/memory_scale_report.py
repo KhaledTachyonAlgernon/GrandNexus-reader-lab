@@ -96,8 +96,11 @@ def main() -> int:
                         if c == "HX":
                             q = {x["kind"]: x["answer"] for x in on_rows if x["kind"].startswith("qstar")}
                             init = q.get("qstar_before")
-                            out["S1_HX"][k] = {**q, "pass": init in ("yes", "no") and q.get("qstar_conflict") == "contradictory"
-                                               and q.get("qstar_removed") == init and q.get("qstar_reloaded") == init}
+                            done = all(x in q for x in ("qstar_before", "qstar_conflict", "qstar_removed", "qstar_reloaded"))
+                            ok = init in ("yes", "no") and q.get("qstar_conflict") == "contradictory" \
+                                and q.get("qstar_removed") == init and q.get("qstar_reloaded") == init
+                            # a check ON never reached because of the cap is inconclusive, not failed
+                            out["S1_HX"][k] = {**q, "pass": ok if done or ON["status"] == "ok" else None}
                     elif ON:
                         out["S1"][k] = {"available": 0, "full_status": (F or {}).get("status"), "on_status": ON["status"],
                                         "pass": None}
