@@ -76,7 +76,7 @@ def main() -> int:
                 for s in SEEDS:
                     k = f"{c}-{rd}-{n}-s{s}"
                     F, ON, OFF = (R.get((c, rd, n, s, x)) for x in ("FULL", "ON", "OFF"))
-                    ref = (F or {}).get("reps", [{}])[0].get("rows") if F else None
+                    ref = ((F or {}).get("reps") or [{}])[0].get("rows") if F else None
                     # S1: ON vs FULL on every available verdict
                     if ON and ON.get("reps") and ref is not None:
                         on_rows = ON["reps"][0].get("rows") or []
@@ -84,7 +84,7 @@ def main() -> int:
                         avail = [x for x in on_rows if x["i"] in fm]
                         mism = [x["i"] for x in avail if x["answer"] != fm[x["i"]]]
                         masked = [x["i"] for x in avail if fm[x["i"]] == "contradictory" and x["answer"] != "contradictory"]
-                        off_rows = (OFF or {}).get("reps", [{}])[0].get("rows") or []
+                        off_rows = ((OFF or {}).get("reps") or [{}])[0].get("rows") or []
                         off_m = sum(1 for x in off_rows if x["i"] in fm and x["answer"] != fm[x["i"]])
                         off_masked = sum(1 for x in off_rows if x["i"] in fm and fm[x["i"]] == "contradictory"
                                          and x["answer"] != "contradictory")
