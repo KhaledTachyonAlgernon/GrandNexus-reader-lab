@@ -37,7 +37,8 @@ import re
 from typing import Any, Dict, List, Optional
 
 from grandnexus.memory.living import (ATOM, QUESTION_TEXT, READ_QUERY, Memory, Structured, goal_of, goal_of_program,
-                                      lexicon_block, question_block, template_fits, verdict, verdict_support)
+                                      lexicon_block, question_block, template_fits, unknown_reason, verdict, verdict_note,
+                                      verdict_support)
 
 PIPELINES = ("structured", "concat", "latest", "always_unknown")
 # Logbook 135 (track Q): open questions, canonical wording, grammar reader. An answer is a list (empty: "I don't know").
@@ -294,13 +295,18 @@ class LivingMemory:
             idx = self.lab.path_graph_idx(a, b)
             items = [self.lab.items[i] for i in idx]
             expl = [[i] for i in idx]
-        ans = verdict(items, g0)
+        if stats is not None:                                    # logbook 249 (S0): same answer, with the engine's note
+            ans, note = verdict_note(items, g0)
+        else:
+            ans = verdict(items, g0)
         _ans, used = verdict_support(items, g0)
         srcs = [self.lab.src[i] for k in used for i in expl[k]]
         out = {"answer": ans, "facts": len(items), "goal": g0, "support": self._support(srcs),
                "support_complete": all(expl[k] for k in used) and _ans == ans}
         if stats is not None:
             out["selection"] = stats
+            if unknown_reason(ans, note):
+                out["unknown_reason"] = "resource_limit"             # logbook 249 (S0): not a logical unknown
             out["support_items"] = sorted({i for k in used for i in expl[k]})    # logbook 238 (C3): exact premises
         return out
 
@@ -670,6 +676,8 @@ class LivingMemory:
                    "support_complete": ok}
             if self.premise_selection and self.mem.last_selection is not None:
                 out["selection"] = self.mem.last_selection        # logbook 237
+                if unknown_reason(ans, self.mem.last_note):
+                    out["unknown_reason"] = "resource_limit"      # logbook 249 (S0): not a logical unknown
                 out["support_lines"] = self._used_lines(lines, goal)[0] if goal else []    # logbook 238 (C3)
             return out
         from grandnexus.nexus_logic import parse
@@ -689,6 +697,8 @@ class LivingMemory:
                "support": sup, "support_complete": ok}
         if self.premise_selection and self.mem.last_selection is not None:
             out["selection"] = self.mem.last_selection        # logbook 237
+            if unknown_reason(ans, self.mem.last_note):
+                out["unknown_reason"] = "resource_limit"      # logbook 249 (S0): not a logical unknown
             out["support_lines"] = self._used_lines(lines, goal)[0] if goal else []    # logbook 238 (C3)
         return out
 

@@ -1,0 +1,10 @@
+{
+ "ref": "bc5b6cc",
+ "candidate": "WORKTREE",
+ "grammar_reach": false,
+ "premise_selection": false,
+ "head": "c7fe9121f4f68511cbc1e56bf383197f06979fb6",
+ "mismatch": {},
+ "allowed": {},
+ "paths_final_answers_differ": 0
+}
