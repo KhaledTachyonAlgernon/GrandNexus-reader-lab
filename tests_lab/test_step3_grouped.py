@@ -171,7 +171,7 @@ check("G2 NX: a later write does not clear the incomplete final check", idx(lm).
 # ================================================================== G3: coverage of the final check
 cases = {
     "another individual": ["pilot(ada).", "flyer(bob).", "swimmer(bob).", "flyer(X) => not swimmer(X)."],
-    "rules alone (fresh individual)": ["pilot(ada).", "not b(X) => c(X).", "c(X) => b(X).", "b(X) => d(X).",
+    "rules alone: equivalence with the reference engine only, not logical detection (n°257)": ["pilot(ada).", "not b(X) => c(X).", "c(X) => b(X).", "b(X) => d(X).",
                                        "b(X) => not d(X)."],
     "binary facts": ["pilot(ada).", "loves(bob, carol).", "not loves(bob, carol)."],
     "out-of-fragment rule (Dot)": DOT,
