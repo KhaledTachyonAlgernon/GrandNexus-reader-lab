@@ -475,12 +475,16 @@ class PremiseIndex:
                 break
         return inst
 
-    def select(self, person: str, pred: str, budget=None, stored=None, everything=None) -> tuple:
+    def select(self, person: str, pred: str, budget=None, stored=None, everything=None, consts=None) -> tuple:
         """(keys to forward to the engine, route, counters) for the question pred(person). stored (logbook 249, S0g):
         the number of premises the memory holds now; if the index has not seen exactly them, nothing is certified.
         everything (logbook 257, F1): the keys of EVERY premise the memory holds, read from the memory's own store; every
         full route forwards them, never the index's own keys (which miss what the index has not seen). Desync is detected
-        by count: the supported mutations of a store are append and reset + journal replay (retract, load)."""
+        by count: the supported mutations of a store are append and reset + journal replay (retract, load).
+        Logbook 259 (E1): everything may be a callable, evaluated only on a full route, so that an ordinary selection
+        neither traverses nor materialises the store ('store_traversed' counts the store keys enumerated, apart from
+        'forwarded'). (E2) consts: the question's constants (default: the person); one the engine may merge (typical_x)
+        sends THIS question to the full route, without writing merge_risk or the registry."""
         st = self._stats()
         inst = self._closure([(True, pred, (person,)), (False, pred, (person,))], st, budget=budget)
         keys = list(dict.fromkeys(k for k, _i in inst))
@@ -490,26 +494,32 @@ class PremiseIndex:
             state = "undetermined"
             if not any(r == "index_out_of_sync" for _k, r in self.undetermined):
                 self.undetermined.append((None, "index_out_of_sync"))
-        full = list(everything) if everything is not None else list(self.order)     # logbook 257 (F1)
+        def full():                                            # logbook 257 (F1), 259 (E1): evaluated on a full route only
+            ev = everything() if callable(everything) else everything
+            return list(ev) if ev is not None else list(self.order)
+
+        qmerge = sorted({r for c in (consts if consts is not None else (person,)) for r in [self.merge_reason(c)] if r})
         if state == "undetermined":
             # logbook 249 (S0): no yes / no of the selection's own while a check is incomplete: every active premise
             # goes to the engine (the full route), whose own limit, if hit, is reported as resource_limit
-            keys, route = full, "fallback_undetermined"
-        elif self.merge_risk:                                  # logbook 257 (F3): the engine may merge constants
-            keys, route = full, "fallback_constant_merge"
+            keys, route = full(), "fallback_undetermined"
+        elif self.merge_risk or qmerge:                        # logbook 257 (F3), 259 (E2): the engine may merge constants
+            keys, route = full(), "fallback_constant_merge"
         elif st["fragment"]:
-            keys, route = full, "fallback_fragment"
+            keys, route = full(), "fallback_fragment"
         elif st["budget"]:
-            keys, route = full, "budget_exhausted_full"
+            keys, route = full(), "budget_exhausted_full"
         elif self.witness_kind == "exhaustive":
-            keys, route = full, "contradiction_exhaustive"
+            keys, route = full(), "contradiction_exhaustive"
         else:
             keys += [k for k in self.witness if k not in keys]
+        traversed = 0 if route == "selection" else len(keys)
         for k in keys:                     # logbook 238 (C2): everything forwarded is read, so counted as examined
             if k not in st["examined"]:
                 st["examined"].add(k)
                 st["visits"] += 1
         return keys, route, {"route": route, "corpus": len(self.order), "forwarded": len(keys),
+                             "store_traversed": traversed, "question_merge": qmerge,
                              "examined": len(st["examined"]), "visits": st["visits"],
                              "index_accesses": st["index_accesses"], "consistency_reads": 1,
                              "witness": len(self.witness), "witness_kind": self.witness_kind,
@@ -588,18 +598,28 @@ class Structured:
     def _index(self, i: int, idx=None) -> None:
         it = self.items[i]
         idx = self.pindex if idx is None else idx
-        idx.synced += 1                                         # logbook 249 (S0g): every stored item is seen
         if it[0] == "fact":
             m = ATOM.match(it[1])
-            if not m:
-                return
-            neg, rel, a, b = m.groups()
-            if rel == "is":
-                idx.add_fact(i, (not neg, b, (a,)))
-            else:
-                idx.add_fact(i, (not neg, rel, (a, b)))
+            if m:
+                neg, rel, a, b = m.groups()
+                if rel == "is":
+                    self._merge_risk(idx, (b,))                 # logbook 259 (E2): the category is an engine constant
+                    idx.add_fact(i, (not neg, b, (a,)))
+                else:
+                    idx.add_fact(i, (not neg, rel, (a, b)))
         elif it[0] == "univ":
+            self._merge_risk(idx, (it[1], it[2]))               # logbook 259 (E2): both categories are constants
             idx.add_rule(i, [(False, it[1]), (not it[3].negated, it[2])])
+        idx.synced += 1                     # logbook 249 (S0g); 259 (E3): counted only once indexed and checked
+
+    @staticmethod
+    def _merge_risk(idx, consts) -> None:
+        """Logbook 259 (E2): a grammar category is an engine constant (bridge.lit), merged with x when it is typical_x;
+        marked before the add, so that this very write already takes the labelled exhaustive check."""
+        for c in consts:
+            r = PremiseIndex.merge_reason(c) if isinstance(c, str) else None
+            if r:
+                idx.merge_risk.add(r)
 
     def _inconsistent(self, keys: list, lit: tuple) -> bool:
         return self._check_state(keys, lit) == "contradictory"
@@ -628,8 +648,9 @@ class Structured:
 
     def select_idx(self, a: str, b: str, budget=None) -> tuple:
         """(item indices to give the engine, counters) for the question is(a,b)."""
-        keys, _route, stats = self.premise_index().select(a, b, budget, stored=len(self.items),
-                                                          everything=range(len(self.items)))     # logbook 257 (F1)
+        keys, _route, stats = self.premise_index().select(a, b, budget, stored=len(self.items),     # logbook 257 (F1),
+                                                          everything=lambda: range(len(self.items)),  # 259 (E1: lazy,
+                                                          consts=(a, b))                              # E2: category)
         return sorted(keys), stats
 
     # ---- "is" questions: items on a path from the person to the asked concept
@@ -987,7 +1008,10 @@ class Memory:
 
     def _index(self, line: str, x, idx=None) -> None:
         idx = self.pindex if idx is None else idx
-        idx.synced += 1                                       # logbook 249 (S0g): every stored statement is seen
+        self._index_one(line, x, idx)
+        idx.synced += 1                     # logbook 249 (S0g); 259 (E3): counted only once indexed and checked
+
+    def _index_one(self, line: str, x, idx) -> None:
         if hasattr(x, "atom"):                                # a fact
             idx.add_fact(line, (not x.neg, x.atom.pred, tuple(str(a) for a in x.atom.args)))
             return
@@ -1037,8 +1061,8 @@ class Memory:
             self.last_selection = None
             return None
         keys, _route, stats = self.premise_index().select(m.group(3), m.group(2), self.budget,
-                                                         stored=len(self.statements),      # logbook 257 (F1): the
-                                                         everything=dict.fromkeys(l for l, _x in self.statements))
+                                                         stored=len(self.statements),      # logbook 257 (F1); 259
+                                                         everything=lambda: dict.fromkeys(l for l, _x in self.statements))
         self.last_selection = stats
         return list(keys)
 
