@@ -143,6 +143,15 @@ def reach_idx(graph, a: str, depth: int) -> list:
     return idx
 
 
+REBUILD_MODES = ("per_write", "grouped")       # logbook 254
+
+
+def _rebuild_mode(mode: str) -> str:
+    if mode not in REBUILD_MODES:
+        raise ValueError(f"premise_rebuild must be one of {REBUILD_MODES}, not {mode!r}")
+    return mode
+
+
 class PremiseIndex:
     """Logbook 236-237 (experimental, opt-in): premise selection for a closed category question, directed by the
     question and by the signs, plus a consistency registry kept at write time.
@@ -184,6 +193,8 @@ class PremiseIndex:
         self.synced = 0                            # logbook 249 (S0g): premises of the memory this index has seen
         self.write = {"adds": 0, "engine_checks": 0, "premises_checked": 0, "index_accesses": 0,
                       "exhaustive_checks": 0, "undetermined_checks": 0, "seconds": 0.0}
+        self.rebuilding = False                    # logbook 254 (step 3): per-add checks suspended until final_check
+        self.final = None                          # logbook 254: the last final check (route, reason, checks, outcome)
 
     # ---- logbook 249 (S0): three-state registry
     @property
@@ -229,10 +240,133 @@ class PremiseIndex:
             self.order.append(key)
         self.lits[key] = entry
 
+    # ---- logbook 254 (step 3): grouped rebuild (opt-in, Memory.rebuild / Structured.rebuild = "grouped")
+    def begin_rebuild(self) -> None:
+        """Every premise is re-indexed with its per-add check suspended; until final_check() completes the registry is
+        'undetermined' (a selection then takes the full route), so nothing is certified from an unchecked state."""
+        self.rebuilding = True
+        self.undetermined.append((None, "rebuild_in_progress"))
+
+    def final_route(self) -> tuple:
+        """("closure", None) when the fragment's coverage is established, else ("exhaustive_fallback", reason)."""
+        if self.out_preds:
+            return "exhaustive_fallback", "out_of_fragment"
+        for key in self.order:
+            kind, lits = self.lits[key]
+            if kind != "fact":
+                continue
+            for a in lits[0][2]:
+                if a.startswith("typical_"):
+                    return "exhaustive_fallback", "typical_constant"      # engine merge_typical: x and typical_x merge
+                if a[:1].isupper() or a[:1] == "_":
+                    return "exhaustive_fallback", "variable_in_fact"
+        return "closure", None
+
+    def final_check(self) -> dict:
+        """ONE global check of the rebuilt index (logbook 254). Closure route: (1) the rules alone on the fresh
+        individual, (2) for every individual the connection closure from all its unary facts, (3) every non-unary fact
+        whose complement is stored. With one-variable unary rules the ground clauses split by individual into sets with
+        disjoint atoms (plus the non-unary facts, which no fragment rule touches); when the rules alone are satisfiable a
+        refutation with set of support = an individual's facts only uses premises of their connection closure (n°236),
+        so the closure route is exact; every check is sound (monotone engine). Exhaustive fallback (labelled): the same
+        checks, then one engine check on every active premise if no witness was found. An incomplete check leaves the
+        registry 'undetermined' (S0); 'rebuild_in_progress' is removed only here."""
+        import time
+        t = time.perf_counter()
+        route, reason = self.final_route()
+        out = {"route": route, "reason": reason, "engine_checks": 0, "trivial": 0, "parts": 0}
+
+        def run(keys, lit, label):
+            out["engine_checks"] += 1
+            self.write["engine_checks"] += 1
+            self.write["premises_checked"] += len(keys)
+            if label == "exhaustive":
+                self.write["exhaustive_checks"] += 1
+            r = self._check(keys, lit)
+            if r == "contradictory":
+                self.witness, self.witness_kind = list(keys), "exhaustive" if label == "exhaustive" else "closure"
+            elif r == "undetermined":
+                self.write["undetermined_checks"] += 1
+                self.undetermined.append((None, f"{label}_check_incomplete"))
+            return r
+
+        def trivial(clauses):
+            return all(any(l[0] for l in c) for c in clauses) or all(any(not l[0] for l in c) for c in clauses)
+
+        def reduce(inst):
+            """Pure-literal elimination (satisfiability-preserving): drop every instance holding a literal whose
+            complement no remaining instance holds; what is left is checked (or is trivially satisfiable)."""
+            cl = {x: self._ground(*x) for x in inst}
+            while True:
+                held = {l for c in cl.values() for l in c}
+                drop = [x for x, c in cl.items() if any((not l[0], l[1], l[2]) not in held for l in c)]
+                if not drop:
+                    return [x for x in inst if x in cl]
+                for x in drop:
+                    del cl[x]
+
+        if not self.witness:
+            inst = reduce([(k, self.FRESH) for k in self.order if self.lits[k][0] == "rule"])
+            clauses = [self._ground(k, i) for k, i in inst]
+            out["parts"] += 1
+            if inst and not trivial(clauses):
+                run([k for k, _i in inst], clauses[0][0], "closure")
+            else:
+                out["trivial"] += 1
+        if not self.witness:
+            by_ind, other = {}, []
+            for k in self.order:
+                kind, lits = self.lits[k]
+                if kind != "fact":
+                    continue
+                lit = lits[0]
+                if len(lit[2]) == 1:
+                    by_ind.setdefault(lit[2][0], []).append((k, lit))
+                elif lit[0]:
+                    other.append((k, lit))
+            for ind, fs in by_ind.items():
+                out["parts"] += 1
+                st = self._stats()
+                start = list(dict.fromkeys(l for _k, l in fs))
+                inst = [(k, None) for k, _l in fs]
+                seen = set(inst)
+                for x in self._closure(start, st):
+                    if x not in seen:
+                        seen.add(x)
+                        inst.append(x)
+                self.write["index_accesses"] += st["index_accesses"]
+                inst = reduce(inst)
+                clauses = [self._ground(k, i) for k, i in inst]
+                if not inst or trivial(clauses):
+                    out["trivial"] += 1
+                    continue
+                goal = next((c[0] for c in clauses if len(c) == 1), clauses[0][0])
+                if run(list(dict.fromkeys(k for k, _i in inst)), goal, "closure") == "contradictory":
+                    break
+            if not self.witness:
+                for k, lit in other:
+                    comp = self.facts.get((False, lit[1], lit[2]), [])
+                    if comp:
+                        out["parts"] += 1
+                        if run([k] + list(comp), lit, "closure") == "contradictory":
+                            break
+        if not self.witness and route == "exhaustive_fallback":
+            run(list(self.order), (True, "zz_probe", (self.FRESH,)), "exhaustive")
+        self.rebuilding = False
+        self.undetermined = [u for u in self.undetermined if u[1] != "rebuild_in_progress"]
+        out["outcome"] = self.state
+        out["seconds"] = time.perf_counter() - t
+        self.write["seconds"] += out["seconds"]
+        self.final = out
+        return out
+
     def _consistency(self, key) -> None:
         import time
         t = time.perf_counter()
         self.write["adds"] += 1
+        if self.rebuilding:                                    # logbook 254: grouped rebuild, checked once at the end
+            self.write["seconds"] += time.perf_counter() - t
+            return
         kind, lits = self.lits[key]
         if not self.witness and kind != "other":
             if kind == "fact":
@@ -366,6 +500,7 @@ class Structured:
     """The three structured pipelines, fed with the same extracted items."""
 
     REACH_DEPTH = 6                                             # as Memory.REACH_DEPTH (logbook 120)
+    rebuild = "per_write"                                       # logbook 254: "per_write" (default) or "grouped"
 
     def __init__(self, reach: bool = False) -> None:
         """reach (logbook 197, opt-in, off by default): an "is" question retrieves every item reachable from the person
@@ -453,9 +588,14 @@ class Structured:
     def premise_index(self) -> "PremiseIndex":
         """The premise index, built from every stored item on first use (its cost is reported apart)."""
         if self.pindex is None:
+            grouped = _rebuild_mode(self.rebuild) == "grouped"
             self.pindex = PremiseIndex(self._check_state, fresh=False)    # grammar rules: a positive body only
+            if grouped:
+                self.pindex.begin_rebuild()
             for i in range(len(self.items)):
                 self._index(i)
+            if grouped:
+                self.pindex.final_check()
         return self.pindex
 
     def select_idx(self, a: str, b: str, budget=None) -> tuple:
@@ -702,6 +842,8 @@ class Memory:
     """Structured memory fed by nx programs: graph engine for categories and rules, repaired episodic memory for
     residence (succession), and the plain structures of the trivial control."""
 
+    rebuild = "per_write"                          # logbook 254: "per_write" (default) or "grouped"
+
     def __init__(self, reach: bool = False, former: bool = False, names: bool = False) -> None:
         """reach (logbook 120): a rule with several conditions also links each condition's name to its conclusion's,
         and a question about a person retrieves everything reachable from that person in the graph (up to REACH_DEPTH
@@ -842,9 +984,14 @@ class Memory:
     def premise_index(self) -> "PremiseIndex":
         """The premise index, built from every stored statement on first use (its cost is reported apart)."""
         if self.pindex is None:
+            grouped = _rebuild_mode(self.rebuild) == "grouped"
             self.pindex = PremiseIndex(self._check_state, fresh=True)
+            if grouped:
+                self.pindex.begin_rebuild()
             for line, x in self.statements:
                 self._index(line, x)
+            if grouped:
+                self.pindex.final_check()
         return self.pindex
 
     def _select_lines(self, goal: str):

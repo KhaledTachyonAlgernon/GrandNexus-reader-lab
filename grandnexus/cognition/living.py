@@ -113,6 +113,7 @@ class LivingMemory:
         self.path_conjectures = False           # logbook 221: opt-in flag read by path_mining.path_conjecture (prototype)
         self.premise_selection = False          # logbook 236-237: closed category questions select their premises by
         self.premise_budget = None              # signed connections + consistency registry (experimental, opt-in)
+        self.premise_rebuild = "per_write"      # logbook 254 (step 3): "grouped" checks a rebuilt index once (opt-in)
         self.reset()
 
     # ---- state
@@ -134,6 +135,7 @@ class LivingMemory:
         if self._lab is None:
             self._lab = Structured()
         self._lab.reach = self.grammar_reach      # logbook 197: the option applies from the next question on
+        self._lab.rebuild = self.premise_rebuild  # logbook 254
         return self._lab
 
     @property
@@ -141,6 +143,7 @@ class LivingMemory:
         if self._mem is None:
             self._mem = Memory(reach=self.repair >= 1, former=self.repair >= 2, names=self.repair >= 2)
         self._mem.selection, self._mem.budget = self.premise_selection, self.premise_budget    # logbook 237
+        self._mem.rebuild = self.premise_rebuild                                               # logbook 254
         return self._mem
 
     def new_session(self) -> int:
