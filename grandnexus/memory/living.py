@@ -34,6 +34,38 @@ def verdict(items: list, goal: str) -> str:
     return verdict_from_atoms(facts, rules, [goal], use_knowledge=False).answer
 
 
+RESOURCE_NOTE = "fact limit"                                # nexus_logic Engine.answer's note when it overflowed
+
+
+def check_state(answer: str, note) -> str:
+    """Logbook 249 (S0): a consistency check's tri-state reading of the engine's verdict. The engine answers 'unknown'
+    with the note 'fact limit ... reached' BEFORE looking at contradictions: such a check is undetermined, never a
+    certificate of consistency (the production cap is not changed)."""
+    if answer == "contradictory":
+        return "contradictory"
+    return "undetermined" if RESOURCE_NOTE in (note or "") else "consistent"
+
+
+def unknown_reason(answer: str, note) -> str | None:
+    """Logbook 249 (S0): 'resource_limit' for an unknown caused by the engine's fact limit; None for a logical one."""
+    return "resource_limit" if answer == "unknown" and RESOURCE_NOTE in (note or "") else None
+
+
+def verdict_note(items: list, goal: str) -> tuple:
+    """verdict() with the engine's note: (answer, note) (logbook 249)."""
+    from grandnexus.nexus_logic.bridge import verdict_from_atoms
+    facts = [it[1] for it in items if it[0] == "fact"]
+    univs = [it for it in items if it[0] == "univ"]
+    inds = []
+    for a in facts + [goal]:
+        m = ATOM.match(a)
+        if m and m.group(3) not in inds:
+            inds.append(m.group(3))
+    rules = [{"if": f"is({i},{u[1]})", "then": u[3].proposition(i)} for i in inds for u in univs]
+    v = verdict_from_atoms(facts, rules, [goal], use_knowledge=False)
+    return v.answer, v.note
+
+
 def verdict_support(items: list, goal: str) -> tuple:
     """Logbook 130: the same program as verdict(), decided once, with the positions (in items) of the statements the
     reference engine actually used (Verdict.used): a grounded rule maps back to its universal item. Returns
@@ -111,6 +143,15 @@ def reach_idx(graph, a: str, depth: int) -> list:
     return idx
 
 
+REBUILD_MODES = ("per_write", "grouped")       # logbook 254
+
+
+def _rebuild_mode(mode: str) -> str:
+    if mode not in REBUILD_MODES:
+        raise ValueError(f"premise_rebuild must be one of {REBUILD_MODES}, not {mode!r}")
+    return mode
+
+
 class PremiseIndex:
     """Logbook 236-237 (experimental, opt-in): premise selection for a closed category question, directed by the
     question and by the signs, plus a consistency registry kept at write time.
@@ -148,12 +189,50 @@ class PremiseIndex:
         self.out_preds: set = set()                # predicates of rules outside the fragment
         self.witness: list = []                    # keys of a contradictory closure, [] if none found
         self.witness_kind = None                   # "closure" or "exhaustive" (logbook 238)
+        self.undetermined: list = []               # logbook 249 (S0): (key, reason) of every incomplete check, sticky
+        self.synced = 0                            # logbook 249 (S0g): premises of the memory this index has seen
         self.write = {"adds": 0, "engine_checks": 0, "premises_checked": 0, "index_accesses": 0,
-                      "exhaustive_checks": 0, "seconds": 0.0}
+                      "exhaustive_checks": 0, "undetermined_checks": 0, "seconds": 0.0}
+        self.rebuilding = False                    # logbook 254 (step 3): per-add checks suspended until final_check
+        self.merge_risk: set = set()               # logbook 257 (F3): reasons the engine may merge stored constants
+        self.final = None                          # logbook 254: the last final check (route, reason, checks, outcome)
+
+    # ---- logbook 249 (S0): three-state registry
+    @property
+    def state(self) -> str:
+        """contradiction_established (a witness the engine verified contradictory) > undetermined (a check was
+        incomplete: never certified, and no later write clears it; only a rebuild from the journal re-checks
+        everything) > consistent_verified."""
+        if self.witness:
+            return "contradiction_established"
+        return "undetermined" if self.undetermined else "consistent_verified"
+
+    def _check(self, keys, lit) -> str:
+        """The check's tri-state answer; a legacy boolean check (True = contradictory) is read as before."""
+        r = self.check(keys, lit)
+        if r is True or r == "contradictory":
+            return "contradictory"
+        if r is False or r == "consistent":
+            return "consistent"
+        return "undetermined"
 
     # ---- writes
+    @staticmethod
+    def merge_reason(arg: str):
+        """Logbook 257 (F3): a stored constant the index cannot treat as its own individual. The engine unions every
+        typical_x with x (core.Engine._build, merge_typical); a variable-looking constant is not an individual."""
+        if arg.startswith("typical_"):
+            return "typical_constant"
+        if arg[:1].isupper() or arg[:1] == "_":
+            return "variable_in_fact"
+        return None
+
     def add_fact(self, key, lit: tuple) -> None:
         self._new(key, ("fact", [lit]))
+        for a in lit[2]:
+            r = self.merge_reason(a)
+            if r:
+                self.merge_risk.add(r)
         self.facts[lit].append(key)
         if len(lit[2]) == 1 and lit[2][0] not in self.individuals:
             self.individuals.append(lit[2][0])
@@ -176,10 +255,135 @@ class PremiseIndex:
             self.order.append(key)
         self.lits[key] = entry
 
+    # ---- logbook 254 (step 3): grouped rebuild (opt-in, Memory.rebuild / Structured.rebuild = "grouped")
+    def begin_rebuild(self) -> None:
+        """Every premise is re-indexed with its per-add check suspended; until final_check() completes the registry is
+        'undetermined' (a selection then takes the full route), so nothing is certified from an unchecked state."""
+        self.rebuilding = True
+        self.undetermined.append((None, "rebuild_in_progress"))
+
+    def final_route(self) -> tuple:
+        """("closure", None) when the fragment's coverage is established, else ("exhaustive_fallback", reason)."""
+        if self.out_preds:
+            return "exhaustive_fallback", "out_of_fragment"
+        if self.merge_risk:                                    # logbook 257 (F3)
+            return "exhaustive_fallback", sorted(self.merge_risk)[0]
+        for key in self.order:
+            kind, lits = self.lits[key]
+            if kind != "fact":
+                continue
+            for a in lits[0][2]:
+                if a.startswith("typical_"):
+                    return "exhaustive_fallback", "typical_constant"      # engine merge_typical: x and typical_x merge
+                if a[:1].isupper() or a[:1] == "_":
+                    return "exhaustive_fallback", "variable_in_fact"
+        return "closure", None
+
+    def final_check(self) -> dict:
+        """ONE global check of the rebuilt index (logbook 254). Closure route: (1) the rules alone on the fresh
+        individual, (2) for every individual the connection closure from all its unary facts, (3) every non-unary fact
+        whose complement is stored. With one-variable unary rules the ground clauses split by individual into sets with
+        disjoint atoms (plus the non-unary facts, which no fragment rule touches); when the rules alone are satisfiable a
+        refutation with set of support = an individual's facts only uses premises of their connection closure (n°236),
+        so the closure route is exact; every check is sound (monotone engine). Exhaustive fallback (labelled): the same
+        checks, then one engine check on every active premise if no witness was found. An incomplete check leaves the
+        registry 'undetermined' (S0); 'rebuild_in_progress' is removed only here."""
+        import time
+        t = time.perf_counter()
+        route, reason = self.final_route()
+        out = {"route": route, "reason": reason, "engine_checks": 0, "trivial": 0, "parts": 0}
+
+        def run(keys, lit, label):
+            out["engine_checks"] += 1
+            self.write["engine_checks"] += 1
+            self.write["premises_checked"] += len(keys)
+            if label == "exhaustive":
+                self.write["exhaustive_checks"] += 1
+            r = self._check(keys, lit)
+            if r == "contradictory":
+                self.witness, self.witness_kind = list(keys), "exhaustive" if label == "exhaustive" else "closure"
+            elif r == "undetermined":
+                self.write["undetermined_checks"] += 1
+                self.undetermined.append((None, f"{label}_check_incomplete"))
+            return r
+
+        def trivial(clauses):
+            return all(any(l[0] for l in c) for c in clauses) or all(any(not l[0] for l in c) for c in clauses)
+
+        def reduce(inst):
+            """Pure-literal elimination (satisfiability-preserving): drop every instance holding a literal whose
+            complement no remaining instance holds; what is left is checked (or is trivially satisfiable)."""
+            cl = {x: self._ground(*x) for x in inst}
+            while True:
+                held = {l for c in cl.values() for l in c}
+                drop = [x for x, c in cl.items() if any((not l[0], l[1], l[2]) not in held for l in c)]
+                if not drop:
+                    return [x for x in inst if x in cl]
+                for x in drop:
+                    del cl[x]
+
+        if not self.witness:
+            inst = reduce([(k, self.FRESH) for k in self.order if self.lits[k][0] == "rule"])
+            clauses = [self._ground(k, i) for k, i in inst]
+            out["parts"] += 1
+            if inst and not trivial(clauses):
+                run([k for k, _i in inst], clauses[0][0], "closure")
+            else:
+                out["trivial"] += 1
+        if not self.witness:
+            by_ind, other = {}, []
+            for k in self.order:
+                kind, lits = self.lits[k]
+                if kind != "fact":
+                    continue
+                lit = lits[0]
+                if len(lit[2]) == 1:
+                    by_ind.setdefault(lit[2][0], []).append((k, lit))
+                elif lit[0]:
+                    other.append((k, lit))
+            for ind, fs in by_ind.items():
+                out["parts"] += 1
+                st = self._stats()
+                start = list(dict.fromkeys(l for _k, l in fs))
+                inst = [(k, None) for k, _l in fs]
+                seen = set(inst)
+                for x in self._closure(start, st):
+                    if x not in seen:
+                        seen.add(x)
+                        inst.append(x)
+                self.write["index_accesses"] += st["index_accesses"]
+                inst = reduce(inst)
+                clauses = [self._ground(k, i) for k, i in inst]
+                if not inst or trivial(clauses):
+                    out["trivial"] += 1
+                    continue
+                goal = next((c[0] for c in clauses if len(c) == 1), clauses[0][0])
+                if run(list(dict.fromkeys(k for k, _i in inst)), goal, "closure") == "contradictory":
+                    break
+            if not self.witness:
+                for k, lit in other:
+                    comp = self.facts.get((False, lit[1], lit[2]), [])
+                    if comp:
+                        out["parts"] += 1
+                        if run([k] + list(comp), lit, "closure") == "contradictory":
+                            break
+        if not self.witness and route == "exhaustive_fallback":
+            run(list(self.order), (True, "zz_probe", (self.FRESH,)), "exhaustive")
+        self.rebuilding = False
+        self.undetermined = [u for u in self.undetermined if u[1] != "rebuild_in_progress"]
+        out["outcome"] = self.state
+        out["seconds"] = time.perf_counter() - t
+        self.write["seconds"] += out["seconds"]
+        self.final = out
+        return out
+
     def _consistency(self, key) -> None:
         import time
         t = time.perf_counter()
         self.write["adds"] += 1
+        if self.rebuilding:                                    # logbook 254: grouped rebuild, checked once at the end
+            self.write["seconds"] += time.perf_counter() - t
+            return
         kind, lits = self.lits[key]
         if not self.witness and kind != "other":
             if kind == "fact":
@@ -198,10 +402,15 @@ class PremiseIndex:
                 g = ground[0]
                 self.write["engine_checks"] += 1
                 self.write["premises_checked"] += len(keys)
-                if self.check(keys, g):
+                r = self._check(keys, g)
+                if r == "contradictory":
                     self.witness, self.witness_kind = keys, "closure"
                     break
-        if not self.witness and self.out_preds:
+                if r == "undetermined":                        # logbook 249 (S0): an incomplete check certifies nothing
+                    self.write["undetermined_checks"] += 1
+                    self.undetermined.append((key, "closure_check_incomplete"))
+        if not self.witness and (self.out_preds or self.merge_risk):
+            # Logbook 257 (F3): also while a stored constant may be merged by the engine (typical_x / x).
             # Logbook 238 (Dot's counterexample): a rule outside the fragment (binary atoms, several variables) can make
             # a component independent of the question contradictory, and the closure cannot follow it. Conservative
             # and labelled: while such a rule is stored, every write checks ALL active premises with the engine; a
@@ -210,8 +419,12 @@ class PremiseIndex:
             self.write["engine_checks"] += 1
             self.write["exhaustive_checks"] += 1
             self.write["premises_checked"] += len(keys)
-            if self.check(keys, (True, "zz_probe", (self.FRESH,))):
+            r = self._check(keys, (True, "zz_probe", (self.FRESH,)))
+            if r == "contradictory":
                 self.witness, self.witness_kind = keys, "exhaustive"
+            elif r == "undetermined":                          # logbook 249 (S0)
+                self.write["undetermined_checks"] += 1
+                self.undetermined.append((key, "exhaustive_check_incomplete"))
         self.write["seconds"] += time.perf_counter() - t
 
     # ---- reads
@@ -262,37 +475,67 @@ class PremiseIndex:
                 break
         return inst
 
-    def select(self, person: str, pred: str, budget=None) -> tuple:
-        """(keys to forward to the engine, route, counters) for the question pred(person)."""
+    def select(self, person: str, pred: str, budget=None, stored=None, everything=None, consts=None) -> tuple:
+        """(keys to forward to the engine, route, counters) for the question pred(person). stored (logbook 249, S0g):
+        the number of premises the memory holds now; if the index has not seen exactly them, nothing is certified.
+        everything (logbook 257, F1): the keys of EVERY premise the memory holds, read from the memory's own store; every
+        full route forwards them, never the index's own keys (which miss what the index has not seen). Desync is detected
+        by count: the supported mutations of a store are append and reset + journal replay (retract, load).
+        Logbook 259 (E1): everything may be a callable, evaluated only on a full route, so that an ordinary selection
+        neither traverses nor materialises the store ('store_traversed' counts the store keys enumerated, apart from
+        'forwarded'). (E2) consts: the question's constants (default: the person); one the engine may merge (typical_x)
+        sends THIS question to the full route, without writing merge_risk or the registry."""
         st = self._stats()
         inst = self._closure([(True, pred, (person,)), (False, pred, (person,))], st, budget=budget)
         keys = list(dict.fromkeys(k for k, _i in inst))
         route = "selection"
-        if st["fragment"]:
-            keys, route = list(self.order), "fallback_fragment"
+        state = self.state
+        if stored is not None and stored != self.synced and state != "contradiction_established":
+            state = "undetermined"
+            if not any(r == "index_out_of_sync" for _k, r in self.undetermined):
+                self.undetermined.append((None, "index_out_of_sync"))
+        def full():                                            # logbook 257 (F1), 259 (E1): evaluated on a full route only
+            ev = everything() if callable(everything) else everything
+            return list(ev) if ev is not None else list(self.order)
+
+        qmerge = sorted({r for c in (consts if consts is not None else (person,)) for r in [self.merge_reason(c)] if r})
+        if state == "undetermined":
+            # logbook 249 (S0): no yes / no of the selection's own while a check is incomplete: every active premise
+            # goes to the engine (the full route), whose own limit, if hit, is reported as resource_limit
+            keys, route = full(), "fallback_undetermined"
+        elif self.merge_risk or qmerge:                        # logbook 257 (F3), 259 (E2): the engine may merge constants
+            keys, route = full(), "fallback_constant_merge"
+        elif st["fragment"]:
+            keys, route = full(), "fallback_fragment"
         elif st["budget"]:
-            keys, route = list(self.order), "budget_exhausted_full"
+            keys, route = full(), "budget_exhausted_full"
         elif self.witness_kind == "exhaustive":
-            keys, route = list(self.order), "contradiction_exhaustive"
+            keys, route = full(), "contradiction_exhaustive"
         else:
             keys += [k for k in self.witness if k not in keys]
+        traversed = 0 if route == "selection" else len(keys)
         for k in keys:                     # logbook 238 (C2): everything forwarded is read, so counted as examined
             if k not in st["examined"]:
                 st["examined"].add(k)
                 st["visits"] += 1
         return keys, route, {"route": route, "corpus": len(self.order), "forwarded": len(keys),
+                             "store_traversed": traversed, "question_merge": qmerge,
                              "examined": len(st["examined"]), "visits": st["visits"],
                              "index_accesses": st["index_accesses"], "consistency_reads": 1,
                              "witness": len(self.witness), "witness_kind": self.witness_kind,
-                             "global_rules": sum(1 for k in keys if self.lits[k][0] == "rule"
+                             "registry_state": state,
+                             "undetermined_reasons": sorted({r for _k, r in self.undetermined}),
+                             "merge_risk": sorted(self.merge_risk),
+                             "global_rules": sum(1 for k in keys if k in self.lits and self.lits[k][0] == "rule"
                                                  and not (len(self.lits[k][1]) == 2 and not self.lits[k][1][0][0]))
-                                             + sum(1 for k in keys if self.lits[k][0] == "other")}
+                                             + sum(1 for k in keys if k in self.lits and self.lits[k][0] == "other")}
 
 
 class Structured:
     """The three structured pipelines, fed with the same extracted items."""
 
     REACH_DEPTH = 6                                             # as Memory.REACH_DEPTH (logbook 120)
+    rebuild = "per_write"                                       # logbook 254: "per_write" (default) or "grouped"
 
     def __init__(self, reach: bool = False) -> None:
         """reach (logbook 197, opt-in, off by default): an "is" question retrieves every item reachable from the person
@@ -352,36 +595,62 @@ class Structured:
                                               relation_type=self.S.RelationType.RELATED_TO, target_concept_id=dst, properties={"idx": i}))
 
     # ---- logbook 237: premise selection (opt-in, LivingMemory.premise_selection)
-    def _index(self, i: int) -> None:
+    def _index(self, i: int, idx=None) -> None:
         it = self.items[i]
+        idx = self.pindex if idx is None else idx
         if it[0] == "fact":
             m = ATOM.match(it[1])
-            if not m:
-                return
-            neg, rel, a, b = m.groups()
-            if rel == "is":
-                self.pindex.add_fact(i, (not neg, b, (a,)))
-            else:
-                self.pindex.add_fact(i, (not neg, rel, (a, b)))
+            if m:
+                neg, rel, a, b = m.groups()
+                if rel == "is":
+                    self._merge_risk(idx, (b,))                 # logbook 259 (E2): the category is an engine constant
+                    idx.add_fact(i, (not neg, b, (a,)))
+                else:
+                    idx.add_fact(i, (not neg, rel, (a, b)))
         elif it[0] == "univ":
-            self.pindex.add_rule(i, [(False, it[1]), (not it[3].negated, it[2])])
+            self._merge_risk(idx, (it[1], it[2]))               # logbook 259 (E2): both categories are constants
+            idx.add_rule(i, [(False, it[1]), (not it[3].negated, it[2])])
+        idx.synced += 1                     # logbook 249 (S0g); 259 (E3): counted only once indexed and checked
+
+    @staticmethod
+    def _merge_risk(idx, consts) -> None:
+        """Logbook 259 (E2): a grammar category is an engine constant (bridge.lit), merged with x when it is typical_x;
+        marked before the add, so that this very write already takes the labelled exhaustive check."""
+        for c in consts:
+            r = PremiseIndex.merge_reason(c) if isinstance(c, str) else None
+            if r:
+                idx.merge_risk.add(r)
 
     def _inconsistent(self, keys: list, lit: tuple) -> bool:
+        return self._check_state(keys, lit) == "contradictory"
+
+    def _check_state(self, keys: list, lit: tuple) -> str:
+        """Logbook 249 (S0): contradictory / consistent / undetermined (the engine hit its fact limit)."""
         pos, pred, args = lit
         goal = f"is({args[0]},{pred})" if len(args) == 1 else f"{pred}({args[0]},{args[1]})"
-        return verdict([self.items[k] for k in keys], goal) == "contradictory"
+        ans, note = verdict_note([self.items[k] for k in keys], goal)
+        return check_state(ans, note)
 
     def premise_index(self) -> "PremiseIndex":
         """The premise index, built from every stored item on first use (its cost is reported apart)."""
         if self.pindex is None:
-            self.pindex = PremiseIndex(self._inconsistent, fresh=False)    # grammar rules: a positive body only
+            # logbook 257 (F2): built aside, installed only when complete (an interrupted build leaves no index)
+            grouped = _rebuild_mode(self.rebuild) == "grouped"
+            idx = PremiseIndex(self._check_state, fresh=False)            # grammar rules: a positive body only
+            if grouped:
+                idx.begin_rebuild()
             for i in range(len(self.items)):
-                self._index(i)
+                self._index(i, idx)
+            if grouped:
+                idx.final_check()
+            self.pindex = idx
         return self.pindex
 
     def select_idx(self, a: str, b: str, budget=None) -> tuple:
         """(item indices to give the engine, counters) for the question is(a,b)."""
-        keys, _route, stats = self.premise_index().select(a, b, budget)
+        keys, _route, stats = self.premise_index().select(a, b, budget, stored=len(self.items),     # logbook 257 (F1),
+                                                          everything=lambda: range(len(self.items)),  # 259 (E1: lazy,
+                                                          consts=(a, b))                              # E2: category)
         return sorted(keys), stats
 
     # ---- "is" questions: items on a path from the person to the asked concept
@@ -623,6 +892,8 @@ class Memory:
     """Structured memory fed by nx programs: graph engine for categories and rules, repaired episodic memory for
     residence (succession), and the plain structures of the trivial control."""
 
+    rebuild = "per_write"                          # logbook 254: "per_write" (default) or "grouped"
+
     def __init__(self, reach: bool = False, former: bool = False, names: bool = False) -> None:
         """reach (logbook 120): a rule with several conditions also links each condition's name to its conclusion's,
         and a question about a person retrieves everything reachable from that person in the graph (up to REACH_DEPTH
@@ -654,6 +925,7 @@ class Memory:
         self.line_src: dict = defaultdict(list)    # logbook 130: normalised statement -> its sources, in telling order
         self.statements: list = []                 # logbook 237: (line, literal or rule) of every stored statement
         self.pindex = None                         # logbook 237: PremiseIndex, built on first use
+        self.last_note = None                      # logbook 249 (S0): the engine's note of the last selected decision
         self.selection, self.budget = False, None  # logbook 237: set by LivingMemory.premise_selection (opt-in)
         self.last_selection = None                 # counters of the last selection (logbook 236 R3)
 
@@ -734,31 +1006,51 @@ class Memory:
         if self.pindex is not None:
             self._index(line, x)
 
-    def _index(self, line: str, x) -> None:
+    def _index(self, line: str, x, idx=None) -> None:
+        idx = self.pindex if idx is None else idx
+        self._index_one(line, x, idx)
+        idx.synced += 1                     # logbook 249 (S0g); 259 (E3): counted only once indexed and checked
+
+    def _index_one(self, line: str, x, idx) -> None:
         if hasattr(x, "atom"):                                # a fact
-            self.pindex.add_fact(line, (not x.neg, x.atom.pred, tuple(str(a) for a in x.atom.args)))
+            idx.add_fact(line, (not x.neg, x.atom.pred, tuple(str(a) for a in x.atom.args)))
             return
         lits = list(x.body) + [x.head]
         var = {str(l.atom.args[0]) for l in lits if len(l.atom.args) == 1}
         if all(len(l.atom.args) == 1 and str(l.atom.args[0])[:1].isupper() for l in lits) and len(var) == 1:
-            self.pindex.add_rule(line, [(b.neg, b.atom.pred) for b in x.body]
-                                 + [(not x.head.neg, x.head.atom.pred)])
+            idx.add_rule(line, [(b.neg, b.atom.pred) for b in x.body]
+                         + [(not x.head.neg, x.head.atom.pred)])
         else:
-            self.pindex.add_other(line, {l.atom.pred for l in lits})
+            idx.add_other(line, {l.atom.pred for l in lits})
+            for a in (str(t) for l in lits for t in l.atom.args):    # logbook 257 (F3): a constant the engine may merge
+                if a.startswith("typical_"):
+                    idx.merge_risk.add("typical_constant")
 
     def _inconsistent(self, keys: list, lit: tuple) -> bool:
+        return self._check_state(keys, lit) == "contradictory"
+
+    def _check_state(self, keys: list, lit: tuple) -> str:
+        """Logbook 249 (S0): contradictory / consistent / undetermined (the engine hit its fact limit)."""
         from grandnexus.nexus_logic import decide, parse
         pos, pred, args = lit
         goal = f"{pred}({', '.join(args)})"
         prog = parse("\n".join(list(keys) + [f"? {goal}."]), require_anchor=False)
-        return decide(prog, use_knowledge=False).answer == "contradictory"
+        v = decide(prog, use_knowledge=False)
+        return check_state(v.answer, v.note)
 
     def premise_index(self) -> "PremiseIndex":
         """The premise index, built from every stored statement on first use (its cost is reported apart)."""
         if self.pindex is None:
-            self.pindex = PremiseIndex(self._inconsistent, fresh=True)
+            # logbook 257 (F2): built aside, installed only when complete (an interrupted build leaves no index)
+            grouped = _rebuild_mode(self.rebuild) == "grouped"
+            idx = PremiseIndex(self._check_state, fresh=True)
+            if grouped:
+                idx.begin_rebuild()
             for line, x in self.statements:
-                self._index(line, x)
+                self._index(line, x, idx)
+            if grouped:
+                idx.final_check()
+            self.pindex = idx
         return self.pindex
 
     def _select_lines(self, goal: str):
@@ -768,7 +1060,9 @@ class Memory:
         if not self.selection or not m or m.group(2) in RESIDENCE_PREDS:
             self.last_selection = None
             return None
-        keys, _route, stats = self.premise_index().select(m.group(3), m.group(2), self.budget)
+        keys, _route, stats = self.premise_index().select(m.group(3), m.group(2), self.budget,
+                                                         stored=len(self.statements),      # logbook 257 (F1); 259
+                                                         everything=lambda: dict.fromkeys(l for l, _x in self.statements))
         self.last_selection = stats
         return list(keys)
 
@@ -927,7 +1221,9 @@ class Memory:
             items = self.residence(goal, start, trivial) if end == "lives_in" else self.path(start, end, trivial)
             lines = list(dict.fromkeys(x if x.rstrip().endswith(".") else x + "." for x in items + self.global_rules))
         prog = parse("\n".join(lines + [f"? {goal}."]), require_anchor=False)
-        ans = decide(prog, use_knowledge=False).answer
+        v = decide(prog, use_knowledge=False)
+        ans = v.answer
+        self.last_note = v.note if sel is not None else None     # logbook 249 (S0): kept for unknown_reason
         return (ans, len(items), goal, lines) if detail else (ans, len(items))
 
     def decide_goal(self, prog, trivial: bool = False, detail: bool = False) -> tuple:
@@ -957,7 +1253,8 @@ class Memory:
         items: list = []
         sel = None if (trivial or universal or len(lits) != 1) else self._select_lines(goal)
         if sel is not None:                                  # logbook 237: premise selection (opt-in)
-            ans = decide(parse("\n".join(sel + [f"? {goal}."]), require_anchor=False), use_knowledge=False).answer
+            v = decide(parse("\n".join(sel + [f"? {goal}."]), require_anchor=False), use_knowledge=False)
+            ans, self.last_note = v.answer, v.note            # logbook 249 (S0): kept for unknown_reason
             return (ans, len(sel), goal, sel) if detail else (ans, len(sel))
         if universal:
             found = self.path(lits[0].atom.pred, lits[-1].atom.pred, trivial)

@@ -37,7 +37,8 @@ import re
 from typing import Any, Dict, List, Optional
 
 from grandnexus.memory.living import (ATOM, QUESTION_TEXT, READ_QUERY, Memory, Structured, goal_of, goal_of_program,
-                                      lexicon_block, question_block, template_fits, verdict, verdict_support)
+                                      lexicon_block, question_block, template_fits, unknown_reason, verdict, verdict_note,
+                                      verdict_support)
 
 PIPELINES = ("structured", "concat", "latest", "always_unknown")
 # Logbook 135 (track Q): open questions, canonical wording, grammar reader. An answer is a list (empty: "I don't know").
@@ -112,6 +113,7 @@ class LivingMemory:
         self.path_conjectures = False           # logbook 221: opt-in flag read by path_mining.path_conjecture (prototype)
         self.premise_selection = False          # logbook 236-237: closed category questions select their premises by
         self.premise_budget = None              # signed connections + consistency registry (experimental, opt-in)
+        self.premise_rebuild = "per_write"      # logbook 254 (step 3): "grouped" checks a rebuilt index once (opt-in)
         self.reset()
 
     # ---- state
@@ -125,6 +127,7 @@ class LivingMemory:
         self.failed_readings = 0
         self.pending_correction = None          # logbook 154: a retroactive correction waiting for the person's choice
         self.last_correction = None
+        self.incomplete = None                  # logbook 259 (E4): set when a replay or a restore failed (see _write)
 
     # The memories import the 2025 graph engine (networkx, numpy): about 1 s on Windows, so they are built on first use
     # rather than at boot (logbook 105-106); their logic is unchanged.
@@ -133,6 +136,7 @@ class LivingMemory:
         if self._lab is None:
             self._lab = Structured()
         self._lab.reach = self.grammar_reach      # logbook 197: the option applies from the next question on
+        self._lab.rebuild = self.premise_rebuild  # logbook 254
         return self._lab
 
     @property
@@ -140,6 +144,7 @@ class LivingMemory:
         if self._mem is None:
             self._mem = Memory(reach=self.repair >= 1, former=self.repair >= 2, names=self.repair >= 2)
         self._mem.selection, self._mem.budget = self.premise_selection, self.premise_budget    # logbook 237
+        self._mem.rebuild = self.premise_rebuild                                               # logbook 254
         return self._mem
 
     def new_session(self) -> int:
@@ -153,10 +158,11 @@ class LivingMemory:
     def tell(self, text: str, session: Optional[int] = None) -> int:
         """Read a text into the memory, at the given session (sessions are opened up to it) or the current one (the
         first is opened if none is). Returns the number of statements stored (0 for a failed reading)."""
+        self._refuse_if_incomplete("tell")
         while self.session < (session if session is not None else max(0, self.session)):
             self.new_session()
         if self.reader == "grammar":
-            return self._tell_grammar(text)
+            return self._write(lambda: self._tell_grammar(text))
         try:
             out = self.translator.translate(text, READ_QUERY, lexicon_block(self.mem, True, self.ontology))
         except Exception:  # noqa: BLE001  (an API error that outlived the retries): an empty reading, as in the benches
@@ -164,11 +170,35 @@ class LivingMemory:
             self.journal.append(["failed", text])
             self.texts.append((self.session, text, ()))
             return 0
+        return self._write(lambda: self._store_read(text, out))
+
+    def _store_read(self, text: str, out: dict) -> int:
         if self.corrections and RETRO.search(text):          # logbook 154: "never ..." denies what was told before
             fix = self._retro_correction(text, out["program"], out["parsed"])
             if fix is not None:
                 return fix
         return self._store_program(text, out["program"], out["parsed"])
+
+    # ---- logbook 259 (E4): a write is a transaction
+    def _write(self, store):
+        """Run one write (store premises, provenance, texts, journal). The journal is append-only during a write (a
+        correction's replay rebuilds a new list whose head is the old one), so the state before is the old list's head:
+        no copy on the ordinary path. On any exception the journal held before is replayed (store, index, sources, texts
+        and journal restored completely; a cost paid on that path only) and the exception re-raised; if the restore
+        itself fails, the memory is flagged incomplete (ask answers unknown, save and tell refuse) until a load."""
+        j0, n0 = self.journal, len(self.journal)
+        try:
+            return store()
+        except BaseException:
+            try:
+                self._replay(j0[:n0])
+            except BaseException:  # noqa: BLE001  (the original exception is re-raised below)
+                self.incomplete = {"reason": "restore_failed", "journal": j0[:n0]}
+            raise
+
+    def _refuse_if_incomplete(self, op: str) -> None:
+        if self.incomplete:
+            raise RuntimeError(f"{op}: the living memory is incomplete ({self.incomplete['reason']}): load a saved memory")
 
     # ---- retroactive correction on the LLM reader (logbook 154, sandbox)
     def _told_lines(self) -> list:
@@ -217,12 +247,16 @@ class LivingMemory:
         pc, self.pending_correction = self.pending_correction, None
         if pc is None or choice is None:
             return 0
+        self._refuse_if_incomplete("resolve_correction")
         c = pc["candidates"][choice]
         gone = [l for l in c["statements"] if l in pc["denied"]]
-        self._replay(self.journal + [["retract", pc["text"], [c["journal"]], gone]])
-        self.last_correction = {"text": pc["text"], "retracted": [{"session": c["session"], "sentence": c["sentence"], "statements": gone}]}
-        anchor = getattr(self.translator, "require_anchor", True)
-        return self._store_program(pc["text"], pc["program"], parse(pc["program"], source_text=pc["text"], require_anchor=anchor))
+
+        def store():
+            self._replay(self.journal + [["retract", pc["text"], [c["journal"]], gone]])
+            self.last_correction = {"text": pc["text"], "retracted": [{"session": c["session"], "sentence": c["sentence"], "statements": gone}]}
+            anchor = getattr(self.translator, "require_anchor", True)
+            return self._store_program(pc["text"], pc["program"], parse(pc["program"], source_text=pc["text"], require_anchor=anchor))
+        return self._write(store)
 
     def _source(self, text: str) -> int:
         """Record the told text about to be journaled; returns its source id (logbook 130)."""
@@ -254,6 +288,9 @@ class LivingMemory:
         {"session", "journal", "sentence"} in telling order, [] when the engine used nothing."""
         if pipeline not in PIPELINES:
             raise ValueError(f"unknown pipeline {pipeline!r} ({', '.join(PIPELINES)})")
+        if self.incomplete:                                  # logbook 259 (E4): no verdict from an incomplete memory
+            out = {"answer": "unknown", "facts": 0, "goal": None, "unknown_reason": "incomplete_memory", "support": []}
+            return out if detail else out["answer"]
         if pipeline == "structured" and open_kind(question) is not None:
             out = self._ask_open_grammar(question) if self.reader == "grammar" else self._ask_open_translator(question)
             return out if detail else out["answer"]
@@ -294,13 +331,18 @@ class LivingMemory:
             idx = self.lab.path_graph_idx(a, b)
             items = [self.lab.items[i] for i in idx]
             expl = [[i] for i in idx]
-        ans = verdict(items, g0)
+        if stats is not None:                                    # logbook 249 (S0): same answer, with the engine's note
+            ans, note = verdict_note(items, g0)
+        else:
+            ans = verdict(items, g0)
         _ans, used = verdict_support(items, g0)
         srcs = [self.lab.src[i] for k in used for i in expl[k]]
         out = {"answer": ans, "facts": len(items), "goal": g0, "support": self._support(srcs),
                "support_complete": all(expl[k] for k in used) and _ans == ans}
         if stats is not None:
             out["selection"] = stats
+            if unknown_reason(ans, note):
+                out["unknown_reason"] = "resource_limit"             # logbook 249 (S0): not a logical unknown
             out["support_items"] = sorted({i for k in used for i in expl[k]})    # logbook 238 (C3): exact premises
         return out
 
@@ -670,6 +712,8 @@ class LivingMemory:
                    "support_complete": ok}
             if self.premise_selection and self.mem.last_selection is not None:
                 out["selection"] = self.mem.last_selection        # logbook 237
+                if unknown_reason(ans, self.mem.last_note):
+                    out["unknown_reason"] = "resource_limit"      # logbook 249 (S0): not a logical unknown
                 out["support_lines"] = self._used_lines(lines, goal)[0] if goal else []    # logbook 238 (C3)
             return out
         from grandnexus.nexus_logic import parse
@@ -689,11 +733,14 @@ class LivingMemory:
                "support": sup, "support_complete": ok}
         if self.premise_selection and self.mem.last_selection is not None:
             out["selection"] = self.mem.last_selection        # logbook 237
+            if unknown_reason(ans, self.mem.last_note):
+                out["unknown_reason"] = "resource_limit"      # logbook 249 (S0): not a logical unknown
             out["support_lines"] = self._used_lines(lines, goal)[0] if goal else []    # logbook 238 (C3)
         return out
 
     # ---- persistence
     def save(self, path) -> pathlib.Path:
+        self._refuse_if_incomplete("save")                   # logbook 259 (E4): never persist a truncated journal
         path = pathlib.Path(path)
         path.write_text(json.dumps({"format": "grandnexus-living-1", "reader": self.reader, "ontology": self.ontology,
                                     "question_note": self.question_note, "repair": self.repair, "journal": self.journal}, ensure_ascii=False),
@@ -722,6 +769,14 @@ class LivingMemory:
                 for j in e[2]:
                     partial.setdefault(j, set()).update(e[3])
         anchor = getattr(self.translator, "require_anchor", True)
+        try:
+            self._replay_entries(journal, retracted, partial, anchor)
+        except BaseException:
+            self.incomplete = {"reason": "replay_failed", "journal": list(journal)}    # logbook 259 (E4)
+            raise
+
+    def _replay_entries(self, journal, retracted, partial, anchor) -> None:
+        from grandnexus.nexus_logic import parse
         for e in journal:
             if e[0] == "session":
                 self.new_session()
