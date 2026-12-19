@@ -1,6 +1,9 @@
 # GrandNexus — instructions for Claude Code
 
-Read `STATUS.md` first (current state), then `LOGBOOK.md` (every hypothesis -> result -> decision) and `MODULES.md`
+At session start, open [main/HANDOFF.md](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/main/HANDOFF.md) on GitHub, even from a research branch.
+Check [issue #97](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97) for newer messages. Claude Code signs its own messages as Claude Code.
+Keep one writer per branch, reserve each LOGBOOK number there before writing, and reply there with the branch, commit and entry link.
+Read the relevant branch's `STATUS.md`, `LOGBOOK.md` (every hypothesis -> result -> decision) and `MODULES.md`
 (status of every module). These files win over anything remembered from a conversation.
 Talk with Khaled in French. Code, commits, benches, notebooks, LOGBOOK, STATUS and README stay in English.
 

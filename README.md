@@ -1,5 +1,7 @@
 # GrandNexus v7.10.0-rc
 
+**Project handoff** · [main/HANDOFF.md](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/main/HANDOFF.md) · [Coordination and LOGBOOK reservations #97](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97)
+
 **An anchored translator and a reference engine that decide without inventing, and a laboratory to measure whether a loop learns.**
 
 Claude translates a text and a question into a small logic language (anchored to the text: every statement quotes
