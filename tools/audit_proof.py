@@ -1,7 +1,8 @@
 """Independent certificate checks for small, ground, strict NX programs.
 
 One JSON request per line: {"program": "...", "claim": "yes", "used": ["s1"]}.
-Omit claim and used to audit the reference engine. All checks use the original
+Omit claim and used to audit the reference engine. Optional "omit" contains
+stable premise IDs to deactivate before computing either verdict. All checks use the original
 source IDs, never a case assumption. A repair is an alternative certificate,
 not a mutation of the given reading or its verdict.
 """
@@ -46,11 +47,25 @@ def name(atom):
     return str(atom)
 
 
+def display(expr):
+    if isinstance(expr, Lit):
+        return ("not " if expr.neg else "") + name(expr.atom)
+    if expr[0] == "not":
+        return "not " + display(expr[1])
+    op = " & " if expr[0] == "and" else " | "
+    return "(" + display(expr[1]) + op + display(expr[2]) + ")"
+
+
 class Theory:
     def __init__(self, p):
         require(not p.rejections and not p.sames and not p.lets, "syntax_or_alias")
-        require(len(p.questions) == 1 and len(p.questions[0]) == 1 and
-                isinstance(p.questions[0][0], Lit), "one_literal_question")
+        require(len(p.questions) == 1 and p.questions[0], "one_question")
+        question = p.questions[0]
+        if question[0] == "formula":
+            self.expression = question[1]
+        else:
+            require(len(question) == 1 and isinstance(question[0], Lit), "ground_question")
+            self.expression = question[0]
         require(p.n_statements <= 100, "statement_limit")
         self.ids, self.clauses = {}, {}
 
@@ -66,7 +81,31 @@ class Theory:
             self.clauses[sid] = frozenset([-signed(x) for x in body] +
                                           [signed(x) for x in heads])
 
-        self.goal = signed(p.questions[0][0])
+        # Definitional clauses describe the query, never additional evidence.
+        # User atoms are 1..12. Gate variables are excluded from returned models.
+        self.gates = []
+        next_gate = 13
+
+        def encode(node):
+            nonlocal next_gate
+            if isinstance(node, Lit):
+                return signed(node)
+            if node[0] == "not":
+                return -encode(node[1])
+            require(node[0] in ("and", "or"), "query_operator")
+            a, b = encode(node[1]), encode(node[2])
+            g = next_gate
+            require(g < 77, "formula_limit")
+            next_gate += 1
+            if node[0] == "and":
+                definitions = [{-g, a}, {-g, b}, {g, -a, -b}]
+            else:
+                definitions = [{g, -a}, {g, -b}, {-g, a, b}]
+            self.gates.extend(map(frozenset, definitions))
+            return g
+
+        self.goal = encode(self.expression)
+        self.variables = range(1, next_gate)
         for lit, sid, k in p.facts:
             add(sid, k, (), [lit])
         for lits, sid, k in p.disjunctions:
@@ -82,12 +121,13 @@ class Theory:
     def model(self, refs, hypothesis=None):
         clauses = [self.clauses[k] for k in refs]
         if hypothesis is not None:
+            clauses.extend(self.gates)
             clauses.append(frozenset([hypothesis]))
         found = solve(clauses)
         if found is None:
             return None
         # Complete don't-care atoms, then check every clause on the total model.
-        assignment = {i if i in found else -i for i in self.names}
+        assignment = {i if i in found else -i for i in self.variables}
         require(all(c & assignment for c in clauses), "invalid_model")
         return {key: i in assignment for i, key in self.names.items()}
 
@@ -116,6 +156,15 @@ def check(request):
     require(not re.search(r"\blet\s+\w+\s*=", text), "arithmetic")
     p = parse(text)
     t = Theory(p)
+    # Filter *after* parse. Removing the first fact must not rename the next.
+    omit = request.get("omit", [])
+    require(isinstance(omit, list) and all(s in t.sources for s in omit), "unknown_withdrawal")
+    if omit:
+        p.facts = [x for x in p.facts if x[1] not in omit]
+        p.disjunctions = [x for x in p.disjunctions if x[1] not in omit]
+        p.rules = [x for x in p.rules if x.sid not in omit]
+        p.drules = [x for x in p.drules if x.sid not in omit]
+        t.sources = [s for s in t.sources if s not in omit]
     pos, neg = t.model(t.sources, t.goal), t.model(t.sources, -t.goal)
     full = ("unknown" if neg is not None else "yes") if pos is not None else (
         "no" if neg is not None else "contradictory")
@@ -150,7 +199,7 @@ def check(request):
     return dict(status=status, claim=claim, full=full, used=used, missing=missing,
                 support=support, countermodel=counter, models=models,
                 broken=t.broken(counter) if counter is not None else [],
-                sources=t.sources, query=str(p.questions[0][0]),
+                sources=t.sources, omitted=omit, query=display(t.expression),
                 added=[s for s in support or [] if s not in known])
 
 
