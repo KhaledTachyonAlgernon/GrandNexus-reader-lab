@@ -1,4 +1,5 @@
 """Public tests for the one-person controlled-English source check."""
+from collections import Counter
 import sys
 import unittest
 from pathlib import Path
@@ -30,12 +31,19 @@ class SourceControls(unittest.TestCase):
                 self.assertEqual(r["witness"], dict(calm=True, pilot=False, eligible=False))
                 self.assertEqual(run_case(source + " Mira is a pilot.")["status"], "stable")
 
-    def test_same_vocabulary_different_scope(self):
-        prefix = "Mira is calm. "
-        safe = run_case(prefix + "Every pilot is trained. Everyone who is calm is eligible.")
-        unsafe = run_case(prefix + "Every pilot who is calm is eligible. Everyone who is calm is trained.")
-        self.assertEqual((safe["status"], unsafe["status"]), ("stable", "fragile"))
-        self.assertTrue(safe["gaps"])
+    def test_same_words_same_proof_different_scope(self):
+        front = "Mira is calm. Every pilot who is calm is "
+        rest = ". Everyone who is calm is "
+        a = front + "eligible" + rest + "trained."
+        b = front + "trained" + rest + "eligible."
+        self.assertEqual(Counter(a.split()), Counter(b.split()))
+        program = "calm. calm => eligible. calm => trained. ? eligible."
+        fragile, stable = run_case(a, program), run_case(b, program)
+        self.assertEqual(fragile["support"], stable["support"])
+        self.assertEqual((fragile["after"], stable["after"]), ("unknown", "yes"))
+        self.assertEqual((fragile["status"], stable["status"]), ("fragile", "stable"))
+        self.assertTrue(fragile["gaps"][0]["in_proof"])
+        self.assertFalse(stable["gaps"][0]["in_proof"])
 
     def test_faithful_reordered_conjunction(self):
         r = run_case("Mira is a calm pilot. Every pilot that is calm is eligible.",
@@ -57,6 +65,19 @@ class SourceControls(unittest.TestCase):
         self.assertTrue(r["gaps"][0]["in_proof"])
         self.assertEqual(set(r["source_support"]), {"t3", "t4"})
         self.assertIsNone(r["question"])
+
+    def test_irregular_category_keeps_second_proof(self):
+        r = run_case("Mira is calm. Every calm pilot is eligible. Mira is licensed. "
+                     "All licensed people are eligible. Mira is a person.",
+                     "calm. calm => eligible. licensed. licensed & person => eligible. "
+                     "person. ? eligible.")
+        self.assertEqual((r["status"], r["after"]), ("stable", "yes"))
+        self.assertEqual(set(r["source_support"]), {"t3", "t4", "t5"})
+        self.assertEqual([g["missing"] for g in r["gaps"]], [["pilot"]])
+        # Do not silently drop the class when membership is not established.
+        r = run_case("Mira is calm. All calm people are eligible.")
+        self.assertEqual(r["after"], "unknown")
+        self.assertEqual(r["question"]["assumption"], "person")
 
     def test_negative_claim(self):
         r = run_case("Mira is calm. No calm pilot is eligible.",

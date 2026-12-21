@@ -46,6 +46,8 @@ def word(s):
 
 
 def singular(s):
+    if s == "people":
+        return "person"
     if s.endswith("ies") and len(s) > 4:
         return s[:-3] + "y"
     if s.endswith(("ches", "shes", "xes", "sses", "zes")):
