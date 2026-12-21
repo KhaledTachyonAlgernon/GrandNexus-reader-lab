@@ -8,6 +8,7 @@ not a mutation of the given reading or its verdict.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -15,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from grandnexus.nexus_logic import Lit, decide, parse  # noqa: E402
+from grandnexus.nexus_logic.core import _split_line  # noqa: E402
 
 VERDICTS = {"yes", "no", "unknown", "contradictory"}
 
@@ -150,12 +152,35 @@ class Theory:
         return [s for s in self.sources if not vals & self.clauses[s]]
 
 
+def statements(text):
+    """Match NX source numbers, including queries and multiple statements per line."""
+    result = {}
+    for number, line in enumerate(text.splitlines(), 1):
+        raw = line.strip()
+        if raw.startswith(("```", "#")):
+            # parse() would silently skip this entire line, even with a premise.
+            raise ValueError(f"unread_line {number}")
+        for segment in _split_line(raw):
+            result[f"s{len(result) + 1}"] = (number, segment)
+    return result
+
+
+def program_hash(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def check(request):
     text = request["program"]
     require(isinstance(text, str) and len(text) <= 16000, "program_size")
     require(not re.search(r"\blet\s+\w+\s*=", text), "arithmetic")
+    digest = program_hash(text)
+    for field in ("expect_sha", "program_sha256"):
+        require(request.get(field, digest) == digest, "program_changed")
+    entries = statements(text)
     p = parse(text)
     t = Theory(p)
+    require(not p.notes and len(entries) == len(t.sources) + 1 and
+            set(t.sources) <= entries.keys(), "unaccounted_input")
     # Filter *after* parse. Removing the first fact must not rename the next.
     omit = request.get("omit", [])
     require(isinstance(omit, list) and all(s in t.sources for s in omit), "unknown_withdrawal")
@@ -197,16 +222,38 @@ def check(request):
         support = t.minimize(known if status == "verified" else t.sources, full)
     models = [pos, neg] if full == "unknown" else []
     return dict(status=status, claim=claim, full=full, used=used, missing=missing,
+                program_sha256=digest, evidence={s: entries[s][1] for s in support or []},
                 support=support, countermodel=counter, models=models,
                 broken=t.broken(counter) if counter is not None else [],
                 sources=t.sources, omitted=omit, query=display(t.expression),
                 added=[s for s in support or [] if s not in known])
 
 
+def make_packet(program, result):
+    """Export the original proposal and its independently replayable correction."""
+    require(result["full"] and result["program_sha256"] == program_hash(program), "program_changed")
+    packet = dict(format="nx-proof-1", program=program, program_sha256=result["program_sha256"],
+                  original=dict(claim=result["claim"], used=result["used"]),
+                  omit=result["omitted"], claim=result["full"], used=result["support"] or [],
+                  evidence=result["evidence"], models=result["models"])
+    # Detect accidental edits. This is not a signature or proof of authorship.
+    packet["packet_sha256"] = program_hash(json.dumps(packet, sort_keys=True))
+    return packet
+
+
 def audit(request):
     try:
-        return check(request)
-    except (ValueError, KeyError, TypeError, RecursionError, AttributeError) as exc:
+        result = check(request)
+        if "format" in request or "original" in request or "packet_sha256" in request:
+            original = request["original"]
+            before = check(dict(program=request["program"], omit=request["omit"],
+                                used=original["used"], claim=original["claim"]))
+            expected = make_packet(request["program"], before)
+            require(result["status"] == "verified" and
+                    json.dumps(expected, sort_keys=True) == json.dumps(request, sort_keys=True),
+                    "packet_changed")
+        return result
+    except (ValueError, KeyError, TypeError, RecursionError, AttributeError, OverflowError) as exc:
         return dict(status="unsupported", full=None, support=None, countermodel=None,
                     reason=str(exc) if isinstance(exc, ValueError) else "invalid_input")
 

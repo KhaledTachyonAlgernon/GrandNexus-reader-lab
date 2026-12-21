@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from audit_proof import audit  # noqa: E402
+from audit_proof import audit, make_packet, statements  # noqa: E402
 
 CASES = "a | b. a => c. b => c. ? c."
 
@@ -84,6 +84,37 @@ class ProofControls(unittest.TestCase):
         r = audit(dict(program="not a => b | c. not b. not c. a => e. a => not e. ? d."))
         self.assertEqual(r["full"], "contradictory")
         self.assertEqual(len(r["support"]), 5)
+
+    def test_ignored_lines_never_verified(self):
+        for prefix in ("```", "#", "  # cannot express ", "    ```nx "):
+            r = audit(dict(program=f"a => b.\n{prefix}not b.\na.\n? b."))
+            self.assertEqual((r["status"], r["reason"]), ("unsupported", "unread_line 2"))
+        self.assertEqual(audit(dict(program="a => b.\nnot b.\na.\n? b."))["full"], "contradictory")
+
+    def test_bind_sources_including_question_position(self):
+        p = '? b.\n\na. @ "First. Fact." a => b.'
+        r = audit(dict(program=p, claim="yes", used=["s2", "s3"]))
+        self.assertEqual(r["status"], "verified")
+        self.assertEqual(r["evidence"], {"s2": 'a. @ "First. Fact."', "s3": "a => b."})
+        self.assertEqual(statements(p)["s3"], (3, "a => b."))
+        other = p.replace("a.", "c.").replace("a =>", "c =>")
+        r = audit(dict(program=other, claim="yes", used=["s2", "s3"], expect_sha=r["program_sha256"]))
+        self.assertEqual(r["reason"], "program_changed")
+
+    def test_packet_preserves_original_and_recomputes_repair(self):
+        p = "a. b. a => q. b => q. ? q."
+        for omit in ([], ["s1"], ["s1", "s2"]):
+            original = dict(claim="yes", used=["s1", "s3"])
+            result = audit(dict(program=p, omit=omit, **original))
+            packet = make_packet(p, result)
+            self.assertEqual(packet["original"], original)
+            self.assertEqual(audit(packet)["status"], "verified")
+            for changes in (dict(omit=["s4"]), dict(used=["s3"]), dict(evidence={}),
+                            dict(original=dict(claim="no", used=[])), dict(models=[{}]),
+                            dict(program=p.replace("a", "c")), dict(packet_sha256="")):
+                altered = dict(packet, **changes)
+                if altered != packet:
+                    self.assertEqual(audit(altered)["status"], "unsupported", changes)
 
     def test_bad_ids_and_limits(self):
         r = audit(dict(program="a. ? a.", claim="yes", used=["s1", "s9"]))
