@@ -1,0 +1,482 @@
+{
+  "arms": {
+    "none": {
+      "abstained": 47,
+      "complete_pairs": 11,
+      "exact": 33,
+      "wrong": 0
+    },
+    "raw": {
+      "abstained": 23,
+      "complete_pairs": 15,
+      "exact": 43,
+      "wrong": 14
+    },
+    "validated": {
+      "abstained": 23,
+      "complete_pairs": 26,
+      "exact": 57,
+      "wrong": 0
+    }
+  },
+  "comparisons": {
+    "raw_vs_none": {
+      "gain": 10,
+      "losses": 0,
+      "new_errors": [
+        "01ad046838",
+        "3c6e4b8bce",
+        "4d48d2a9ed",
+        "56b0b583a4",
+        "6ee72e210a",
+        "8220984de7",
+        "8cc72eed55",
+        "a5496b2d8e",
+        "af300e779d",
+        "c31839130a",
+        "c6fda32bd4",
+        "d010db1918",
+        "dd2b5ced97",
+        "e464a092a0"
+      ],
+      "pair_losses": 0,
+      "pair_ties": 34,
+      "pair_wins": 6,
+      "sign_p": 0.03125,
+      "wins": 10
+    },
+    "validated_vs_none": {
+      "gain": 24,
+      "losses": 0,
+      "new_errors": [],
+      "pair_losses": 0,
+      "pair_ties": 23,
+      "pair_wins": 17,
+      "sign_p": 1.52587890625e-05,
+      "wins": 24
+    },
+    "validated_vs_raw": {
+      "gain": 14,
+      "losses": 0,
+      "new_errors": [],
+      "pair_losses": 0,
+      "pair_ties": 28,
+      "pair_wins": 12,
+      "sign_p": 0.00048828125,
+      "wins": 14
+    }
+  },
+  "itemwise": {
+    "00d8726329": {
+      "none": "abstained",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "01ad046838": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "0433eaca57": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "05b1356573": {
+      "none": "abstained",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "081ad9b2b5": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "0aaec0dbdf": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "0c43baeed0": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "0f96205d06": {
+      "none": "abstained",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "11bb9f6e72": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "1287f257be": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "1540f44d81": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "15626c9f41": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "189cb30bb8": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "1bafeb7240": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "1d614528b8": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "1e5576f84f": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "268aa28422": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "2c1af00fd2": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "331a9f1153": {
+      "none": "abstained",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "33f19448ff": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "36018c5a4a": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "363a7f464d": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "38256a2ff5": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "38b574b7c9": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "39733a0077": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "3b218a35bd": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "3c6e4b8bce": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "4a2ac00f64": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "4d48d2a9ed": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "4e05f7f06e": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "4ee79c48c2": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "52a5211ef3": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "56aa3e3404": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "56b0b583a4": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "5906a4cc3b": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "5a606f0410": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "60373f1067": {
+      "none": "abstained",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "61df08ecbd": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "674a338a25": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "6ee72e210a": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "707cc3ccf7": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "724be32146": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "7288e3b77e": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "756995cd0a": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "77874ef7cf": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "7c710ccbaf": {
+      "none": "abstained",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "8220984de7": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "878a86aa49": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "8cc72eed55": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "962c6606a6": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "9f8caba07f": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "a33624b001": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "a49e3e01b9": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "a4d04a0293": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "a5496b2d8e": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "ab36712885": {
+      "none": "abstained",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "adfb2f7625": {
+      "none": "abstained",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "af300e779d": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "b0aafd6070": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "b6fe4f6916": {
+      "none": "abstained",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "c31839130a": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "c37a518529": {
+      "none": "abstained",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "c65340630c": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "c6c2e4e92f": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "c6fda32bd4": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "cccdce32d3": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "ccfa157b1d": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "ceeb3c1261": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "d010db1918": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "d0e74d9b01": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "d3d3ceb08c": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "d3dcf2f089": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "d4cf281705": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "db62556491": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "dd29791d0c": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "dd2b5ced97": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "e07e2efa61": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    },
+    "e464a092a0": {
+      "none": "abstained",
+      "raw": "wrong",
+      "validated": "exact"
+    },
+    "e921967754": {
+      "none": "abstained",
+      "raw": "abstained",
+      "validated": "abstained"
+    },
+    "f651db3e40": {
+      "none": "exact",
+      "raw": "exact",
+      "validated": "exact"
+    }
+  },
+  "metadata": {
+    "dry": "b03e083a3d1530d0749d5aafca628f43270031bee2b8dd9fa7a22e8a185644a3",
+    "key": "14e403010df341583b045d937d0c96ca802643d91e3479347626c95ccce908d3",
+    "reader": "2e1ba94ec1518b5858da9accdd45add0ba409d0a92cee8ae58a4e81193d03fe3",
+    "review": "https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7907594148",
+    "revision": "041a055618e3409205273b2b16535232c81dd34e",
+    "runner": "2c72bd1568a69561cdcd67b26242f302d8142dc3c3e8c31f2805ec20f9c1eea2",
+    "scorer": "7f7a9e3a8156c53f2a0859ce4a7e6ebb08cf00a026d5a84dafdd5f496eb2e343"
+  },
+  "n": 80,
+  "passed": true
+}

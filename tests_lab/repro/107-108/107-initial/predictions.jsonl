@@ -1,0 +1,80 @@
+{"none": {"subject": "*", "if": ["farmer", "resourceful", "independent"], "then": ["productive"]}, "raw": {"subject": "*", "if": ["farmer", "resourceful", "independent"], "then": ["productive"]}, "validated": {"subject": "*", "if": ["farmer", "resourceful", "independent"], "then": ["productive"]}}
+{"none": {"subject": "*", "if": ["anxious", "dancer"], "then": ["not nervous"]}, "raw": {"subject": "*", "if": ["anxious", "dancer"], "then": ["not nervous"]}, "validated": {"subject": "*", "if": ["anxious", "dancer"], "then": ["not nervous"]}}
+{"none": null, "raw": {"subject": "*", "if": ["musician", "talented", "disciplined"], "then": ["invited"]}, "validated": {"subject": "*", "if": ["invited"], "then": ["musician", "talented", "disciplined"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": {"subject": "*", "if": ["bold", "reckless"], "then": ["not heroic"]}, "raw": {"subject": "*", "if": ["bold", "reckless"], "then": ["not heroic"]}, "validated": {"subject": "*", "if": ["bold", "reckless"], "then": ["not heroic"]}}
+{"none": null, "raw": {"subject": "tara", "if": ["focused"], "then": ["efficient", "organized"]}, "validated": {"subject": "tara", "if": ["efficient", "organized"], "then": ["focused"]}}
+{"none": null, "raw": {"subject": "*", "if": ["poet"], "then": ["imaginative"]}, "validated": {"subject": "*", "if": ["imaginative"], "then": ["poet"]}}
+{"none": {"subject": "*", "if": ["editor", "strict", "fair"], "then": ["respected"]}, "raw": {"subject": "*", "if": ["editor", "strict", "fair"], "then": ["respected"]}, "validated": {"subject": "*", "if": ["editor", "strict", "fair"], "then": ["respected"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "*", "if": ["honest", "baker"], "then": ["trusted"]}, "validated": {"subject": "*", "if": ["trusted"], "then": ["honest", "baker"]}}
+{"none": {"subject": "yara", "if": ["thirsty"], "then": ["not hungry"]}, "raw": {"subject": "yara", "if": ["thirsty"], "then": ["not hungry"]}, "validated": {"subject": "yara", "if": ["thirsty"], "then": ["not hungry"]}}
+{"none": {"subject": "omar", "if": ["strong", "agile"], "then": ["fast", "competitive"]}, "raw": {"subject": "omar", "if": ["strong", "agile"], "then": ["fast", "competitive"]}, "validated": {"subject": "omar", "if": ["strong", "agile"], "then": ["fast", "competitive"]}}
+{"none": null, "raw": {"subject": "*", "if": ["cyclist", "fit"], "then": ["competitive"]}, "validated": {"subject": "*", "if": ["competitive"], "then": ["cyclist", "fit"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": {"subject": "luis", "if": ["happy"], "then": ["patient", "generous"]}, "raw": {"subject": "luis", "if": ["happy"], "then": ["patient", "generous"]}, "validated": {"subject": "luis", "if": ["happy"], "then": ["patient", "generous"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": {"subject": "*", "if": ["painter", "famous"], "then": ["not modest"]}, "raw": {"subject": "*", "if": ["painter", "famous"], "then": ["not modest"]}, "validated": {"subject": "*", "if": ["painter", "famous"], "then": ["not modest"]}}
+{"none": {"subject": "renzo", "if": ["patient"], "then": ["kind", "generous"]}, "raw": {"subject": "renzo", "if": ["patient"], "then": ["kind", "generous"]}, "validated": {"subject": "renzo", "if": ["patient"], "then": ["kind", "generous"]}}
+{"none": null, "raw": {"subject": "ravi", "if": ["local"], "then": ["exempt"]}, "validated": {"subject": "ravi", "if": ["local"], "then": ["exempt"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "marta", "if": ["not respectful"], "then": ["welcome"]}, "validated": {"subject": "marta", "if": ["not respectful"], "then": ["welcome"]}}
+{"none": null, "raw": {"subject": "marta", "if": ["respectful"], "then": ["welcome"]}, "validated": {"subject": "marta", "if": ["respectful"], "then": ["welcome"]}}
+{"none": null, "raw": {"subject": "luis", "if": ["happy"], "then": ["patient", "generous"]}, "validated": {"subject": "luis", "if": ["patient", "generous"], "then": ["happy"]}}
+{"none": {"subject": "*", "if": ["helpful", "friendly"], "then": ["sincere", "polite"]}, "raw": {"subject": "*", "if": ["helpful", "friendly"], "then": ["sincere", "polite"]}, "validated": {"subject": "*", "if": ["helpful", "friendly"], "then": ["sincere", "polite"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": {"subject": "*", "if": ["musician", "talented", "disciplined"], "then": ["invited"]}, "raw": {"subject": "*", "if": ["musician", "talented", "disciplined"], "then": ["invited"]}, "validated": {"subject": "*", "if": ["musician", "talented", "disciplined"], "then": ["invited"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "milo", "if": ["courteous"], "then": ["popular", "admired"]}, "validated": {"subject": "milo", "if": ["courteous"], "then": ["popular", "admired"]}}
+{"none": {"subject": "*", "if": ["editor", "strict"], "then": ["fair", "respected"]}, "raw": {"subject": "*", "if": ["editor", "strict"], "then": ["fair", "respected"]}, "validated": {"subject": "*", "if": ["editor", "strict"], "then": ["fair", "respected"]}}
+{"none": {"subject": "zoya", "if": ["rested", "content"], "then": ["optimistic"]}, "raw": {"subject": "zoya", "if": ["rested", "content"], "then": ["optimistic"]}, "validated": {"subject": "zoya", "if": ["rested", "content"], "then": ["optimistic"]}}
+{"none": {"subject": "*", "if": ["bold", "not reckless"], "then": ["heroic"]}, "raw": {"subject": "*", "if": ["bold", "not reckless"], "then": ["heroic"]}, "validated": {"subject": "*", "if": ["bold", "not reckless"], "then": ["heroic"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "bruno", "if": ["diligent", "punctual"], "then": ["promoted"]}, "validated": {"subject": "bruno", "if": ["promoted"], "then": ["diligent", "punctual"]}}
+{"none": {"subject": "*", "if": ["artist", "wealthy"], "then": ["not lonely"]}, "raw": {"subject": "*", "if": ["artist", "wealthy"], "then": ["not lonely"]}, "validated": {"subject": "*", "if": ["artist", "wealthy"], "then": ["not lonely"]}}
+{"none": null, "raw": {"subject": "ines", "if": ["employed"], "then": ["insured"]}, "validated": {"subject": "ines", "if": ["insured"], "then": ["employed"]}}
+{"none": {"subject": "*", "if": ["curious", "scholar"], "then": ["timid"]}, "raw": {"subject": "*", "if": ["curious", "scholar"], "then": ["timid"]}, "validated": {"subject": "*", "if": ["curious", "scholar"], "then": ["timid"]}}
+{"none": null, "raw": {"subject": "*", "if": ["poet"], "then": ["imaginative"]}, "validated": {"subject": "*", "if": ["poet"], "then": ["imaginative"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": {"subject": "ivo", "if": ["not absent"], "then": ["entitled"]}, "raw": {"subject": "ivo", "if": ["not absent"], "then": ["entitled"]}, "validated": {"subject": "ivo", "if": ["not absent"], "then": ["entitled"]}}
+{"none": {"subject": "*", "if": ["honest", "baker"], "then": ["trusted"]}, "raw": {"subject": "*", "if": ["honest", "baker"], "then": ["trusted"]}, "validated": {"subject": "*", "if": ["honest", "baker"], "then": ["trusted"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "ivo", "if": ["not absent"], "then": ["entitled"]}, "validated": {"subject": "ivo", "if": ["entitled"], "then": ["not absent"]}}
+{"none": {"subject": "*", "if": ["sailor"], "then": ["loyal", "brave"]}, "raw": {"subject": "*", "if": ["sailor"], "then": ["loyal", "brave"]}, "validated": {"subject": "*", "if": ["sailor"], "then": ["loyal", "brave"]}}
+{"none": null, "raw": {"subject": "*", "if": ["prudent", "merchant"], "then": ["prosperous"]}, "validated": {"subject": "*", "if": ["prosperous"], "then": ["prudent", "merchant"]}}
+{"none": {"subject": "*", "if": ["cyclist", "fit"], "then": ["competitive"]}, "raw": {"subject": "*", "if": ["cyclist", "fit"], "then": ["competitive"]}, "validated": {"subject": "*", "if": ["cyclist", "fit"], "then": ["competitive"]}}
+{"none": null, "raw": {"subject": "lina", "if": ["persistent"], "then": ["successful"]}, "validated": {"subject": "lina", "if": ["successful"], "then": ["persistent"]}}
+{"none": {"subject": "*", "if": ["artist", "not wealthy"], "then": ["not lonely"]}, "raw": {"subject": "*", "if": ["artist", "not wealthy"], "then": ["not lonely"]}, "validated": {"subject": "*", "if": ["artist", "not wealthy"], "then": ["not lonely"]}}
+{"none": {"subject": "bruno", "if": ["diligent", "punctual"], "then": ["promoted"]}, "raw": {"subject": "bruno", "if": ["diligent", "punctual"], "then": ["promoted"]}, "validated": {"subject": "bruno", "if": ["diligent", "punctual"], "then": ["promoted"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": {"subject": "*", "if": ["curious", "scholar"], "then": ["not timid"]}, "raw": {"subject": "*", "if": ["curious", "scholar"], "then": ["not timid"]}, "validated": {"subject": "*", "if": ["curious", "scholar"], "then": ["not timid"]}}
+{"none": {"subject": "renzo", "if": ["patient", "kind"], "then": ["generous"]}, "raw": {"subject": "renzo", "if": ["patient", "kind"], "then": ["generous"]}, "validated": {"subject": "renzo", "if": ["patient", "kind"], "then": ["generous"]}}
+{"none": {"subject": "yara", "if": ["not thirsty"], "then": ["hungry"]}, "raw": {"subject": "yara", "if": ["not thirsty"], "then": ["hungry"]}, "validated": {"subject": "yara", "if": ["not thirsty"], "then": ["hungry"]}}
+{"none": {"subject": "*", "if": ["painter", "not famous"], "then": ["modest"]}, "raw": {"subject": "*", "if": ["painter", "not famous"], "then": ["modest"]}, "validated": {"subject": "*", "if": ["painter", "not famous"], "then": ["modest"]}}
+{"none": null, "raw": {"subject": "lina", "if": ["not persistent"], "then": ["successful"]}, "validated": {"subject": "lina", "if": ["successful"], "then": ["not persistent"]}}
+{"none": {"subject": "*", "if": ["anxious", "dancer"], "then": ["nervous"]}, "raw": {"subject": "*", "if": ["anxious", "dancer"], "then": ["nervous"]}, "validated": {"subject": "*", "if": ["anxious", "dancer"], "then": ["nervous"]}}
+{"none": null, "raw": {"subject": "*", "if": ["diligent", "thorough"], "then": ["successful"]}, "validated": {"subject": "*", "if": ["diligent", "thorough"], "then": ["successful"]}}
+{"none": {"subject": "*", "if": ["farmer", "resourceful"], "then": ["independent", "productive"]}, "raw": {"subject": "*", "if": ["farmer", "resourceful"], "then": ["independent", "productive"]}, "validated": {"subject": "*", "if": ["farmer", "resourceful"], "then": ["independent", "productive"]}}
+{"none": null, "raw": {"subject": "tara", "if": ["organized", "focused"], "then": ["efficient"]}, "validated": {"subject": "tara", "if": ["efficient"], "then": ["organized", "focused"]}}
+{"none": null, "raw": {"subject": "milo", "if": ["courteous", "popular"], "then": ["admired"]}, "validated": {"subject": "milo", "if": ["courteous", "popular"], "then": ["admired"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": {"subject": "*", "if": ["loyal", "sailor"], "then": ["brave"]}, "raw": {"subject": "*", "if": ["loyal", "sailor"], "then": ["brave"]}, "validated": {"subject": "*", "if": ["loyal", "sailor"], "then": ["brave"]}}
+{"none": null, "raw": {"subject": "hugo", "if": ["tired"], "then": ["not cheerful"]}, "validated": {"subject": "hugo", "if": ["tired"], "then": ["not cheerful"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": {"subject": "*", "if": ["patient", "precise"], "then": ["reliable"]}, "raw": {"subject": "*", "if": ["patient", "precise"], "then": ["reliable"]}, "validated": {"subject": "*", "if": ["patient", "precise"], "then": ["reliable"]}}
+{"none": {"subject": "zoya", "if": ["rested"], "then": ["optimistic", "content"]}, "raw": {"subject": "zoya", "if": ["rested"], "then": ["optimistic", "content"]}, "validated": {"subject": "zoya", "if": ["rested"], "then": ["optimistic", "content"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": {"subject": "nora", "if": ["invited"], "then": ["admitted"]}, "raw": {"subject": "nora", "if": ["invited"], "then": ["admitted"]}, "validated": {"subject": "nora", "if": ["invited"], "then": ["admitted"]}}
+{"none": null, "raw": {"subject": "*", "if": ["patient", "precise"], "then": ["reliable"]}, "validated": {"subject": "*", "if": ["reliable"], "then": ["patient", "precise"]}}
+{"none": null, "raw": {"subject": "hugo", "if": ["not tired"], "then": ["cheerful"]}, "validated": {"subject": "hugo", "if": ["not tired"], "then": ["cheerful"]}}
+{"none": {"subject": "ines", "if": ["employed"], "then": ["insured"]}, "raw": {"subject": "ines", "if": ["employed"], "then": ["insured"]}, "validated": {"subject": "ines", "if": ["employed"], "then": ["insured"]}}
+{"none": null, "raw": {"subject": "ravi", "if": ["not local"], "then": ["exempt"]}, "validated": {"subject": "ravi", "if": ["not local"], "then": ["exempt"]}}

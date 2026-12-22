@@ -1,0 +1,48 @@
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["not playful"], "then": ["not reserved"]}, "L": {"subject": "*", "if": ["not playful"], "then": ["not reserved"]}}
+{"Z": null, "T": {"subject": "*", "if": ["adventurous"], "then": ["frugal"]}, "F": {"subject": "*", "if": ["adventurous"], "then": ["frugal"]}, "L": {"subject": "*", "if": ["adventurous"], "then": ["frugal"]}}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": {"subject": "*", "if": ["friendly"], "then": ["precise"]}, "F": {"subject": "*", "if": ["friendly"], "then": ["precise"]}, "L": {"subject": "*", "if": ["friendly"], "then": ["precise"]}}
+{"Z": null, "T": {"subject": "*", "if": ["punctual"], "then": ["artistic"]}, "F": {"subject": "*", "if": ["punctual"], "then": ["artistic"]}, "L": {"subject": "*", "if": ["punctual"], "then": ["artistic"]}}
+{"Z": null, "T": {"subject": "*", "if": ["calm"], "then": ["bilingual"]}, "F": {"subject": "*", "if": ["calm"], "then": ["bilingual"]}, "L": {"subject": "*", "if": ["calm"], "then": ["bilingual"]}}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": {"subject": "*", "if": ["friendly"], "then": ["not precise"]}, "F": {"subject": "*", "if": ["friendly"], "then": ["not precise"]}, "L": {"subject": "*", "if": ["friendly"], "then": ["not precise"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["cheerful"], "then": ["reliable"]}, "L": {"subject": "*", "if": ["cheerful"], "then": ["reliable"]}}
+{"Z": null, "T": {"subject": "*", "if": ["inventive"], "then": ["not modest"]}, "F": {"subject": "*", "if": ["inventive"], "then": ["not modest"]}, "L": {"subject": "*", "if": ["inventive"], "then": ["not modest"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["confident"], "then": ["helpful"]}, "L": {"subject": "*", "if": ["confident"], "then": ["helpful"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["tidy"], "then": ["bold"]}, "L": {"subject": "*", "if": ["tidy"], "then": ["bold"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["observant"], "then": ["not kind"]}, "L": {"subject": "*", "if": ["observant"], "then": ["not kind"]}}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": {"subject": "*", "if": ["bilingual"], "then": ["calm"]}, "F": {"subject": "*", "if": ["bilingual"], "then": ["calm"]}, "L": {"subject": "*", "if": ["bilingual"], "then": ["calm"]}}
+{"Z": null, "T": {"subject": "*", "if": ["not organized"], "then": ["not daring"]}, "F": {"subject": "*", "if": ["not organized"], "then": ["not daring"]}, "L": {"subject": "*", "if": ["not organized"], "then": ["not daring"]}}
+{"Z": null, "T": {"subject": "*", "if": ["artistic"], "then": ["punctual"]}, "F": {"subject": "*", "if": ["artistic"], "then": ["punctual"]}, "L": {"subject": "*", "if": ["artistic"], "then": ["punctual"]}}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["reliable"], "then": ["cheerful"]}, "L": {"subject": "*", "if": ["reliable"], "then": ["cheerful"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["alert"], "then": ["not thoughtful"]}, "L": {"subject": "*", "if": ["alert"], "then": ["not thoughtful"]}}
+{"Z": null, "T": {"subject": "*", "if": ["flexible"], "then": ["talkative"]}, "F": {"subject": "*", "if": ["flexible"], "then": ["talkative"]}, "L": {"subject": "*", "if": ["flexible"], "then": ["talkative"]}}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": {"subject": "*", "if": ["adventurous"], "then": ["not frugal"]}, "F": {"subject": "*", "if": ["adventurous"], "then": ["not frugal"]}, "L": {"subject": "*", "if": ["adventurous"], "then": ["not frugal"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["witty"], "then": ["cautious"]}, "L": {"subject": "*", "if": ["witty"], "then": ["cautious"]}}
+{"Z": null, "T": {"subject": "*", "if": ["not decisive"], "then": ["graceful"]}, "F": {"subject": "*", "if": ["not decisive"], "then": ["graceful"]}, "L": {"subject": "*", "if": ["not decisive"], "then": ["graceful"]}}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["tidy"], "then": ["not bold"]}, "L": {"subject": "*", "if": ["tidy"], "then": ["not bold"]}}
+{"Z": null, "T": {"subject": "*", "if": ["not decisive"], "then": ["not graceful"]}, "F": {"subject": "*", "if": ["not decisive"], "then": ["not graceful"]}, "L": {"subject": "*", "if": ["not decisive"], "then": ["not graceful"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["confident"], "then": ["not helpful"]}, "L": {"subject": "*", "if": ["confident"], "then": ["not helpful"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["cautious"], "then": ["witty"]}, "L": {"subject": "*", "if": ["cautious"], "then": ["witty"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["alert"], "then": ["thoughtful"]}, "L": {"subject": "*", "if": ["alert"], "then": ["thoughtful"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["not playful"], "then": ["reserved"]}, "L": {"subject": "*", "if": ["not playful"], "then": ["reserved"]}}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": {"subject": "*", "if": ["not organized"], "then": ["daring"]}, "F": {"subject": "*", "if": ["not organized"], "then": ["daring"]}, "L": {"subject": "*", "if": ["not organized"], "then": ["daring"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["not sensitive"], "then": ["not resilient"]}, "L": {"subject": "*", "if": ["not sensitive"], "then": ["not resilient"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["observant"], "then": ["kind"]}, "L": {"subject": "*", "if": ["observant"], "then": ["kind"]}}
+{"Z": null, "T": null, "F": null, "L": null}
+{"Z": null, "T": {"subject": "*", "if": ["inventive"], "then": ["modest"]}, "F": {"subject": "*", "if": ["inventive"], "then": ["modest"]}, "L": {"subject": "*", "if": ["inventive"], "then": ["modest"]}}
+{"Z": null, "T": null, "F": {"subject": "*", "if": ["not sensitive"], "then": ["resilient"]}, "L": {"subject": "*", "if": ["not sensitive"], "then": ["resilient"]}}
+{"Z": null, "T": {"subject": "*", "if": ["flexible"], "then": ["not talkative"]}, "F": {"subject": "*", "if": ["flexible"], "then": ["not talkative"]}, "L": {"subject": "*", "if": ["flexible"], "then": ["not talkative"]}}

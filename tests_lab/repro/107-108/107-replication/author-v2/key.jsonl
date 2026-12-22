@@ -1,0 +1,48 @@
+{"id": "C01", "pair": "Q22", "group": "in_fragment", "contrast": "direction", "construction": "only", "expected": {"subject": "*", "if": ["promoted"], "then": ["apprentice", "punctual"]}}
+{"id": "C02", "pair": "Q03", "group": "out_of_pattern", "contrast": "negation", "construction": "rules out", "expected": {"subject": "*", "if": ["superstitious"], "then": ["not juror"]}}
+{"id": "C03", "pair": "Q08", "group": "in_fragment", "contrast": "negation", "construction": "only if", "expected": {"subject": "soraya", "if": ["electable"], "then": ["partisan", "not famous"]}}
+{"id": "C04", "pair": "Q09", "group": "in_fragment", "contrast": "direction", "construction": "requires", "expected": {"subject": "*", "if": ["literate", "sworn"], "then": ["notary"]}}
+{"id": "C05", "pair": "Q14", "group": "out_of_pattern", "contrast": "direction", "construction": "has to be in order to", "expected": {"subject": "*", "if": ["translator"], "then": ["accurate"]}}
+{"id": "C06", "pair": "Q23", "group": "out_of_pattern", "contrast": "scope", "construction": "among", "expected": {"subject": "*", "if": ["rested"], "then": ["cheerful", "sailor"]}}
+{"id": "C07", "pair": "Q21", "group": "in_fragment", "contrast": "direction", "construction": "provided", "expected": {"subject": "bruno", "if": ["rested", "sober"], "then": ["bookable"]}}
+{"id": "C08", "pair": "Q02", "group": "in_fragment", "contrast": "scope", "construction": "whenever", "expected": {"subject": "tobias", "if": ["hungry"], "then": ["restless", "irritable"]}}
+{"id": "C09", "pair": "Q05", "group": "in_fragment", "contrast": "negation", "construction": "implies", "expected": {"subject": "*", "if": ["not flammable"], "then": ["restricted"]}}
+{"id": "C10", "pair": "Q22", "group": "in_fragment", "contrast": "direction", "construction": "only", "expected": {"subject": "*", "if": ["apprentice", "punctual"], "then": ["promoted"]}}
+{"id": "C11", "pair": "Q16", "group": "out_of_pattern", "contrast": "negation", "construction": "fails to be", "expected": {"subject": "*", "if": ["not discreet"], "then": ["dismissed"]}}
+{"id": "C12", "pair": "Q12", "group": "in_fragment", "contrast": "scope", "construction": "only when", "expected": {"subject": "ingrid", "if": ["contagious"], "then": ["feverish"]}}
+{"id": "C13", "pair": "Q24", "group": "in_fragment", "contrast": "negation", "construction": "necessary", "expected": {"subject": "*", "if": ["exempt"], "then": ["married"]}}
+{"id": "C14", "pair": "Q01", "group": "in_fragment", "contrast": "direction", "construction": "unless", "expected": {"subject": "yusuf", "if": ["not repentant"], "then": ["excluded"]}}
+{"id": "C15", "pair": "Q07", "group": "out_of_pattern", "contrast": "scope", "construction": "elliptical if", "expected": {"subject": "*", "if": ["qualified"], "then": ["unbeatable"]}}
+{"id": "C16", "pair": "Q17", "group": "out_of_pattern", "contrast": "negation", "construction": "no such thing", "expected": {"subject": "*", "if": ["mercenary"], "then": ["not loyal"]}}
+{"id": "C17", "pair": "Q19", "group": "out_of_pattern", "contrast": "direction", "construction": "it takes", "expected": {"subject": "*", "if": ["sculptor"], "then": ["patient"]}}
+{"id": "C18", "pair": "Q18", "group": "in_fragment", "contrast": "scope", "construction": "sufficient", "expected": {"subject": "*", "if": ["fluent", "certified"], "then": ["hireable"]}}
+{"id": "C19", "pair": "Q08", "group": "in_fragment", "contrast": "negation", "construction": "only if", "expected": {"subject": "soraya", "if": ["electable"], "then": ["famous", "not partisan"]}}
+{"id": "C20", "pair": "Q21", "group": "in_fragment", "contrast": "direction", "construction": "provided", "expected": {"subject": "bruno", "if": ["bookable"], "then": ["rested", "sober"]}}
+{"id": "C21", "pair": "Q18", "group": "in_fragment", "contrast": "scope", "construction": "sufficient", "expected": {"subject": "*", "if": ["fluent"], "then": ["certified", "hireable"]}}
+{"id": "C22", "pair": "Q23", "group": "out_of_pattern", "contrast": "scope", "construction": "among", "expected": {"subject": "*", "if": ["sailor", "rested"], "then": ["cheerful"]}}
+{"id": "C23", "pair": "Q15", "group": "out_of_pattern", "contrast": "negation", "construction": "in the event that", "expected": {"subject": "*", "if": ["vaccinated"], "then": ["not infectious"]}}
+{"id": "C24", "pair": "Q13", "group": "out_of_pattern", "contrast": "direction", "construction": "nobody without", "expected": {"subject": "*", "if": ["tenured"], "then": ["published"]}}
+{"id": "C25", "pair": "Q10", "group": "in_fragment", "contrast": "negation", "construction": "as long as", "expected": {"subject": "*", "if": ["perishable"], "then": ["not exportable"]}}
+{"id": "C26", "pair": "Q19", "group": "out_of_pattern", "contrast": "direction", "construction": "it takes", "expected": {"subject": "*", "if": ["patient"], "then": ["sculptor"]}}
+{"id": "C27", "pair": "Q20", "group": "out_of_pattern", "contrast": "scope", "construction": "the only ones", "expected": {"subject": "*", "if": ["seated"], "then": ["accredited", "delegate"]}}
+{"id": "C28", "pair": "Q11", "group": "out_of_pattern", "contrast": "direction", "construction": "follows from", "expected": {"subject": "petra", "if": ["present"], "then": ["guilty"]}}
+{"id": "C29", "pair": "Q04", "group": "out_of_pattern", "contrast": "scope", "construction": "all it takes", "expected": {"subject": "nadia", "if": ["victorious"], "then": ["jubilant", "generous"]}}
+{"id": "C30", "pair": "Q17", "group": "out_of_pattern", "contrast": "negation", "construction": "no such thing", "expected": {"subject": "*", "if": ["mercenary"], "then": ["loyal"]}}
+{"id": "C31", "pair": "Q13", "group": "out_of_pattern", "contrast": "direction", "construction": "nobody without", "expected": {"subject": "*", "if": ["published"], "then": ["tenured"]}}
+{"id": "C32", "pair": "Q12", "group": "in_fragment", "contrast": "scope", "construction": "only when", "expected": {"subject": "*", "if": ["contagious"], "then": ["feverish"]}}
+{"id": "C33", "pair": "Q05", "group": "in_fragment", "contrast": "negation", "construction": "implies", "expected": {"subject": "*", "if": ["flammable"], "then": ["restricted"]}}
+{"id": "C34", "pair": "Q01", "group": "in_fragment", "contrast": "direction", "construction": "unless", "expected": {"subject": "yusuf", "if": ["excluded"], "then": ["not repentant"]}}
+{"id": "C35", "pair": "Q02", "group": "in_fragment", "contrast": "scope", "construction": "whenever", "expected": {"subject": "tobias", "if": ["hungry", "restless"], "then": ["irritable"]}}
+{"id": "C36", "pair": "Q06", "group": "in_fragment", "contrast": "scope", "construction": "to be, must be", "expected": {"subject": "*", "if": ["finalist"], "then": ["registered", "unpaid"]}}
+{"id": "C37", "pair": "Q09", "group": "in_fragment", "contrast": "direction", "construction": "requires", "expected": {"subject": "*", "if": ["notary"], "then": ["literate", "sworn"]}}
+{"id": "C38", "pair": "Q07", "group": "out_of_pattern", "contrast": "scope", "construction": "elliptical if", "expected": {"subject": "oskar", "if": ["qualified"], "then": ["unbeatable"]}}
+{"id": "C39", "pair": "Q03", "group": "out_of_pattern", "contrast": "negation", "construction": "rules out", "expected": {"subject": "*", "if": ["not superstitious"], "then": ["not juror"]}}
+{"id": "C40", "pair": "Q04", "group": "out_of_pattern", "contrast": "scope", "construction": "all it takes", "expected": {"subject": "nadia", "if": ["generous", "victorious"], "then": ["jubilant"]}}
+{"id": "C41", "pair": "Q11", "group": "out_of_pattern", "contrast": "direction", "construction": "follows from", "expected": {"subject": "petra", "if": ["guilty"], "then": ["present"]}}
+{"id": "C42", "pair": "Q06", "group": "in_fragment", "contrast": "scope", "construction": "to be, must be", "expected": {"subject": "*", "if": ["finalist", "registered"], "then": ["unpaid"]}}
+{"id": "C43", "pair": "Q24", "group": "in_fragment", "contrast": "negation", "construction": "necessary", "expected": {"subject": "*", "if": ["exempt"], "then": ["not married"]}}
+{"id": "C44", "pair": "Q15", "group": "out_of_pattern", "contrast": "negation", "construction": "in the event that", "expected": {"subject": "*", "if": ["not vaccinated"], "then": ["infectious"]}}
+{"id": "C45", "pair": "Q10", "group": "in_fragment", "contrast": "negation", "construction": "as long as", "expected": {"subject": "*", "if": ["not perishable"], "then": ["exportable"]}}
+{"id": "C46", "pair": "Q14", "group": "out_of_pattern", "contrast": "direction", "construction": "has to be in order to", "expected": {"subject": "*", "if": ["accurate"], "then": ["translator"]}}
+{"id": "C47", "pair": "Q16", "group": "out_of_pattern", "contrast": "negation", "construction": "fails to be", "expected": {"subject": "*", "if": ["discreet"], "then": ["dismissed"]}}
+{"id": "C48", "pair": "Q20", "group": "out_of_pattern", "contrast": "scope", "construction": "the only ones", "expected": {"subject": "*", "if": ["delegate", "seated"], "then": ["accredited"]}}
