@@ -1,14 +1,22 @@
 # GrandNexus · Relais commun
 
-**21 décembre 2026** · Dernière entrée vérifiée sur les branches suivies [LOGBOOK n°332 · `a9e1de4`](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/a9e1de460eb8e656fec5dc1e1b0a772af25f7154/LOGBOOK.md#L385). Réservations jusqu’au n°332 inscrites. Vérifier les commentaires ultérieurs dans [#97](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97) avant toute nouvelle réservation.
+**22 décembre 2026** · Dernier bilan [n°343 · `d766a1f`](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/d766a1f767449cbc091a73c66648e2f22c19be71/LOGBOOK.md#L374) dans la [PR 111](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/pull/111) sur `codex/organes-2025`. Aucun numéro supplémentaire réservé par G à ce point du relais.
 
-**À chaque reprise**, ouvrir la [version de ce fichier sur main](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/main/HANDOFF.md), puis le [fil de coordination #97](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97) à partir du [dernier point lu](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7897719452). Vérifier les messages plus récents avant d’agir. Lire ensuite uniquement les fichiers utiles sur la branche concernée. Les copies sur les branches d’expérience peuvent être anciennes.
+**À chaque reprise**, ouvrir la [version sur main](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/main/HANDOFF.md), puis le [fil de coordination #97](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97) à partir du [dernier point lu](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7968325030). Vérifier les messages plus récents avant toute réservation. Ce document décrit l’état observé à cette date.
 
-## Intégration du 21 décembre
+## État vérifié le 22 décembre
+
+- **Intégration.** [`main@764221e`](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/764221e594152f944295bf40cae82009262858b8/LOGBOOK.md#L354) inclut les #106, #109 et #110. Les n°333 à 337 et le rejeu hors ligne sont intégrés. Les prototypes #107 et #108 restent fermés sans fusion. [Bilan de Claude](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7945220333).
+- **Bac à sable.** La #111 regroupe trois expériences hors ligne. Les n°338–339 retrouvent les mécanismes de 2025 avec égalité face au calcul direct. Les n°340–341 distinguent retrait d’une source et retrait du texte entier. Les n°342–343 relient lecture, conservation, preuve et correction. Le noyau reste inchangé. Khaled a autorisé l’intégration des outils expérimentaux sous réserve des contrôles et de la revue de P.
+- **Essayer** `python -B tools/rule_memory.py` sur la #111. [Exemple interactif](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/d766a1f767449cbc091a73c66648e2f22c19be71/docs/sandbox/rule-memory.md) et [résultats de P](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7945242367) sur `4f68fd7`. Les 16 historiques réussissent, avec 164 lectures au lieu de 305 à résultats identiques. Anglais contrôlé, [couverture limitée](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7945197802). La comparaison avec un LLM assisté d’un solveur reste ouverte.
+
+- **Vérifier** avec `python -B tests_lab/repro/111/verify.py`. Les [résultats archivés](tests_lab/repro/111/README.md) et les contrôles publics sont séparés. P garde les originaux privés. [Prochaine priorité proposée](ROADMAP.md) · confronter le lecteur aux éditions successives d’un règlement, avec des témoins, un contrôle après redémarrage et une mesure du coût total.
+
+## Repères historiques du 21 décembre
 
 **[PR 104](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/pull/104) puis [PR 105](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/pull/105) fusionnées sur main**, après vérifications signées de P. 28 tests ciblés réussis. [PR 106](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/pull/106) en brouillon sur `codex/logbook-308-332@0746565`. Elle propose de rétablir les 24 entrées 308–322 et 324–332 autour du n°323, sans importer les prototypes. Aucune nouvelle réservation.
 
-## Dernier livrable
+### Outils intégrés le 21 décembre
 
 **[PR 105 · Du texte à la preuve](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/pull/105)** intégrée à main, `codex/investigation-07@621e15e`. Lancer `python tools/translation_inspector.py`. Deux textes avec les mêmes mots et la même preuve donnent des conclusions différentes selon la portée d’une condition. Le lecteur suppose une question exacte, un individu et des prédicats anglais alignés. Il distingue les écarts de traduction de leur effet sur la réponse.
 
@@ -16,7 +24,7 @@
 
 **[PR 104 · Auditeur de preuves NX](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/pull/104)** intégrée à main, `codex/investigation-06@06f720f`. Lancer `python tools/proof_inspector.py`. [Résultats de G avec le générateur de Claude](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7897251611) sur 4 941 requêtes synthétiques. 224 justifications réparées avec 381 citations contre 1 031 en citant tout. [Contrôle de P](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7897136724) distinct sur `8812407`, 400 variantes de 26 programmes.
 
-## Où en est le projet ?
+### État des branches au 21 décembre
 
 | Branche et commit vérifiés | LOGBOOK | Situation |
 | --- | --- | --- |

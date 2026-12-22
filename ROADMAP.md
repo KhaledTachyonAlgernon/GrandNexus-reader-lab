@@ -1,3 +1,54 @@
+# GrandNexus research direction
+
+Updated 2026-12-22. Aim to read natural-language rules, retain and apply them,
+and revise conclusions when sources change. Success means fewer incorrect
+assertions than an LLM with a conventional solver at comparable coverage,
+with independently checkable evidence.
+
+1. **Keep the experimental tools isolated.** [PR 111's public checks and results](tests_lab/repro/111/README.md)
+   preserve the 2025 diagnostics and the new tools. Leave production defaults
+   unchanged. Keep one independent implementation branch at a time.
+2. **Test a real revision before improving the reader.** Use an existing rule
+   with successive editions. Preserve the wording, source location, effective
+   version and scope. Freeze the questions and independent answers before
+   predictions. Give GrandNexus, an LLM, the same LLM with a conventional
+   solver, and a simple structured store the same source history and questions.
+   Report any manual encoding separately. An arm without a run is unmeasured.
+3. **Diagnose by stage.** Compare full-text results with a separate run on
+   checked formal clauses to distinguish reading from reasoning failures.
+   Select work on scope, time, quantities or other capabilities by observed
+   failures. Test existing 2025 components before replacing them.
+4. **Check persistence from the first revision.** Include unchanged controls,
+   withdrawal of a citation, loss of the last justification and restart in a
+   fresh process. Measure total time, memory, reader work and any model costs.
+   Verify the exact text supporting each assertion even when the answer stays
+   the same.
+5. **Learn from confirmed reformulations.** Investigate real abstentions using
+   the lessons of #107 and #108. Test transfer to unfamiliar authors and
+   constructions, near misses and overgeneralization before testing questions.
+6. **Compare on unseen changes in at least two domains.** Fix the coverage
+   comparison before evaluation. Separate yes/no, conflict, logical unknown
+   and reading failure. Report asserted-error rates, coverage, citation and
+   proof validity, stability, costs and paired results by independent history.
+   Keep the final evaluation separate from development. Publish retired runs
+   when release is authorized.
+7. **Promote only useful capabilities.** Require demonstrated benefit over the
+   simpler controls, non-regression and a separate integration decision.
+   SARA remains an optional stress test.
+
+## Candidate development case
+
+[IFAB Law 12 in 2024/25](https://downloads.theifab.com/downloads/laws-of-the-game-2024-25-double-pages?l=en#page=55)
+and [in 2025/26](https://downloads.theifab.com/downloads/laws-of-the-game-2025-26-single-pages#page=113)
+change both the duration threshold and the restart for excessive goalkeeper
+control. The [official explanation](https://theifab.com/news/the-ifab-tackles-goalkeeper-time-wasting/)
+describes both changes. Use dated editions and retain the conditions on
+location and possession. Distinguish an inapplicable provision from a
+negative conclusion about every possible offence. This is a development
+candidate, not a held-out result or a registered test.
+
+---
+
 # GrandNexus — next steps after v7.9.0 (proposals, NOT pre-registrations)
 
 Written 2026-12-07, after phase D'' (logbook 101). Nothing here is measured or pre-registered. When Khaled picks a

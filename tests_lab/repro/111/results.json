@@ -1,0 +1,226 @@
+{
+  "environment": {
+    "python": "3.14.0",
+    "nx": "ref-2.3",
+    "sympy_338": "1.14.0"
+  },
+  "archive_check": "https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7968325030",
+  "runs": [
+    {
+      "protocol": 338,
+      "result": 339,
+      "tested": "00d8164c0be7884d795ae5083415d1d66078dccc",
+      "entry": "tools/threshold_probe.py",
+      "script_sha256_lf": "7f03f0472e4cda639f1ddcb5841b9d2814dd9f600f630c08f07a4720c6a3af86",
+      "input_and_key_sha256": "69ea2cd47136102866e65996cbee05e450b3330469a92c18597583704508e495",
+      "private_files_sha256": {
+        "output.jsonl": "c223eadebee31290271323b99516b2a0260ebb0cd6f44648605a768753c676ca",
+        "summary.json": "349f6aedf0801bda942bf0caec5ba972ead70d21a21a9b541154437024fba5bd",
+        "dry.json": "a35503bd4fd6b544c08a2b77b072dfea314625fb725d164804e9255b7c8eb59b",
+        "started.json": "ca3475ee14762969e53182e49b69fbfd0264a74c9d81180518a2856f4f4b7e2a"
+      },
+      "report": "https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7943860013",
+      "scenarios": 32,
+      "states": 64,
+      "supported_states": 48,
+      "required_abstentions": 16,
+      "arms": {
+        "raw": {
+          "supported_conditions_correct": 0,
+          "supported_answers_correct": 24,
+          "supported_sources_correct": 24,
+          "unsupported_abstentions": 16,
+          "exact_histories": 8,
+          "yes": 0,
+          "wrong_yes": 0
+        },
+        "legacy": {
+          "supported_conditions_correct": 48,
+          "supported_answers_correct": 48,
+          "supported_sources_correct": 48,
+          "unsupported_abstentions": 16,
+          "exact_histories": 32,
+          "yes": 24,
+          "wrong_yes": 0
+        },
+        "plain": {
+          "supported_conditions_correct": 48,
+          "supported_answers_correct": 48,
+          "supported_sources_correct": 48,
+          "unsupported_abstentions": 16,
+          "exact_histories": 32,
+          "yes": 24,
+          "wrong_yes": 0
+        }
+      },
+      "paired_wins_losses_ties": {
+        "legacy_vs_raw": [
+          24,
+          0,
+          8
+        ],
+        "legacy_vs_plain": [
+          0,
+          0,
+          32
+        ]
+      }
+    },
+    {
+      "protocol": 340,
+      "result": 341,
+      "tested": "12df2c4169b19e6a5e4dfccc7b607ae675f790c7",
+      "entry": "tools/conclusion_registry.py",
+      "script_sha256_lf": "fdb1f72fc2d35130c15495f480e1c75b7713239d5018a52dcd12c89e5762e8b3",
+      "input_and_key_sha256": "cb7fcff5bc2e70d79cb33e0d59af93e30fc124c90f4b597e4b86ce17c21a31a8",
+      "private_files_sha256": {
+        "results.jsonl": "ffeb618c830aff3fdbdd9cc585b3fd4e95e8ad82a6fe9845ef138686a5c6efd8",
+        "summary.json": "01651c930301f3906e735be8add35179ae1a189b8275d1645b70f895cc1f32d0",
+        "dry.json": "81459b5ac67f5927f140542ea6d94055c924b738f76ac712179c4b3fd57618b1",
+        "started.json": "968fbeccda0fb8cd827998b95c7bf6de39fc790377e1acb0fceb57fd9721312e"
+      },
+      "report": "https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7944826980",
+      "scenarios": 12,
+      "events": 100,
+      "states": 200,
+      "reloads": 25,
+      "arms": {
+        "targeted": {
+          "exact_histories": 12,
+          "exact_states": 200,
+          "exact_reloads": 25,
+          "yes": 125,
+          "no": 24,
+          "contradictory": 6,
+          "unknown": 45,
+          "wrong_assertions": 0,
+          "stale_source_states": 0,
+          "changes": {
+            "verdict": 50,
+            "support": 5,
+            "stable": 145
+          }
+        },
+        "text": {
+          "exact_histories": 8,
+          "exact_states": 192,
+          "exact_reloads": 21,
+          "yes": 119,
+          "no": 22,
+          "contradictory": 6,
+          "unknown": 53,
+          "wrong_assertions": 0,
+          "stale_source_states": 0,
+          "changes": {
+            "verdict": 50,
+            "support": 3,
+            "stable": 147
+          }
+        }
+      },
+      "paired_wins_losses_ties": {
+        "targeted_vs_text": [
+          4,
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "protocol": 342,
+      "result": 343,
+      "tested": "4f68fd786a60f344c3da57b8b1b8a514dc3a4312",
+      "entry": "tools/rule_memory.py",
+      "script_sha256_lf": "23a47e0c4408bf8c3c3522da31147639292c907c92c9bfbbf383fe87b4674a3c",
+      "input_and_key_sha256": "564bfaa3bd3e143c019e434c6cfd6accf410b70fc64be6c170d64028c1b8ab49",
+      "private_files_sha256": {
+        "results.jsonl": "4db634f122a9b04e7aed0891fc42c95054d3f936ca94a02812341a187841d7c1",
+        "summary.json": "1a2d4d10f5a8b0b6c8c1ba25f5202655e514518005fac0a410e4dccc335d755c",
+        "dry.json": "21e3ab9345bf465bb01c6fa78dcff75bd6ed72804f03a5a881d80a78ea993978",
+        "started.json": "0206a68b52fc268fead54a92c1c141225d1f42d9f0b8dd95d3eaf308ea97d732"
+      },
+      "report": "https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7945242367",
+      "scenarios": 16,
+      "events": 122,
+      "states": 122,
+      "reloads": 32,
+      "arms": {
+        "memory": {
+          "exact_histories": 16,
+          "exact_states": 122,
+          "exact_verdicts": 122,
+          "exact_reloads": 32,
+          "yes": 43,
+          "no": 10,
+          "contradictory": 7,
+          "unknown": 50,
+          "review": 12,
+          "wrong_assertions": 0,
+          "stale_source_states": 0,
+          "wrong_reviews": 0,
+          "stale_blocker_states": 0,
+          "changes": {
+            "verdict": 52,
+            "support": 6,
+            "stable": 64
+          },
+          "reads": 164
+        },
+        "reread": {
+          "exact_histories": 16,
+          "exact_states": 122,
+          "exact_verdicts": 122,
+          "exact_reloads": 32,
+          "yes": 43,
+          "no": 10,
+          "contradictory": 7,
+          "unknown": 50,
+          "review": 12,
+          "wrong_assertions": 0,
+          "stale_source_states": 0,
+          "wrong_reviews": 0,
+          "stale_blocker_states": 0,
+          "changes": {
+            "verdict": 52,
+            "support": 6,
+            "stable": 64
+          },
+          "reads": 305
+        },
+        "append": {
+          "exact_histories": 0,
+          "exact_states": 70,
+          "exact_verdicts": 82,
+          "exact_reloads": 16,
+          "yes": 43,
+          "no": 9,
+          "contradictory": 21,
+          "unknown": 25,
+          "review": 24,
+          "wrong_assertions": 28,
+          "stale_source_states": 38,
+          "wrong_reviews": 12,
+          "stale_blocker_states": 14,
+          "changes": {
+            "verdict": 22,
+            "support": 4,
+            "stable": 96
+          },
+          "reads": 189
+        }
+      },
+      "paired_wins_losses_ties": {
+        "memory_vs_reread": [
+          0,
+          0,
+          16
+        ],
+        "memory_vs_append": [
+          16,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
