@@ -1,0 +1,95 @@
+{
+  "decision": "PASS",
+  "in": {
+    "none": [
+      2,
+      22,
+      0,
+      0
+    ],
+    "raw": [
+      15,
+      2,
+      7,
+      6
+    ],
+    "raw-none": {
+      "gain": 13,
+      "losses": 0,
+      "new": 7,
+      "pair_losses": 0,
+      "pair_wins": 8,
+      "wins": 13
+    },
+    "validated": [
+      22,
+      2,
+      0,
+      10
+    ],
+    "validated-none": {
+      "gain": 20,
+      "losses": 0,
+      "new": 0,
+      "pair_losses": 0,
+      "pair_wins": 12,
+      "wins": 20
+    },
+    "validated-raw": {
+      "gain": 7,
+      "losses": 0,
+      "new": 0,
+      "pair_losses": 0,
+      "pair_wins": 5,
+      "wins": 7
+    }
+  },
+  "new_errors": {
+    "none": 0,
+    "raw": 0
+  },
+  "out": {
+    "none": [
+      0,
+      24,
+      0,
+      0
+    ],
+    "raw": [
+      0,
+      24,
+      0,
+      0
+    ],
+    "raw-none": {
+      "gain": 0,
+      "losses": 0,
+      "new": 0,
+      "pair_losses": 0,
+      "pair_wins": 0,
+      "wins": 0
+    },
+    "validated": [
+      0,
+      24,
+      0,
+      0
+    ],
+    "validated-none": {
+      "gain": 0,
+      "losses": 0,
+      "new": 0,
+      "pair_losses": 0,
+      "pair_wins": 0,
+      "wins": 0
+    },
+    "validated-raw": {
+      "gain": 0,
+      "losses": 0,
+      "new": 0,
+      "pair_losses": 0,
+      "pair_wins": 0,
+      "wins": 0
+    }
+  }
+}

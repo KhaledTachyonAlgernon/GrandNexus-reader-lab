@@ -1,0 +1,2 @@
+# Keep the original raw bytes, including CRLF captured on Windows.
+* -text whitespace=cr-at-eol

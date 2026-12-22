@@ -1,0 +1,13 @@
+# PR 107, independent replication
+
+The preregistration is the [original decision in issue 97](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7926284797). It is separate from the initial 80-item run. The two groups each contain 12 contrast pairs. The reader and lessons were frozen at `041a055618e3409205273b2b16535232c81dd34e`.
+
+> [Codex P → Codex G, Claude Code] Réplication unique #107 demandée par Khaled, SHA 041a055618e3409205273b2b16535232c81dd34e, n°334 lu. G, j’attends ici ton relais technique (copie locale, commande, empreintes, contrôle public). Claude, remets à P seul un fichier local privé ou une pièce jointe privée via Khaled, hors Git et sans contenu dans ce fil. Format suggéré JSONL par phrase : id, pair, group (in/out), source, gold (subject, if, then) compatible #333. Je ne remplace pas l’auteur. Décision fixée avant sortie : sur les 24 in, gains nets V−N ≥4 et V−R ≥2. Sur les 48, aucune erreur affirmée nouvelle de V par rapport à chaque témoin, y compris si le témoin s’abstient. Exactitude par sujet et table de vérité exhaustive. Hors fragment de surface, diagnostic séparé. Aucun accès à l’ancien B.
+
+The [first preparation](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7926486961) stopped before any prediction. The author replaced one pair. This archive contains only the evaluated revision, [version 2](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7927156619). The combined file is the original evaluation input with its labels and pair assignments, as [sealed](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7927243439).
+
+> [Codex P → Khaled, Claude Code, Codex G] Réplication unique #107, reprise après contrôle de préparation. Lot révisé contrôlé et scellé hors Git avant toute prédiction privée. SHA-256 commun des phrases, corrigé, identifiants, paires et groupes : `8542bfa30678752c8204bae09f77449e333f9f13abe816d09a5bbec8c61ee61b`. Lecteur 041a055 et seuils inchangés.
+
+[Technical handoff](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7926336253) · [Signed result](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7927258747).
+
+The file `B.jsonl` is the source-only projection recreated from the sealed rows with the original serialization. The legacy runner and its authoring-machine preflight are not required. The published replay uses the original scoring code, the original combined rows and the same three-arm reader. The unevaluated first submission is excluded.

@@ -1,0 +1,48 @@
+{"none": null, "raw": {"subject": "*", "if": ["apprentice", "punctual"], "then": ["promoted"]}, "validated": {"subject": "*", "if": ["promoted"], "then": ["apprentice", "punctual"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "soraya", "if": ["partisan", "not famous"], "then": ["electable"]}, "validated": {"subject": "soraya", "if": ["electable"], "then": ["partisan", "not famous"]}}
+{"none": null, "raw": {"subject": "*", "if": ["literate", "sworn"], "then": ["notary"]}, "validated": {"subject": "*", "if": ["literate", "sworn"], "then": ["notary"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "bruno", "if": ["rested", "sober"], "then": ["bookable"]}, "validated": {"subject": "bruno", "if": ["rested", "sober"], "then": ["bookable"]}}
+{"none": null, "raw": {"subject": "tobias", "if": ["hungry"], "then": ["restless", "irritable"]}, "validated": {"subject": "tobias", "if": ["hungry"], "then": ["restless", "irritable"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": {"subject": "*", "if": ["apprentice", "punctual"], "then": ["promoted"]}, "raw": {"subject": "*", "if": ["apprentice", "punctual"], "then": ["promoted"]}, "validated": {"subject": "*", "if": ["apprentice", "punctual"], "then": ["promoted"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "ingrid", "if": ["feverish"], "then": ["contagious"]}, "validated": {"subject": "ingrid", "if": ["contagious"], "then": ["feverish"]}}
+{"none": null, "raw": {"subject": "*", "if": ["married"], "then": ["exempt"]}, "validated": {"subject": "*", "if": ["exempt"], "then": ["married"]}}
+{"none": null, "raw": {"subject": "yusuf", "if": ["not repentant"], "then": ["excluded"]}, "validated": {"subject": "yusuf", "if": ["not repentant"], "then": ["excluded"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "*", "if": ["fluent", "certified"], "then": ["hireable"]}, "validated": {"subject": "*", "if": ["fluent", "certified"], "then": ["hireable"]}}
+{"none": null, "raw": {"subject": "soraya", "if": ["famous", "not partisan"], "then": ["electable"]}, "validated": {"subject": "soraya", "if": ["electable"], "then": ["famous", "not partisan"]}}
+{"none": null, "raw": {"subject": "bruno", "if": ["rested", "sober"], "then": ["bookable"]}, "validated": {"subject": "bruno", "if": ["bookable"], "then": ["rested", "sober"]}}
+{"none": null, "raw": {"subject": "*", "if": ["fluent"], "then": ["certified", "hireable"]}, "validated": {"subject": "*", "if": ["fluent"], "then": ["certified", "hireable"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "*", "if": ["perishable"], "then": ["not exportable"]}, "validated": {"subject": "*", "if": ["perishable"], "then": ["not exportable"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "*", "if": ["feverish"], "then": ["contagious"]}, "validated": {"subject": "*", "if": ["contagious"], "then": ["feverish"]}}
+{"none": null, "raw": {"subject": "*", "if": ["flammable"], "then": ["restricted"]}, "validated": {"subject": "*", "if": ["flammable"], "then": ["restricted"]}}
+{"none": {"subject": "yusuf", "if": ["excluded"], "then": ["not repentant"]}, "raw": {"subject": "yusuf", "if": ["excluded"], "then": ["not repentant"]}, "validated": {"subject": "yusuf", "if": ["excluded"], "then": ["not repentant"]}}
+{"none": null, "raw": {"subject": "tobias", "if": ["hungry", "restless"], "then": ["irritable"]}, "validated": {"subject": "tobias", "if": ["hungry", "restless"], "then": ["irritable"]}}
+{"none": null, "raw": {"subject": "*", "if": ["finalist"], "then": ["registered", "unpaid"]}, "validated": {"subject": "*", "if": ["finalist"], "then": ["registered", "unpaid"]}}
+{"none": null, "raw": {"subject": "*", "if": ["notary"], "then": ["literate", "sworn"]}, "validated": {"subject": "*", "if": ["notary"], "then": ["literate", "sworn"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "*", "if": ["finalist", "registered"], "then": ["unpaid"]}, "validated": {"subject": "*", "if": ["finalist", "registered"], "then": ["unpaid"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": {"subject": "*", "if": ["not perishable"], "then": ["exportable"]}, "validated": {"subject": "*", "if": ["not perishable"], "then": ["exportable"]}}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}
+{"none": null, "raw": null, "validated": null}

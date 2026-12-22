@@ -1,0 +1,48 @@
+{"gold":{"if":["promoted"],"subject":"*","then":["apprentice","punctual"]},"group":"in","id":"C01","pair":"Q22","source":"Only an apprentice who is punctual is promoted."}
+{"gold":{"if":["superstitious"],"subject":"*","then":["not juror"]},"group":"out","id":"C02","pair":"Q03","source":"Being superstitious rules out being a juror."}
+{"gold":{"if":["electable"],"subject":"soraya","then":["partisan","not famous"]},"group":"in","id":"C03","pair":"Q08","source":"Soraya is electable only if she is partisan but not famous."}
+{"gold":{"if":["literate","sworn"],"subject":"*","then":["notary"]},"group":"in","id":"C04","pair":"Q09","source":"Being literate and sworn requires being a notary."}
+{"gold":{"if":["translator"],"subject":"*","then":["accurate"]},"group":"out","id":"C05","pair":"Q14","source":"One has to be accurate in order to be a translator."}
+{"gold":{"if":["rested"],"subject":"*","then":["cheerful","sailor"]},"group":"out","id":"C06","pair":"Q23","source":"Among the rested, everyone is a cheerful sailor."}
+{"gold":{"if":["rested","sober"],"subject":"bruno","then":["bookable"]},"group":"in","id":"C07","pair":"Q21","source":"Bruno is bookable provided that he is rested and sober."}
+{"gold":{"if":["hungry"],"subject":"tobias","then":["restless","irritable"]},"group":"in","id":"C08","pair":"Q02","source":"Whenever Tobias is hungry, he is restless and irritable."}
+{"gold":{"if":["not flammable"],"subject":"*","then":["restricted"]},"group":"in","id":"C09","pair":"Q05","source":"Not being flammable implies being restricted."}
+{"gold":{"if":["apprentice","punctual"],"subject":"*","then":["promoted"]},"group":"in","id":"C10","pair":"Q22","source":"Every apprentice who is punctual is promoted."}
+{"gold":{"if":["not discreet"],"subject":"*","then":["dismissed"]},"group":"out","id":"C11","pair":"Q16","source":"Whoever fails to be discreet is dismissed."}
+{"gold":{"if":["contagious"],"subject":"ingrid","then":["feverish"]},"group":"in","id":"C12","pair":"Q12","source":"Ingrid is contagious only when she is feverish."}
+{"gold":{"if":["exempt"],"subject":"*","then":["married"]},"group":"in","id":"C13","pair":"Q24","source":"Being married is required for being exempt."}
+{"gold":{"if":["not repentant"],"subject":"yusuf","then":["excluded"]},"group":"in","id":"C14","pair":"Q01","source":"Yusuf is excluded unless he is repentant."}
+{"gold":{"if":["qualified"],"subject":"*","then":["unbeatable"]},"group":"out","id":"C15","pair":"Q07","source":"If qualified, anyone is unbeatable."}
+{"gold":{"if":["mercenary"],"subject":"*","then":["not loyal"]},"group":"out","id":"C16","pair":"Q17","source":"There is no such thing as a loyal mercenary."}
+{"gold":{"if":["sculptor"],"subject":"*","then":["patient"]},"group":"out","id":"C17","pair":"Q19","source":"It takes being patient to be a sculptor."}
+{"gold":{"if":["fluent","certified"],"subject":"*","then":["hireable"]},"group":"in","id":"C18","pair":"Q18","source":"Being fluent and certified is sufficient for being hireable."}
+{"gold":{"if":["electable"],"subject":"soraya","then":["famous","not partisan"]},"group":"in","id":"C19","pair":"Q08","source":"Soraya is electable only if she is famous but not partisan."}
+{"gold":{"if":["bookable"],"subject":"bruno","then":["rested","sober"]},"group":"in","id":"C20","pair":"Q21","source":"Bruno is bookable only if he is rested and sober."}
+{"gold":{"if":["fluent"],"subject":"*","then":["certified","hireable"]},"group":"in","id":"C21","pair":"Q18","source":"Being fluent is sufficient for being certified and hireable."}
+{"gold":{"if":["sailor","rested"],"subject":"*","then":["cheerful"]},"group":"out","id":"C22","pair":"Q23","source":"Among sailors, everyone rested is cheerful."}
+{"gold":{"if":["vaccinated"],"subject":"*","then":["not infectious"]},"group":"out","id":"C23","pair":"Q15","source":"In the event that someone is vaccinated, they are not infectious."}
+{"gold":{"if":["tenured"],"subject":"*","then":["published"]},"group":"out","id":"C24","pair":"Q13","source":"Nobody is tenured without being published."}
+{"gold":{"if":["perishable"],"subject":"*","then":["not exportable"]},"group":"in","id":"C25","pair":"Q10","source":"As long as something is perishable, it is not exportable."}
+{"gold":{"if":["patient"],"subject":"*","then":["sculptor"]},"group":"out","id":"C26","pair":"Q19","source":"It takes being a sculptor to be patient."}
+{"gold":{"if":["seated"],"subject":"*","then":["accredited","delegate"]},"group":"out","id":"C27","pair":"Q20","source":"The only ones seated are accredited delegates."}
+{"gold":{"if":["present"],"subject":"petra","then":["guilty"]},"group":"out","id":"C28","pair":"Q11","source":"That Petra is guilty follows from her being present."}
+{"gold":{"if":["victorious"],"subject":"nadia","then":["jubilant","generous"]},"group":"out","id":"C29","pair":"Q04","source":"All it takes for Nadia to be jubilant and generous is being victorious."}
+{"gold":{"if":["mercenary"],"subject":"*","then":["loyal"]},"group":"out","id":"C30","pair":"Q17","source":"There is no such thing as a mercenary who is not loyal."}
+{"gold":{"if":["published"],"subject":"*","then":["tenured"]},"group":"out","id":"C31","pair":"Q13","source":"Nobody is published without being tenured."}
+{"gold":{"if":["contagious"],"subject":"*","then":["feverish"]},"group":"in","id":"C32","pair":"Q12","source":"Anybody is contagious only when they are feverish."}
+{"gold":{"if":["flammable"],"subject":"*","then":["restricted"]},"group":"in","id":"C33","pair":"Q05","source":"Being flammable implies being restricted."}
+{"gold":{"if":["excluded"],"subject":"yusuf","then":["not repentant"]},"group":"in","id":"C34","pair":"Q01","source":"If Yusuf is excluded, he is not repentant."}
+{"gold":{"if":["hungry","restless"],"subject":"tobias","then":["irritable"]},"group":"in","id":"C35","pair":"Q02","source":"Whenever Tobias is hungry and restless, he is irritable."}
+{"gold":{"if":["finalist"],"subject":"*","then":["registered","unpaid"]},"group":"in","id":"C36","pair":"Q06","source":"To be a finalist, one must be registered but unpaid."}
+{"gold":{"if":["notary"],"subject":"*","then":["literate","sworn"]},"group":"in","id":"C37","pair":"Q09","source":"Being a notary requires being literate and sworn."}
+{"gold":{"if":["qualified"],"subject":"oskar","then":["unbeatable"]},"group":"out","id":"C38","pair":"Q07","source":"If qualified, Oskar is unbeatable."}
+{"gold":{"if":["not superstitious"],"subject":"*","then":["not juror"]},"group":"out","id":"C39","pair":"Q03","source":"Not being superstitious rules out being a juror."}
+{"gold":{"if":["generous","victorious"],"subject":"nadia","then":["jubilant"]},"group":"out","id":"C40","pair":"Q04","source":"All it takes for Nadia to be jubilant is being generous and victorious."}
+{"gold":{"if":["guilty"],"subject":"petra","then":["present"]},"group":"out","id":"C41","pair":"Q11","source":"That Petra is present follows from her being guilty."}
+{"gold":{"if":["finalist","registered"],"subject":"*","then":["unpaid"]},"group":"in","id":"C42","pair":"Q06","source":"To be a finalist and registered, one must be unpaid."}
+{"gold":{"if":["exempt"],"subject":"*","then":["not married"]},"group":"in","id":"C43","pair":"Q24","source":"Not being married is required for being exempt."}
+{"gold":{"if":["not vaccinated"],"subject":"*","then":["infectious"]},"group":"out","id":"C44","pair":"Q15","source":"In the event that someone is not vaccinated, they are infectious."}
+{"gold":{"if":["not perishable"],"subject":"*","then":["exportable"]},"group":"in","id":"C45","pair":"Q10","source":"As long as something is not perishable, it is exportable."}
+{"gold":{"if":["accurate"],"subject":"*","then":["translator"]},"group":"out","id":"C46","pair":"Q14","source":"One has to be a translator in order to be accurate."}
+{"gold":{"if":["discreet"],"subject":"*","then":["dismissed"]},"group":"out","id":"C47","pair":"Q16","source":"Whoever manages to be discreet is dismissed."}
+{"gold":{"if":["delegate","seated"],"subject":"*","then":["accredited"]},"group":"out","id":"C48","pair":"Q20","source":"The only delegates who are seated are accredited ones."}

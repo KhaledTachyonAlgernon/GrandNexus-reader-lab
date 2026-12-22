@@ -1,0 +1,80 @@
+{"gold":{"if":["farmer","resourceful","independent"],"subject":"*","then":["productive"]},"id":"c6c2e4e92f","pair":"6f2e63213f2b0b","source":"Any farmer who is resourceful and independent is productive."}
+{"gold":{"if":["anxious","dancer"],"subject":"*","then":["not nervous"]},"id":"a33624b001","pair":"14b0fbc7f20d08","source":"No anxious dancer is nervous."}
+{"gold":{"if":["invited"],"subject":"*","then":["musician","talented","disciplined"]},"id":"56b0b583a4","pair":"2c1b7626062878","source":"Only musicians who are talented and disciplined are invited."}
+{"gold":{"if":["successful"],"subject":"*","then":["diligent","thorough"]},"id":"ceeb3c1261","pair":"0bbdeaa581f6c5","source":"Being diligent and thorough is required to be successful."}
+{"gold":{"if":["bold","reckless"],"subject":"*","then":["not heroic"]},"id":"15626c9f41","pair":"ffdc0fee7a8758","source":"Anyone who is bold and reckless is not heroic."}
+{"gold":{"if":["efficient","organized"],"subject":"tara","then":["focused"]},"id":"a5496b2d8e","pair":"f96a5fb7e182e5","source":"Tara is efficient and organized only if she is focused."}
+{"gold":{"if":["imaginative"],"subject":"*","then":["poet"]},"id":"c31839130a","pair":"97595adc45dcab","source":"Being a poet is necessary for being imaginative."}
+{"gold":{"if":["editor","strict","fair"],"subject":"*","then":["respected"]},"id":"4a2ac00f64","pair":"d6f2d562b52c49","source":"Every editor who is strict and fair is respected."}
+{"gold":{"if":["mason","certified"],"subject":"*","then":["skilled"]},"id":"962c6606a6","pair":"d564caec0d7d1b","source":"A mason is skilled if the mason is certified."}
+{"gold":{"if":["trusted"],"subject":"*","then":["honest","baker"]},"id":"6ee72e210a","pair":"311c8cf3dea244","source":"Only honest bakers are trusted."}
+{"gold":{"if":["thirsty"],"subject":"yara","then":["not hungry"]},"id":"77874ef7cf","pair":"630451c703fc8c","source":"If Yara is thirsty, then Yara is not hungry."}
+{"gold":{"if":["strong","agile"],"subject":"omar","then":["fast","competitive"]},"id":"dd29791d0c","pair":"07a0d3a7e91f57","source":"If Omar is strong and agile, he is fast and competitive."}
+{"gold":{"if":["competitive"],"subject":"*","then":["cyclist","fit"]},"id":"8cc72eed55","pair":"c0294b2900f535","source":"Only cyclists who are fit are competitive."}
+{"gold":{"if":["voter","registered"],"subject":"*","then":["not barred"]},"id":"0433eaca57","pair":"81e93863f0fbd9","source":"A voter who is registered is not barred."}
+{"gold":{"if":["happy"],"subject":"luis","then":["patient","generous"]},"id":"d4cf281705","pair":"f32b8ee2741b2a","source":"Luis is patient and generous if he is happy."}
+{"gold":{"if":["young","healthy"],"subject":"*","then":["energetic"]},"id":"d3d3ceb08c","pair":"8cfbfe24eab517","source":"If someone is young and healthy, that person is energetic."}
+{"gold":{"if":["elected"],"subject":"dina","then":["popular"]},"id":"56aa3e3404","pair":"adf5a41f351077","source":"To be elected, Dina must be popular."}
+{"gold":{"if":["painter","famous"],"subject":"*","then":["not modest"]},"id":"36018c5a4a","pair":"09165696fe2dd6","source":"Every painter who is famous is not modest."}
+{"gold":{"if":["patient"],"subject":"renzo","then":["kind","generous"]},"id":"724be32146","pair":"5ab6e951cdfffc","source":"If Renzo is patient, then he is kind and generous."}
+{"gold":{"if":["local"],"subject":"ravi","then":["exempt"]},"id":"00d8726329","pair":"6a4294c9a48e64","source":"Ravi is exempt provided he is local."}
+{"gold":{"if":["admitted"],"subject":"nora","then":["invited"]},"id":"2c1af00fd2","pair":"292df0aaaf407a","source":"Only if Nora is invited is Nora admitted."}
+{"gold":{"if":["not respectful"],"subject":"marta","then":["welcome"]},"id":"7c710ccbaf","pair":"7f45e182ef3cbc","source":"Provided that Marta is not respectful, she is welcome."}
+{"gold":{"if":["respectful"],"subject":"marta","then":["welcome"]},"id":"331a9f1153","pair":"7f45e182ef3cbc","source":"Provided that Marta is respectful, she is welcome."}
+{"gold":{"if":["patient","generous"],"subject":"luis","then":["happy"]},"id":"dd2b5ced97","pair":"f32b8ee2741b2a","source":"Luis is patient and generous only if he is happy."}
+{"gold":{"if":["helpful","friendly"],"subject":"*","then":["sincere","polite"]},"id":"5906a4cc3b","pair":"41a347a0b885d5","source":"Anyone who is helpful and friendly is sincere and polite."}
+{"gold":{"if":["popular"],"subject":"dina","then":["elected"]},"id":"1d614528b8","pair":"adf5a41f351077","source":"To be popular, Dina must be elected."}
+{"gold":{"if":["musician","talented","disciplined"],"subject":"*","then":["invited"]},"id":"e07e2efa61","pair":"2c1b7626062878","source":"All musicians who are talented and disciplined are invited."}
+{"gold":{"if":["prudent","prosperous"],"subject":"*","then":["merchant"]},"id":"878a86aa49","pair":"5346f1dd9c5347","source":"Only merchants are both prudent and prosperous."}
+{"gold":{"if":["swimmer","fast"],"subject":"*","then":["competitive"]},"id":"38b574b7c9","pair":"fdc67cb007c2fc","source":"For a swimmer, being fast is sufficient to be competitive."}
+{"gold":{"if":["courteous"],"subject":"milo","then":["popular","admired"]},"id":"c37a518529","pair":"966101eb5c104f","source":"As long as Milo is courteous, he is popular and admired."}
+{"gold":{"if":["editor","strict"],"subject":"*","then":["fair","respected"]},"id":"39733a0077","pair":"d6f2d562b52c49","source":"Every editor who is strict is fair and respected."}
+{"gold":{"if":["rested","content"],"subject":"zoya","then":["optimistic"]},"id":"0c43baeed0","pair":"b4de47bc659552","source":"Zoya is optimistic if Zoya is rested and content."}
+{"gold":{"if":["bold","not reckless"],"subject":"*","then":["heroic"]},"id":"db62556491","pair":"ffdc0fee7a8758","source":"Anyone who is bold but not reckless is heroic."}
+{"gold":{"if":["selected"],"subject":"sana","then":["fluent"]},"id":"3b218a35bd","pair":"690d91f6edc5c5","source":"For Sana, being fluent is a necessary condition for being selected."}
+{"gold":{"if":["promoted"],"subject":"bruno","then":["diligent","punctual"]},"id":"3c6e4b8bce","pair":"fff64161c98b6e","source":"Bruno is promoted only if he is diligent and punctual."}
+{"gold":{"if":["artist","wealthy"],"subject":"*","then":["not lonely"]},"id":"61df08ecbd","pair":"53a59a01d11d29","source":"No artist who is wealthy is lonely."}
+{"gold":{"if":["insured"],"subject":"ines","then":["employed"]},"id":"af300e779d","pair":"77e2c9316088e6","source":"Ines is insured only if Ines is employed."}
+{"gold":{"if":["curious","scholar"],"subject":"*","then":["timid"]},"id":"5a606f0410","pair":"2885d54bc3b29c","source":"Every curious scholar is timid."}
+{"gold":{"if":["poet"],"subject":"*","then":["imaginative"]},"id":"b6fe4f6916","pair":"97595adc45dcab","source":"Being a poet is sufficient for being imaginative."}
+{"gold":{"if":["fluent"],"subject":"sana","then":["selected"]},"id":"e921967754","pair":"690d91f6edc5c5","source":"For Sana, being fluent is a sufficient condition for being selected."}
+{"gold":{"if":["voter","not registered"],"subject":"*","then":["not barred"]},"id":"a49e3e01b9","pair":"81e93863f0fbd9","source":"A voter who is not registered is not barred."}
+{"gold":{"if":["alone","not afraid"],"subject":"otis","then":["silent"]},"id":"33f19448ff","pair":"24b102a93f874f","source":"When Otis is alone and not afraid, he is silent."}
+{"gold":{"if":["not absent"],"subject":"ivo","then":["entitled"]},"id":"b0aafd6070","pair":"d458dcb06677d3","source":"Ivo is entitled if he is not absent."}
+{"gold":{"if":["honest","baker"],"subject":"*","then":["trusted"]},"id":"363a7f464d","pair":"311c8cf3dea244","source":"All honest bakers are trusted."}
+{"gold":{"if":["not skilled","distracted"],"subject":"thea","then":["qualified"]},"id":"1287f257be","pair":"f6d0daa1b771d4","source":"Thea is qualified whenever she is not skilled and she is distracted."}
+{"gold":{"if":["entitled"],"subject":"ivo","then":["not absent"]},"id":"4d48d2a9ed","pair":"d458dcb06677d3","source":"Ivo is entitled only if he is not absent."}
+{"gold":{"if":["sailor"],"subject":"*","then":["loyal","brave"]},"id":"ccfa157b1d","pair":"95b9b4de34a069","source":"Every sailor is loyal and brave."}
+{"gold":{"if":["prosperous"],"subject":"*","then":["prudent","merchant"]},"id":"c6fda32bd4","pair":"5346f1dd9c5347","source":"Only prudent merchants are prosperous."}
+{"gold":{"if":["cyclist","fit"],"subject":"*","then":["competitive"]},"id":"1540f44d81","pair":"c0294b2900f535","source":"Every cyclist who is fit is competitive."}
+{"gold":{"if":["successful"],"subject":"lina","then":["persistent"]},"id":"01ad046838","pair":"d540be7cf192e7","source":"Lina is successful only if she is persistent."}
+{"gold":{"if":["artist","not wealthy"],"subject":"*","then":["not lonely"]},"id":"756995cd0a","pair":"53a59a01d11d29","source":"No artist who is not wealthy is lonely."}
+{"gold":{"if":["diligent","punctual"],"subject":"bruno","then":["promoted"]},"id":"38256a2ff5","pair":"fff64161c98b6e","source":"Bruno is promoted if he is diligent and punctual."}
+{"gold":{"if":["hired"],"subject":"felix","then":["experienced"]},"id":"7288e3b77e","pair":"2d8fef658bed70","source":"For Felix to be hired, it is necessary that he is experienced."}
+{"gold":{"if":["curious","scholar"],"subject":"*","then":["not timid"]},"id":"4ee79c48c2","pair":"2885d54bc3b29c","source":"No curious scholar is timid."}
+{"gold":{"if":["patient","kind"],"subject":"renzo","then":["generous"]},"id":"cccdce32d3","pair":"5ab6e951cdfffc","source":"If Renzo is patient and kind, then he is generous."}
+{"gold":{"if":["not thirsty"],"subject":"yara","then":["hungry"]},"id":"1e5576f84f","pair":"630451c703fc8c","source":"If Yara is not thirsty, then Yara is hungry."}
+{"gold":{"if":["painter","not famous"],"subject":"*","then":["modest"]},"id":"189cb30bb8","pair":"09165696fe2dd6","source":"Every painter who is not famous is modest."}
+{"gold":{"if":["successful"],"subject":"lina","then":["not persistent"]},"id":"8220984de7","pair":"d540be7cf192e7","source":"Lina is successful only if she is not persistent."}
+{"gold":{"if":["anxious","dancer"],"subject":"*","then":["nervous"]},"id":"268aa28422","pair":"14b0fbc7f20d08","source":"All anxious dancers are nervous."}
+{"gold":{"if":["diligent","thorough"],"subject":"*","then":["successful"]},"id":"0f96205d06","pair":"0bbdeaa581f6c5","source":"Being diligent and thorough is enough to be successful."}
+{"gold":{"if":["farmer","resourceful"],"subject":"*","then":["independent","productive"]},"id":"9f8caba07f","pair":"6f2e63213f2b0b","source":"Any farmer who is resourceful is independent and productive."}
+{"gold":{"if":["efficient"],"subject":"tara","then":["organized","focused"]},"id":"d010db1918","pair":"f96a5fb7e182e5","source":"Tara is efficient only if she is organized and focused."}
+{"gold":{"if":["courteous","popular"],"subject":"milo","then":["admired"]},"id":"05b1356573","pair":"966101eb5c104f","source":"As long as Milo is courteous and popular, he is admired."}
+{"gold":{"if":["skilled","not distracted"],"subject":"thea","then":["qualified"]},"id":"081ad9b2b5","pair":"f6d0daa1b771d4","source":"Thea is qualified whenever she is skilled and she is not distracted."}
+{"gold":{"if":["swimmer","competitive"],"subject":"*","then":["fast"]},"id":"52a5211ef3","pair":"fdc67cb007c2fc","source":"For a swimmer, being fast is necessary to be competitive."}
+{"gold":{"if":["strong","agile","fast"],"subject":"omar","then":["competitive"]},"id":"11bb9f6e72","pair":"07a0d3a7e91f57","source":"If Omar is strong, agile and fast, he is competitive."}
+{"gold":{"if":["loyal","sailor"],"subject":"*","then":["brave"]},"id":"c65340630c","pair":"95b9b4de34a069","source":"Every loyal sailor is brave."}
+{"gold":{"if":["tired"],"subject":"hugo","then":["not cheerful"]},"id":"60373f1067","pair":"11886076971385","source":"Hugo is not cheerful whenever he is tired."}
+{"gold":{"if":["mason","skilled"],"subject":"*","then":["certified"]},"id":"a4d04a0293","pair":"d564caec0d7d1b","source":"A mason is skilled only if the mason is certified."}
+{"gold":{"if":["alone","afraid"],"subject":"otis","then":["silent"]},"id":"0aaec0dbdf","pair":"24b102a93f874f","source":"When Otis is alone and afraid, he is silent."}
+{"gold":{"if":["experienced"],"subject":"felix","then":["hired"]},"id":"4e05f7f06e","pair":"2d8fef658bed70","source":"For Felix to be hired, it is enough that he is experienced."}
+{"gold":{"if":["patient","precise"],"subject":"*","then":["reliable"]},"id":"674a338a25","pair":"5a454ba84ac6d2","source":"Anyone who is patient and precise is reliable."}
+{"gold":{"if":["rested"],"subject":"zoya","then":["optimistic","content"]},"id":"d3dcf2f089","pair":"b4de47bc659552","source":"Zoya is optimistic and content if Zoya is rested."}
+{"gold":{"if":["helpful"],"subject":"*","then":["friendly","sincere","polite"]},"id":"1bafeb7240","pair":"41a347a0b885d5","source":"Anyone who is helpful is friendly, sincere and polite."}
+{"gold":{"if":["young"],"subject":"*","then":["healthy","energetic"]},"id":"707cc3ccf7","pair":"8cfbfe24eab517","source":"If someone is young, that person is healthy and energetic."}
+{"gold":{"if":["invited"],"subject":"nora","then":["admitted"]},"id":"f651db3e40","pair":"292df0aaaf407a","source":"If Nora is invited, Nora is admitted."}
+{"gold":{"if":["reliable"],"subject":"*","then":["patient","precise"]},"id":"e464a092a0","pair":"5a454ba84ac6d2","source":"Only those who are patient and precise are reliable."}
+{"gold":{"if":["not tired"],"subject":"hugo","then":["cheerful"]},"id":"ab36712885","pair":"11886076971385","source":"Hugo is cheerful whenever he is not tired."}
+{"gold":{"if":["employed"],"subject":"ines","then":["insured"]},"id":"d0e74d9b01","pair":"77e2c9316088e6","source":"Ines is insured if Ines is employed."}
+{"gold":{"if":["not local"],"subject":"ravi","then":["exempt"]},"id":"adfb2f7625","pair":"6a4294c9a48e64","source":"Ravi is exempt provided he is not local."}

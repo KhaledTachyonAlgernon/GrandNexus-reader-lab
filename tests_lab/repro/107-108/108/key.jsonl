@@ -1,0 +1,48 @@
+{"group":"transfer","family":4,"pair":2,"source":"Among people who are not playful, nobody is reserved.","gold":{"subject":"*","if":["not playful"],"then":["not reserved"]}}
+{"group":"anchor","family":2,"pair":2,"source":"There is no individual who is adventurous and who is not frugal.","gold":{"subject":"*","if":["adventurous"],"then":["frugal"]}}
+{"group":"diagnostic","family":3,"pair":1,"source":"Everyone in the set of people who are determined is compassionate.","gold":{"subject":"*","if":["determined"],"then":["compassionate"]}}
+{"group":"anchor","family":3,"pair":1,"source":"The set of individuals who are precise includes every person who is friendly.","gold":{"subject":"*","if":["friendly"],"then":["precise"]}}
+{"group":"anchor","family":1,"pair":1,"source":"Being punctual is a sufficient condition for being artistic.","gold":{"subject":"*","if":["punctual"],"then":["artistic"]}}
+{"group":"anchor","family":1,"pair":2,"source":"Being calm constitutes a sufficient condition for being bilingual.","gold":{"subject":"*","if":["calm"],"then":["bilingual"]}}
+{"group":"diagnostic","family":1,"pair":2,"source":"Being sociable is indispensable for being honest.","gold":{"subject":"*","if":["honest"],"then":["sociable"]}}
+{"group":"diagnostic","family":4,"pair":2,"source":"Of the people who are not logical, none are fearless.","gold":{"subject":"*","if":["not logical"],"then":["not fearless"]}}
+{"group":"diagnostic","family":3,"pair":2,"source":"The set of people who are discreet is disjoint from the set of people who are practical.","gold":{"subject":"*","if":["discreet"],"then":["not practical"]}}
+{"group":"diagnostic","family":4,"pair":2,"source":"Of the people who are not logical, all are fearless.","gold":{"subject":"*","if":["not logical"],"then":["fearless"]}}
+{"group":"diagnostic","family":4,"pair":1,"source":"Among those who are adaptable, nobody is courteous.","gold":{"subject":"*","if":["adaptable"],"then":["not courteous"]}}
+{"group":"anchor","family":3,"pair":1,"source":"The set of individuals who are precise excludes every person who is friendly.","gold":{"subject":"*","if":["friendly"],"then":["not precise"]}}
+{"group":"transfer","family":1,"pair":2,"source":"For any person, being reliable constitutes a necessary condition for being cheerful.","gold":{"subject":"*","if":["cheerful"],"then":["reliable"]}}
+{"group":"anchor","family":3,"pair":2,"source":"The set of people who are modest excludes every person who is inventive.","gold":{"subject":"*","if":["inventive"],"then":["not modest"]}}
+{"group":"transfer","family":2,"pair":2,"source":"There is no person who is confident and who is not helpful.","gold":{"subject":"*","if":["confident"],"then":["helpful"]}}
+{"group":"transfer","family":3,"pair":2,"source":"The set of people who are bold includes everyone who is tidy.","gold":{"subject":"*","if":["tidy"],"then":["bold"]}}
+{"group":"transfer","family":2,"pair":1,"source":"There is no person who is observant and who is kind.","gold":{"subject":"*","if":["observant"],"then":["not kind"]}}
+{"group":"diagnostic","family":1,"pair":1,"source":"Being patient is a necessary consequence of being athletic.","gold":{"subject":"*","if":["athletic"],"then":["patient"]}}
+{"group":"diagnostic","family":3,"pair":1,"source":"Nobody in the set of people who are determined is compassionate.","gold":{"subject":"*","if":["determined"],"then":["not compassionate"]}}
+{"group":"diagnostic","family":4,"pair":1,"source":"Among those who are adaptable, everyone is courteous.","gold":{"subject":"*","if":["adaptable"],"then":["courteous"]}}
+{"group":"diagnostic","family":2,"pair":1,"source":"There is no person who is sensible while also being careful.","gold":{"subject":"*","if":["sensible"],"then":["not careful"]}}
+{"group":"diagnostic","family":3,"pair":2,"source":"The set of people who are discreet is contained in the set of people who are practical.","gold":{"subject":"*","if":["discreet"],"then":["practical"]}}
+{"group":"anchor","family":1,"pair":2,"source":"Being calm constitutes a necessary condition for being bilingual.","gold":{"subject":"*","if":["bilingual"],"then":["calm"]}}
+{"group":"anchor","family":4,"pair":2,"source":"Among those who are not organized, no individual is daring.","gold":{"subject":"*","if":["not organized"],"then":["not daring"]}}
+{"group":"anchor","family":1,"pair":1,"source":"Being punctual is a necessary condition for being artistic.","gold":{"subject":"*","if":["artistic"],"then":["punctual"]}}
+{"group":"diagnostic","family":1,"pair":2,"source":"Being sociable is enough to guarantee being honest.","gold":{"subject":"*","if":["sociable"],"then":["honest"]}}
+{"group":"transfer","family":1,"pair":2,"source":"For any person, being reliable constitutes a sufficient condition for being cheerful.","gold":{"subject":"*","if":["reliable"],"then":["cheerful"]}}
+{"group":"transfer","family":3,"pair":1,"source":"The set of people who are thoughtful excludes everyone who is alert.","gold":{"subject":"*","if":["alert"],"then":["not thoughtful"]}}
+{"group":"anchor","family":2,"pair":1,"source":"There is no individual who is flexible and is not talkative.","gold":{"subject":"*","if":["flexible"],"then":["talkative"]}}
+{"group":"diagnostic","family":2,"pair":2,"source":"Not a single person is both optimistic and sincere.","gold":{"subject":"*","if":["optimistic"],"then":["not sincere"]}}
+{"group":"anchor","family":2,"pair":2,"source":"There is no individual who is adventurous and who is frugal.","gold":{"subject":"*","if":["adventurous"],"then":["not frugal"]}}
+{"group":"transfer","family":1,"pair":1,"source":"For any person, being cautious constitutes a necessary condition for being witty.","gold":{"subject":"*","if":["witty"],"then":["cautious"]}}
+{"group":"anchor","family":4,"pair":1,"source":"Among those who are not decisive, everyone is graceful.","gold":{"subject":"*","if":["not decisive"],"then":["graceful"]}}
+{"group":"diagnostic","family":2,"pair":2,"source":"Not a single person is both optimistic and not sincere.","gold":{"subject":"*","if":["optimistic"],"then":["sincere"]}}
+{"group":"transfer","family":3,"pair":2,"source":"The set of people who are bold excludes everyone who is tidy.","gold":{"subject":"*","if":["tidy"],"then":["not bold"]}}
+{"group":"anchor","family":4,"pair":1,"source":"Among those who are not decisive, nobody is graceful.","gold":{"subject":"*","if":["not decisive"],"then":["not graceful"]}}
+{"group":"transfer","family":2,"pair":2,"source":"There is no person who is confident and who is helpful.","gold":{"subject":"*","if":["confident"],"then":["not helpful"]}}
+{"group":"transfer","family":1,"pair":1,"source":"For any person, being cautious constitutes a sufficient condition for being witty.","gold":{"subject":"*","if":["cautious"],"then":["witty"]}}
+{"group":"transfer","family":3,"pair":1,"source":"The set of people who are thoughtful includes everyone who is alert.","gold":{"subject":"*","if":["alert"],"then":["thoughtful"]}}
+{"group":"transfer","family":4,"pair":2,"source":"Among people who are not playful, everyone is reserved.","gold":{"subject":"*","if":["not playful"],"then":["reserved"]}}
+{"group":"diagnostic","family":1,"pair":1,"source":"Being patient is a necessary precondition for being athletic.","gold":{"subject":"*","if":["patient"],"then":["athletic"]}}
+{"group":"anchor","family":4,"pair":2,"source":"Among those who are not organized, every individual is daring.","gold":{"subject":"*","if":["not organized"],"then":["daring"]}}
+{"group":"transfer","family":4,"pair":1,"source":"Among people who are not sensitive, nobody is resilient.","gold":{"subject":"*","if":["not sensitive"],"then":["not resilient"]}}
+{"group":"transfer","family":2,"pair":1,"source":"There is no person who is observant and who is not kind.","gold":{"subject":"*","if":["observant"],"then":["kind"]}}
+{"group":"diagnostic","family":2,"pair":1,"source":"There is no person who is sensible without being careful.","gold":{"subject":"*","if":["sensible"],"then":["careful"]}}
+{"group":"anchor","family":3,"pair":2,"source":"The set of people who are modest includes every person who is inventive.","gold":{"subject":"*","if":["inventive"],"then":["modest"]}}
+{"group":"transfer","family":4,"pair":1,"source":"Among people who are not sensitive, everyone is resilient.","gold":{"subject":"*","if":["not sensitive"],"then":["resilient"]}}
+{"group":"anchor","family":2,"pair":1,"source":"There is no individual who is flexible and is talkative.","gold":{"subject":"*","if":["flexible"],"then":["not talkative"]}}
