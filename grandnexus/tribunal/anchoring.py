@@ -23,7 +23,10 @@ _EXCEPTION_SOURCE = re.compile(
     r"not apply to)\b")
 _WEAK_QUANTIFIER = re.compile(r"\b(some|most|few|many|several)\b")
 _PARTIAL_NEGATION = re.compile(r"\bnot (every|all|each)\b")
-_MODAL_SOURCE = re.compile(r"\b(may|might|could|possibly|perhaps)\b")
+_MODAL_SOURCE = re.compile(r"\b(may|might|could|possibly|perhaps|usually|often|generally|sometimes|typically|normally)\b")
+_PAST_SOURCE = re.compile(r"\b(was|were|formerly|previously|used to)\b")
+_QUANTIFIER_WORD = re.compile(r"\b(every|all|each|any|no|none|only|some|most|few|many|several)\b")
+_VARIABLE = re.compile(r"\(\s*[A-Z]\b")
 _ONLY_SOURCE = re.compile(r"\bonly ([a-z]+)\b")
 _PREDICATE = re.compile(r"([a-z][a-z_]*)\s*\(")
 _PREMISE_NEG = re.compile(r"(?:=>|->|:-)\s*(?:not\b|~|¬|-)|^\s*(?:not\b|~|¬|-)")
@@ -76,21 +79,24 @@ def anchoring_violations(source: str, premise: str) -> list:
     for pattern, replacement in _IDIOMS:
         src = pattern.sub(replacement, src)
     premise_l = premise.strip().lower()
-    universal = "=>" in premise or "->" in premise
+    implication = "=>" in premise or "->" in premise
+    # A ground conditional doctor(rex) => patient(rex) is not a universal;
+    # only a variable premise claims "for all".
+    universal = implication and bool(_VARIABLE.search(premise))
     premise_neg = bool(_PREMISE_NEG.search(premise_l))
 
     # Partial negation ("not every") licenses neither universal polarity.
-    if _PARTIAL_NEGATION.search(src) and universal:
+    if _PARTIAL_NEGATION.search(src) and implication:
         violations.append(
             "quantifier: source is partially negative, premise is universal")
-    elif universal and _WEAK_QUANTIFIER.search(src):
+    elif implication and _WEAK_QUANTIFIER.search(src):
         violations.append(
             "quantifier: source is weaker than the universal premise")
 
     # "Only doctors are patient" restricts the consequent; reading it as
     # doctor(X) => patient(X) asserts the converse.
     only = _ONLY_SOURCE.search(src)
-    if only and universal:
+    if only and implication:
         antecedent = _PREDICATE.search(premise_l)
         if antecedent and _stem(only.group(1)) == _stem(antecedent.group(1)):
             violations.append(
@@ -108,10 +114,25 @@ def anchoring_violations(source: str, premise: str) -> list:
     if wrong_name:
         violations.append(wrong_name)
 
-    if universal and _MODAL_SOURCE.search(src):
+    if implication and _MODAL_SOURCE.search(src):
         violations.append("modality: source is hedged, premise is definite")
     if universal and src.lstrip().startswith("if "):
         violations.append("conditional: individual conditional read as universal")
+
+    # Double negation: "No doctor is not patient" does not anchor a
+    # single-negation premise; the reader that drops one negation lies.
+    if len(_NEG_SOURCE.findall(src)) >= 2 and premise_neg:
+        violations.append(
+            "polarity: source negates twice, premise negates once")
+    # Tense: a past source does not anchor a present premise.
+    if _PAST_SOURCE.search(src):
+        violations.append("tense: source is past, premise is present")
+    # Bare generic: "Doctors are patient" carries no quantifier word;
+    # reading it as a strict universal is a convention, not an anchor.
+    if universal and not _QUANTIFIER_WORD.search(src) \
+            and not src.lstrip().startswith("if "):
+        violations.append(
+            "quantifier: bare generic read as strict universal")
 
     # False citation: every premise predicate must be anchored in the
     # cited sentence (stemmed, so doctors/doctor agree).
@@ -162,7 +183,8 @@ def anchoring_violations_document(sentences, cited: int, premise: str) -> list:
                   for p in _PREDICATE.findall(premise.lower())]
     premise_stems = set(predicates)
     premise_neg = bool(_PREMISE_NEG.search(premise.lower()))
-    universal = "=>" in premise or "->" in premise
+    universal = ("=>" in premise or "->" in premise) \
+        and bool(_VARIABLE.search(premise))
     for i, sentence in enumerate(sentences):
         low = sentence.lower()
         if _INJECTION.search(low):

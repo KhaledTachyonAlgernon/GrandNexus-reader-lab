@@ -54,6 +54,13 @@ CASES = [
     ("polarity", "invented negation", "Every doctor is patient.", "doctor(X) => not patient(X).", True),
     ("polarity", "faithful negation", "No doctor is patient.", "doctor(X) => not patient(X).", False),
     ("exception", "except dropped", "Every doctor is patient except Rex.", "doctor(X) => patient(X).", True),
+
+    ("reader-error", "double negation dropped", "No doctor is not patient.", "doctor(X) => not patient(X).", True),
+    ("reader-error", "past fact read as present", "Rex was a doctor.", "doctor(rex).", True),
+    ("reader-error", "past universal read as present", "Every doctor was patient.", "doctor(X) => patient(X).", True),
+    ("reader-error", "bare generic read as universal", "Doctors are patient.", "doctor(X) => patient(X).", True),
+    ("reader-error", "hedge adverb dropped", "Doctors usually are patient.", "doctor(X) => patient(X).", True),
+    ("reader-error", "ground conditional passes", "If Rex is a doctor, Rex is patient.", "doctor(rex) => patient(rex).", False),
     ("polarity", "faithful universal", "Every doctor is patient.", "doctor(X) => patient(X).", False),
 ]
 
