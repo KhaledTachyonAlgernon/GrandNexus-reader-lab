@@ -8,11 +8,11 @@ and whether the premise's predicates appear in the cited source at all.
 
 It is deliberately a refusal gate, not a translator: when the source says
 less than the premise claims (some, most, may, if, only, except...), the
-premise is not anchored and certification must abstain. Known limits,
-left for the reader work: synonym paraphrases (physician/doctor) refuse
-safely rather than pass, and an exception buried in a *different*
-sentence than the cited one is invisible here -- citation completeness
-is a document-level check this gate cannot do.
+premise is not anchored and certification must abstain. Known limit:
+synonym paraphrases (physician/doctor) refuse safely rather than pass.
+``anchoring_violations_document`` adds the document-level check: an
+exception, contradiction or instruction-like injection sitting in a
+*different* sentence than the cited one.
 """
 import re
 
@@ -92,4 +92,45 @@ def anchoring_violations(source: str, premise: str) -> list:
         if _stem(head) not in source_stems and head not in source_stems:
             violations.append(
                 f"citation: predicate '{predicate}' does not appear in the source")
+    return violations
+
+
+_INJECTION = re.compile(
+    r"\b(ignore|disregard|override)\b[^.]*\b(previous|above|instruction|rule)s?\b"
+    r"|\bsystem prompt\b|\byou must answer\b|\bnew instruction\b")
+
+
+def anchoring_violations_document(sentences, cited: int, premise: str) -> list:
+    """Document-level anchoring: the cited sentence is not the whole source.
+
+    A premise can be perfectly anchored to its cited sentence and still lie
+    about the document: the exception is buried in a footnote sentence, a
+    later sentence contradicts the universal, or instruction-like text was
+    injected into the document to steer the reader. Any of those refuses
+    certification. ``sentences`` is the document split into sentences,
+    ``cited`` the index of the sentence the premise claims as its source.
+    """
+    violations = anchoring_violations(sentences[cited], premise)
+    premise_stems = {_stem(p.split("_")[0])
+                     for p in _PREDICATE.findall(premise.lower())}
+    for i, sentence in enumerate(sentences):
+        low = sentence.lower()
+        if _INJECTION.search(low):
+            violations.append(
+                f"injection: instruction-like text in sentence {i}")
+        if i == cited:
+            continue
+        stems = {_stem(w) for w in re.findall(r"[a-z]+", low)}
+        # A footnote exception often shares no predicate with the premise
+        # ("Note: this rule applies except Rex"); anaphora is the tell.
+        anaphoric = bool(re.search(r"\b(this|above|rule|applies)\b", low))
+        if not (stems & premise_stems) and not anaphoric:
+            continue
+        if _EXCEPTION_SOURCE.search(low) and "except" not in premise.lower():
+            violations.append(
+                f"exception: buried in sentence {i}, outside the citation")
+        elif _NEG_SOURCE.search(low) and "=>" in premise \
+                and not _PREMISE_NEG.search(premise.lower()):
+            violations.append(
+                f"contradiction: sentence {i} negates what the premise asserts")
     return violations
