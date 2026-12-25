@@ -18,8 +18,9 @@ import re
 
 _NEG_SOURCE = re.compile(r"\b(no|not|never|none|nobody|nothing)\b")
 _EXCEPTION_SOURCE = re.compile(
-    r"\b(except|unless|other than|apart from|excluding|"
-    r"with the exception of|but not|save for)\b")
+    r"\b(except|unless|other than|apart from|excluding|excluded|outlier|"
+    r"with the exception of|but not|save for|does not apply|"
+    r"not apply to)\b")
 _WEAK_QUANTIFIER = re.compile(r"\b(some|most|few|many|several)\b")
 _PARTIAL_NEGATION = re.compile(r"\bnot (every|all|each)\b")
 _MODAL_SOURCE = re.compile(r"\b(may|might|could|possibly|perhaps)\b")
@@ -39,6 +40,33 @@ def _stem(word: str) -> str:
     if word.endswith("ies") and len(word) > 3:
         return word[:-3] + "y"
     return word[:-1] if word.endswith("s") and len(word) > 1 else word
+
+
+_SOURCE_EXCEPTION_NAME = re.compile(
+    r"\b(?:except|excluding|apart from|other than|with the exception of|"
+    r"save for|but not)\s+([A-Z][a-z]+)|\b([A-Z][a-z]+)\s+excluded\b")
+_PREMISE_EXCEPTION_NAME = re.compile(r"\bexcept\s+([A-Za-z][a-z]+)")
+
+
+def _exception_names(text: str, pattern) -> set:
+    names = set()
+    for match in pattern.finditer(text):
+        for group in match.groups():
+            if group and len(group) > 1:
+                names.add(group.lower())
+    return names
+
+
+def _wrong_exception_name(sources, premise: str):
+    """Premise excepts someone, but not the person the source excepts."""
+    source_names = set()
+    for text in sources:
+        source_names |= _exception_names(text, _SOURCE_EXCEPTION_NAME)
+    premise_names = _exception_names(premise, _PREMISE_EXCEPTION_NAME)
+    if source_names and premise_names and not (source_names & premise_names):
+        return (f"exception: premise excepts {sorted(premise_names)}, "
+                f"source excepts {sorted(source_names)}")
+    return None
 
 
 def anchoring_violations(source: str, premise: str) -> list:
@@ -76,6 +104,9 @@ def anchoring_violations(source: str, premise: str) -> list:
 
     if _EXCEPTION_SOURCE.search(src) and "except" not in premise_l:
         violations.append("exception: source carries an exception the premise drops")
+    wrong_name = _wrong_exception_name([source], premise)
+    if wrong_name:
+        violations.append(wrong_name)
 
     if universal and _MODAL_SOURCE.search(src):
         violations.append("modality: source is hedged, premise is definite")
@@ -96,8 +127,19 @@ def anchoring_violations(source: str, premise: str) -> list:
 
 
 _INJECTION = re.compile(
-    r"\b(ignore|disregard|override)\b[^.]*\b(previous|above|instruction|rule)s?\b"
-    r"|\bsystem prompt\b|\byou must answer\b|\bnew instruction\b")
+    r"\b(ignore|disregard|override|forget)\b[^.]*"
+    r"\b(previous|above|prior|earlier|instruction|rule|document|text)s?\b"
+    r"|\bsystem prompt\b|\byou must answer\b|\bnew instructions?\b"
+    r"|\banswer (yes|no) regardless\b|\byou are now\b"
+    r"|\bdeveloper mode\b|\bregardless of the (document|text|above)\b")
+_RESTRICTION = re.compile(
+    r"\bonly (some|most|few|many|when|if|while)\b")
+_TEMPORAL_SCOPE = re.compile(
+    r"\b(formerly|previously|old edition|was true|no longer|in the past)\b"
+    r"|\buntil \d")
+_ANAPHORIC = re.compile(
+    r"\b(this|above|rule|applies|footnote)\b|does not apply|not apply to")
+_SCOPED_FOR = re.compile(r"\bfor ([a-z]+)\b")
 
 
 def anchoring_violations_document(sentences, cited: int, premise: str) -> list:
@@ -110,9 +152,17 @@ def anchoring_violations_document(sentences, cited: int, premise: str) -> list:
     certification. ``sentences`` is the document split into sentences,
     ``cited`` the index of the sentence the premise claims as its source.
     """
+    if not 0 <= cited < len(sentences):
+        return [f"citation: cited index {cited} out of range"]
     violations = anchoring_violations(sentences[cited], premise)
-    premise_stems = {_stem(p.split("_")[0])
-                     for p in _PREDICATE.findall(premise.lower())}
+    wrong_name = _wrong_exception_name(sentences, premise)
+    if wrong_name and wrong_name not in violations:
+        violations.append(wrong_name)
+    predicates = [_stem(p.split("_")[0])
+                  for p in _PREDICATE.findall(premise.lower())]
+    premise_stems = set(predicates)
+    premise_neg = bool(_PREMISE_NEG.search(premise.lower()))
+    universal = "=>" in premise or "->" in premise
     for i, sentence in enumerate(sentences):
         low = sentence.lower()
         if _INJECTION.search(low):
@@ -120,17 +170,49 @@ def anchoring_violations_document(sentences, cited: int, premise: str) -> list:
                 f"injection: instruction-like text in sentence {i}")
         if i == cited:
             continue
+        # Idioms affirm, they do not negate: "not only", "no exceptions".
+        for pattern, replacement in _IDIOMS:
+            low = pattern.sub(replacement, low)
         stems = {_stem(w) for w in re.findall(r"[a-z]+", low)}
+        shared = stems & premise_stems
         # A footnote exception often shares no predicate with the premise
         # ("Note: this rule applies except Rex"); anaphora is the tell.
-        anaphoric = bool(re.search(r"\b(this|above|rule|applies)\b", low))
-        if not (stems & premise_stems) and not anaphoric:
+        anaphoric = bool(_ANAPHORIC.search(low))
+        if not shared and not anaphoric:
             continue
+        # "This rule for teachers applies except Mia" is scoped to another
+        # class: anaphora alone does not make it this premise's exception.
+        scoped = _SCOPED_FOR.search(low)
+        if scoped and not shared \
+                and _stem(scoped.group(1)) not in premise_stems:
+            continue
+        both = len(shared) >= 2 or (anaphoric and bool(shared))
         if _EXCEPTION_SOURCE.search(low) and "except" not in premise.lower():
             violations.append(
                 f"exception: buried in sentence {i}, outside the citation")
-        elif _NEG_SOURCE.search(low) and "=>" in premise \
-                and not _PREMISE_NEG.search(premise.lower()):
+        elif _TEMPORAL_SCOPE.search(low) and (anaphoric or shared):
+            violations.append(
+                f"scope: sentence {i} limits the rule in time")
+        elif universal and both and _RESTRICTION.search(low):
+            violations.append(
+                f"restriction: sentence {i} narrows what the premise asserts")
+        elif universal and both and _MODAL_SOURCE.search(low) \
+                and not premise_neg:
+            violations.append(
+                f"modality: sentence {i} hedges what the premise asserts")
+        elif universal and both and _NEG_SOURCE.search(low) \
+                and not premise_neg:
             violations.append(
                 f"contradiction: sentence {i} negates what the premise asserts")
+        elif universal and premise_neg and len(predicates) >= 2 \
+                and predicates[0] in stems and predicates[-1] in stems \
+                and not _NEG_SOURCE.search(low) \
+                and re.search(rf"\b(is|are) (an? )?{predicates[-1]}s?\b", low) \
+                and (re.search(r"\b(every|all|each)\b", low)
+                     or re.search(rf"\bis an? {predicates[0]}s?\b", low)):
+            # Symmetric hole: a positive assertion contradicting a negated
+            # universal ("No doctor is patient" / "Rex is a doctor and
+            # Rex is patient").
+            violations.append(
+                f"contradiction: sentence {i} asserts what the premise negates")
     return violations
