@@ -120,6 +120,21 @@ def _wrong_exception_name(sources, premise: str):
     return None
 
 
+def _conditional_universal(src: str, ante: str, cons: str) -> bool:
+    """Exact conditional/definitional universals: the antecedent class is
+    bound by the construction itself, not existential or individual.
+    "If a person is a baker, then that person is gentle" /
+    "Provided that someone is a baker, that person is gentle" /
+    "Being a baker means being gentle" (definitional convention).
+    Hedged variants ("...sometimes", "...might be") do not match and
+    still refuse via the modal check."""
+    a, c = re.escape(ante), re.escape(cons)
+    return bool(re.fullmatch(
+        rf"if a person is an? {a}s?, then that person is {c}s?\.?|"
+        rf"provided that someone is an? {a}s?, that person is {c}s?\.?|"
+        rf"being an? {a}s? means being {c}s?\.?", src.strip()))
+
+
 def anchoring_violations(source: str, premise: str) -> list:
     """Return the list of anchoring disagreements between source and premise."""
     violations = []
@@ -136,6 +151,11 @@ def anchoring_violations(source: str, premise: str) -> list:
     # only a variable premise claims "for all".
     universal = implication and bool(_VARIABLE.search(premise))
     premise_neg = bool(_PREMISE_NEG.search(premise_l))
+    _preds0 = _PREDICATE.findall(premise_l)
+    cond_universal = bool(
+        universal and len(_preds0) >= 2
+        and _conditional_universal(src, _stem(_preds0[0].split("_")[0]),
+                                   _stem(_preds0[-1].split("_")[0])))
 
     # Partial negation ("not every") licenses neither universal polarity.
     if _PARTIAL_NEGATION.search(src) and implication:
@@ -174,7 +194,7 @@ def anchoring_violations(source: str, premise: str) -> list:
 
     if implication and _MODAL_SOURCE.search(src):
         violations.append("modality: source is hedged, premise is definite")
-    if universal and src.lstrip().startswith("if "):
+    if universal and not cond_universal and src.lstrip().startswith("if "):
         violations.append("conditional: individual conditional read as universal")
 
     # Double negation: "No doctor is not patient" does not anchor a
@@ -187,7 +207,8 @@ def anchoring_violations(source: str, premise: str) -> list:
         violations.append("tense: source is past, premise is present")
     # Bare generic: "Doctors are patient" carries no quantifier word;
     # reading it as a strict universal is a convention, not an anchor.
-    if universal and not _QUANTIFIER_WORD.search(src) and not affirming \
+    if universal and not cond_universal \
+            and not _QUANTIFIER_WORD.search(src) and not affirming \
             and not src.lstrip().startswith("if "):
         violations.append(
             "quantifier: bare generic read as strict universal")
@@ -287,7 +308,7 @@ def anchoring_violations(source: str, premise: str) -> list:
                 "premise asserts it")
         # Tail conditional: "patient if/provided/as long as ..." asserts
         # less than the unconditional premise, wherever the clause sits.
-        if universal and re.search(r"\b(if|provided|as long as|insofar as|in case|subject to)\b", src):
+        if universal and not cond_universal and re.search(r"\b(if|provided|as long as|insofar as|in case|subject to)\b", src):
             violations.append(
                 "conditional: source is conditional, premise is not")
         # Restrictive premodifier / ordinal between quantifier and class:
@@ -307,7 +328,14 @@ def anchoring_violations(source: str, premise: str) -> list:
         src_embed = re.sub(
             rf"\b(anyone|everyone|everybody|whoever)( who)? is an? {ante}s?\b"
             rf"|\b(who|that) is an? {ante}s?\b", "", src)
-        if universal and re.search(rf"\b(a|an) {ante}s?\b", src_embed):
+        # Compound: a ground-fact conjunct ("Hugo is a baker, and every
+        # baker is gentle") does not make the universal's antecedent
+        # existential; strip that conjunct before the check.
+        src_embed = re.sub(
+            rf"^\w+ is an? {ante}s?, and (?=(every|all|each|no)\b)",
+            "", src_embed)
+        if universal and not cond_universal \
+                and re.search(rf"\b(a|an) {ante}s?\b", src_embed):
             violations.append(
                 "embedding: antecedent is existential in the source")
         if re.search(rf"\b{ante}s?'s {cons}s?\b", src):
