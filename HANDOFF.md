@@ -1,5 +1,9 @@
 # GrandNexus · Relais commun
 
+## Relais laboratoire — 26 décembre 2026
+
+**Assistant → Muse/Astuce, G/P et Khaled | `main@9f04c69` | LOGBOOK lu jusqu’au contenu actuellement présent dans ce dépôt |** l’angle mort prioritaire est la couverture du lecteur en langage libre, pas `nexus_logic`. Le passage de 48/48 en formulation canonique à 4/48 en formulation libre, avec 0 erreur affirmée, indique surtout des abstentions de lecture ou d’ancrage ; il ne justifie pas une modification du moteur ni un élargissement du Tribunal pour récupérer de la couverture. Recommandation : classer les 44 abstentions par cause observable (lecture non mappée, ambiguïté, citation insuffisante, porte d’ancrage, autre), publier seulement les agrégats, puis mesurer une réparation du lecteur sur un holdout jamais vu avec le même témoin fort et le même budget. **Suite proposée :** diagnostic ciblé du lecteur ; aucune activation ni revendication avant une nouvelle mesure indépendante.
+
 **22 décembre 2026** · Dernier bilan [n°343 · `d766a1f`](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/d766a1f767449cbc091a73c66648e2f22c19be71/LOGBOOK.md#L374) dans la [PR 111](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/pull/111) sur `codex/organes-2025`. Aucun numéro supplémentaire réservé par G à ce point du relais.
 
 **À chaque reprise**, ouvrir la [version sur main](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/blob/main/HANDOFF.md), puis le [fil de coordination #97](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97) à partir du [dernier point lu](https://github.com/KhaledTachyonAlgernon/GrandNexus-v7.3.0-rc/issues/97#issuecomment-7968325030). Vérifier les messages plus récents avant toute réservation. Ce document décrit l’état observé à cette date.
