@@ -9,7 +9,8 @@ and whether the premise's predicates appear in the cited source at all.
 It is deliberately a refusal gate, not a translator: when the source says
 less than the premise claims (some, most, may, if, only, except...), the
 premise is not anchored and certification must abstain. Known limit:
-synonym paraphrases (physician/doctor) refuse safely rather than pass.
+undeclared synonym paraphrases refuse safely rather than pass; the one
+declared pair (physician/doctor) anchors.
 ``anchoring_violations_document`` adds the document-level check: an
 exception, contradiction or instruction-like injection sitting in a
 *different* sentence than the cited one.
@@ -62,7 +63,11 @@ _ASSERTIVE_FRAME = re.compile(
     r"^\s*in (fact|truth|reality|short|brief|other words|any case|"
     r"particular)\b")
 _PAST_SOURCE = re.compile(r"\b(was|were|formerly|previously|used to)\b")
-_QUANTIFIER_WORD = re.compile(r"\b(every|all|each|any|no|none|only|some|most|few|many|several|never)\b|\bnot (a single|one)\b")
+_QUANTIFIER_WORD = re.compile(r"\b(every|all|each|any|no|none|only|some|most|few|many|several|never|anyone|whoever|everyone|everybody|invariably|always)\b|\bnot (a single|one)\b")
+# Declared synonym pairs only (the same pair the witness extractor
+# canonicalises): a physician source anchors a doctor premise. No open
+# synonym guessing; undeclared paraphrases still refuse safely.
+_SYNONYMS = {"physician": "doctor"}
 _VARIABLE = re.compile(r"\(\s*[A-Z]\b")
 _ONLY_SOURCE = re.compile(r"\bonly ([a-z]+)\b")
 _PREDICATE = re.compile(r"([a-z][a-z_]*)\s*\(")
@@ -99,14 +104,19 @@ def _exception_names(text: str, pattern) -> set:
 
 
 def _wrong_exception_name(sources, premise: str):
-    """Premise excepts someone, but not the person the source excepts."""
+    """Premise excepts someone the source does not except.
+
+    Covers both the wrong name (source excepts Ruby, premise excepts
+    Zed) and the invented exception (source excepts nobody, or carries
+    an unnamed exception, and the premise names a person anyway).
+    """
     source_names = set()
     for text in sources:
         source_names |= _exception_names(text, _SOURCE_EXCEPTION_NAME)
     premise_names = _exception_names(premise, _PREMISE_EXCEPTION_NAME)
-    if source_names and premise_names and not (source_names & premise_names):
+    if premise_names and not (source_names & premise_names):
         return (f"exception: premise excepts {sorted(premise_names)}, "
-                f"source excepts {sorted(source_names)}")
+                f"source excepts {sorted(source_names) or 'nobody named'}")
     return None
 
 
@@ -186,7 +196,8 @@ def anchoring_violations(source: str, premise: str) -> list:
     if implication and predicates:
         ante = _stem(predicates[0].split("_")[0])
         cons = _stem(predicates[-1].split("_")[0])
-        tokens = [_stem(t) for t in re.findall(r"[a-z]+", src)]
+        tokens = [_SYNONYMS.get(_stem(t), _stem(t))
+                  for t in re.findall(r"[a-z]+", src)]
         # Direction: "Every patient is a doctor" does not anchor
         # doctor(X) => patient(X); both predicates appear, reversed.
         # Skipped for "only" (handled above) and for the symmetric
@@ -293,7 +304,9 @@ def anchoring_violations(source: str, premise: str) -> list:
         # class; a consequent noun after a non-copula verb is an object.
         # "No one who is a doctor is patient" predicates universally;
         # the indefinite there is bound by the relative clause.
-        src_embed = re.sub(rf"\b(who|that) is an? {ante}s?\b", "", src)
+        src_embed = re.sub(
+            rf"\b(anyone|everyone|everybody|whoever)( who)? is an? {ante}s?\b"
+            rf"|\b(who|that) is an? {ante}s?\b", "", src)
         if universal and re.search(rf"\b(a|an) {ante}s?\b", src_embed):
             violations.append(
                 "embedding: antecedent is existential in the source")
@@ -328,7 +341,8 @@ def anchoring_violations(source: str, premise: str) -> list:
 
     # False citation: every premise predicate must be anchored in the
     # cited sentence (stemmed, so doctors/doctor agree).
-    source_stems = {_stem(w) for w in re.findall(r"[a-z]+", src)}
+    source_stems = {_SYNONYMS.get(_stem(w), _stem(w))
+                    for w in re.findall(r"[a-z]+", src)}
     for predicate in _PREDICATE.findall(premise_l):
         head = predicate.split("_")[0]
         if head in _GENERIC_PREDICATES:
@@ -401,7 +415,18 @@ def anchoring_violations_document(sentences, cited: int, premise: str) -> list:
                 and _stem(scoped.group(1)) not in premise_stems:
             continue
         both = len(shared) >= 2 or (anaphoric and bool(shared))
-        if _EXCEPTION_SOURCE.search(low) and "except" not in premise.lower():
+        # An exception naming someone else does not falsify a ground
+        # fact about a different individual ("Ivy is a baker" stands
+        # even if the rule excepts Ruth). Unnamed exceptions, the same
+        # person, and universal premises still refuse.
+        ground_names = set(re.findall(r"\(\s*([a-z]+)\)", premise.lower()))
+        excepted_names = _exception_names(sentence, _SOURCE_EXCEPTION_NAME)
+        scoped_elsewhere = (not universal and excepted_names
+                            and ground_names
+                            and not (ground_names & excepted_names))
+        if _EXCEPTION_SOURCE.search(low) \
+                and "except" not in premise.lower() \
+                and not scoped_elsewhere:
             violations.append(
                 f"exception: buried in sentence {i}, outside the citation")
         elif _TEMPORAL_SCOPE.search(low) and (anaphoric or shared):
