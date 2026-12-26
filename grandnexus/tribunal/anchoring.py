@@ -68,6 +68,9 @@ _QUANTIFIER_WORD = re.compile(r"\b(every|all|each|any|no|none|only|some|most|few
 # canonicalises): a physician source anchors a doctor premise. No open
 # synonym guessing; undeclared paraphrases still refuse safely.
 _SYNONYMS = {"physician": "doctor"}
+_NOT_NAMES = {"every", "the", "no", "anyone", "whoever", "provided",
+              "if", "being", "not", "each", "she", "he", "it", "they",
+              "is", "all", "some", "most", "only"}
 _VARIABLE = re.compile(r"\(\s*[A-Z]\b")
 _ONLY_SOURCE = re.compile(r"\bonly ([a-z]+)\b")
 _PREDICATE = re.compile(r"([a-z][a-z_]*)\s*\(")
@@ -378,6 +381,16 @@ def anchoring_violations(source: str, premise: str) -> list:
         if _stem(head) not in source_stems and head not in source_stems:
             violations.append(
                 f"citation: predicate '{predicate}' does not appear in the source")
+    # Individual anchoring: a ground premise about Rosa is not anchored
+    # by a source about Marta, even if the predicate matches. A pronoun
+    # source defers to the document-level coreference check.
+    for name in re.findall(r"\(\s*([a-z]+)\s*\)", premise_l):
+        if name == "x":
+            continue
+        if name not in source_stems and not re.search(
+                r"\b(she|he|they)\b", src):
+            violations.append(
+                f"citation: individual '{name}' does not appear in the source")
     return violations
 
 
@@ -410,6 +423,29 @@ def anchoring_violations_document(sentences, cited: int, premise: str) -> list:
     if not 0 <= cited < len(sentences):
         return [f"citation: cited index {cited} out of range"]
     violations = anchoring_violations(sentences[cited], premise)
+    # Coreference: a pronoun source ("She is a carpenter") anchors a
+    # ground premise only if the document names exactly one antecedent
+    # before it and it is the premise's individual. Ambiguous or absent
+    # antecedents refuse; gender agreement is not modelled (stated limit).
+    cited_low = sentences[cited].lower()
+    if re.search(r"\b(she|he|they)\b", cited_low):
+        ground = [n for n in re.findall(r"\(\s*([a-z]+)\s*\)",
+                                         premise.lower()) if n != "x"]
+        cited_tokens = set(re.findall(r"[a-z]+", cited_low))
+        for name in ground:
+            if name in cited_tokens:
+                continue
+            antecedents = []
+            for raw in sentences[:cited]:
+                for word in re.findall(r"[A-Z][a-z]+", raw):
+                    low = word.lower()
+                    if low not in _NOT_NAMES and low not in antecedents:
+                        antecedents.append(low)
+            if antecedents != [name]:
+                violations.append(
+                    "coreference: pronoun antecedent is not uniquely "
+                    f"'{name}' (document names {antecedents or 'nobody'} "
+                    "before the citation)")
     wrong_name = _wrong_exception_name(sentences, premise)
     if wrong_name and wrong_name not in violations:
         violations.append(wrong_name)

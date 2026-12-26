@@ -32,13 +32,37 @@ _RULES = [
     (r"the (\w+)s are all (\w+)", False),
     (r"being an? (\w+) means being (\w+)", False),
     (r"not a single (\w+) is (\w+)", True),
+    (r"every person who is an? (\w+) is (\w+)", False),
+    (r"each (\w+) is (?:an? )?(\w+)", False),
+    (r"(\w+)s are (\w+) without exception", False),
 ]
 _FACTS = [
+    r"(\w+), who is an? (\w+), .+",
+    r"it is (\w+) who is an? (\w+)",
+    r"(\w+) is among the (\w+)s",
+    r"(\w+), an? (\w+) by trade, is here",
     r"(\w+) works as an? (\w+)",
     r"(\w+) is one of the (\w+)s",
     r"(\w+), an? (\w+), is here",
     r"(\w+) is (not )?(?:an? )?(\w+)",
 ]
+
+
+_NOT_NAMES = {"every", "the", "no", "anyone", "whoever", "provided",
+              "if", "being", "not", "each", "she", "he", "it", "they",
+              "is", "all", "some", "most", "only", "anyone"}
+
+
+def _named_antecedents(sentences):
+    """Capitalised person names in prior sentences, order preserved.
+    A pronoun premise is extracted only for a UNIQUE antecedent;
+    ambiguous coreference abstains (the gate re-checks independently)."""
+    names = []
+    for raw in sentences:
+        for word in re.findall(r"[A-Z][a-z]+", raw):
+            if word.lower() not in _NOT_NAMES and word.lower() not in names:
+                names.append(word.lower())
+    return names
 
 
 def extract_premises(sentences):
@@ -49,6 +73,12 @@ def extract_premises(sentences):
     """
     out = []
     for i, raw in enumerate(sentences):
+        m = re.fullmatch(r"(?:she|he) is an? (\w+)\.?", raw.strip().lower())
+        if m:
+            names = _named_antecedents(sentences[:i])
+            if len(names) == 1:
+                out.append((i, f"{canon(m.group(1))}({names[0]})."))
+            continue
         s = raw.strip().rstrip(".").lower()
         parts = [p.strip() for p in re.split(r", and | and ", s)]
         for part in parts:
@@ -68,7 +98,8 @@ def extract_premises(sentences):
                 if m:
                     if len(m.groups()) == 3:  # is (not) a C
                         if m.group(1) in ("every", "no", "only", "some",
-                                          "most", "the"):
+                                          "most", "the", "she", "he", "it",
+                                          "they", "each"):
                             continue
                         sign = "not " if m.group(2) else ""
                         out.append((i, f"{sign}{canon(m.group(3))}"
