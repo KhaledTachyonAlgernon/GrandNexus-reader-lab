@@ -1,0 +1,940 @@
+{
+ "stats": {
+  "programs": 51,
+  "verified_pairs": 45,
+  "candidates_returned": 130,
+  "verification_rate": 0.3462,
+  "by_family": {
+   "chain": 8,
+   "negated": 8,
+   "exception": 8,
+   "only": 7,
+   "not_every": 6,
+   "disjunction": 8
+  },
+  "generator": "SmolLM3-3B Q4_K_M local, temp 0.7/0.8",
+  "completion_tokens": 6571,
+  "wall_seconds": 1645.1,
+  "supplement": "3 extra programs for ['not_every'] (protocol amendment pre-eval)"
+ },
+ "pairs": [
+  {
+   "id": "train-chain-1",
+   "family": "chain",
+   "source": "Violetta has a passion for calligraphy, a craft that requires great skill and resourcefulness. As a calligrapher, Violetta's dedication to her work often showcases her resourceful approach to every project.",
+   "question": "Is Violetta resourceful?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "calligrapher(violetta)."
+     },
+     {
+      "cited": 1,
+      "premise": "calligrapher(X) => resourceful(X)."
+     }
+    ],
+    "query": {
+     "individual": "violetta",
+     "predicate": "resourceful"
+    }
+   }
+  },
+  {
+   "id": "train-chain-2",
+   "family": "chain",
+   "source": "By trade, Ulric works as a cartographer. As a cartographer, Ulric is always steadfast. Since every steadfast person is methodical, Ulric is also methodical.",
+   "question": "Is Ulric methodical?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "cartographer(ulric)."
+     },
+     {
+      "cited": 1,
+      "premise": "cartographer(X) => steadfast(X)."
+     },
+     {
+      "cited": 2,
+      "premise": "steadfast(X) => methodical(X)."
+     }
+    ],
+    "query": {
+     "individual": "ulric",
+     "predicate": "methodical"
+    }
+   }
+  },
+  {
+   "id": "train-chain-3",
+   "family": "chain",
+   "source": "Ruben works as an arborist, a profession known for its demands on keen observation. Every member of the arborist community, including Ruben, is expected to be observant in their work.",
+   "question": "Is Ruben observant?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "arborist(ruben)."
+     },
+     {
+      "cited": 1,
+      "premise": "arborist(X) => observant(X)."
+     }
+    ],
+    "query": {
+     "individual": "ruben",
+     "predicate": "observant"
+    }
+   }
+  },
+  {
+   "id": "train-chain-4",
+   "family": "chain",
+   "source": "Casper is known for being a falconer, as he dedicates himself to the sport. Every falconer, including Casper, exhibits a high level of meticulousness in their work. Consequently, as everyone who is meticulous is punctual, it can be inferred that Casper is also punctual.",
+   "question": "Is Casper punctual?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "falconer(casper)."
+     },
+     {
+      "cited": 1,
+      "premise": "falconer(X) => meticulous(X)."
+     },
+     {
+      "cited": 2,
+      "premise": "meticulous(X) => punctual(X)."
+     }
+    ],
+    "query": {
+     "individual": "casper",
+     "predicate": "punctual"
+    }
+   }
+  },
+  {
+   "id": "train-chain-5",
+   "family": "chain",
+   "source": "Ines is known for her work as a milliner. By definition, a milliner is a professional who is prudent in their craftsmanship.",
+   "question": "Is Ines prudent?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "milliner(ines)."
+     },
+     {
+      "cited": 1,
+      "premise": "milliner(X) => prudent(X)."
+     }
+    ],
+    "query": {
+     "individual": "ines",
+     "predicate": "prudent"
+    }
+   }
+  },
+  {
+   "id": "train-chain-6",
+   "family": "chain",
+   "source": "Zelda works as a cooper, a profession requiring patience. Given Zelda's cooper status, she is patient by nature. Therefore, because Zelda is patient, she is candid.",
+   "question": "Is Zelda candid?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "cooper(zelda)."
+     },
+     {
+      "cited": 1,
+      "premise": "cooper(X) => patient(X)."
+     },
+     {
+      "cited": 2,
+      "premise": "patient(X) => candid(X)."
+     }
+    ],
+    "query": {
+     "individual": "zelda",
+     "predicate": "candid"
+    }
+   }
+  },
+  {
+   "id": "train-chain-7",
+   "family": "chain",
+   "source": "Ivor is a beekeeper by profession. As a beekeeper, Ivor is known for being frugal.",
+   "question": "Is Ivor frugal?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "beekeeper(ivor)."
+     },
+     {
+      "cited": 1,
+      "premise": "beekeeper(X) => frugal(X)."
+     }
+    ],
+    "query": {
+     "individual": "ivor",
+     "predicate": "frugal"
+    }
+   }
+  },
+  {
+   "id": "train-chain-8",
+   "family": "chain",
+   "source": "Felix, a luthier, works with great diligence. Since every luthier is diligent, Felix follows the same principles. Consequently, Felix's diligence makes him dexterous in his work.",
+   "question": "Is Felix dexterous?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "luthier(felix)."
+     },
+     {
+      "cited": 1,
+      "premise": "luthier(X) => diligent(X)."
+     },
+     {
+      "cited": 2,
+      "premise": "diligent(X) => dexterous(X)."
+     }
+    ],
+    "query": {
+     "individual": "felix",
+     "predicate": "dexterous"
+    }
+   }
+  },
+  {
+   "id": "train-negated-1",
+   "family": "negated",
+   "source": "Osman is not a cordwainer by trade. All cordwainers, who are known for their calm demeanor, work with leather.",
+   "question": "Is Osman a cordwainer?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "not cordwainer(osman)."
+     },
+     {
+      "cited": 1,
+      "premise": "cordwainer(X) => calm(X)."
+     }
+    ],
+    "query": {
+     "individual": "osman",
+     "predicate": "cordwainer"
+    }
+   }
+  },
+  {
+   "id": "train-negated-2",
+   "family": "negated",
+   "source": "Selma works as a chandler, a profession typically associated with a sense of pride and confidence. No chandler, by definition, is humble.",
+   "question": "Is Selma humble?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "chandler(selma)."
+     },
+     {
+      "cited": 1,
+      "premise": "chandler(X) => not humble(X)."
+     }
+    ],
+    "query": {
+     "individual": "selma",
+     "predicate": "humble"
+    }
+   }
+  },
+  {
+   "id": "train-negated-3",
+   "family": "negated",
+   "source": "Tobin is not a saddler, as his main occupation is woodworking. However, if one were to be a saddler, they would certainly be earnest, but Tobin is not in that category.",
+   "question": "Is Tobin a saddler?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "not saddler(tobin)."
+     },
+     {
+      "cited": 1,
+      "premise": "saddler(X) => earnest(X)."
+     }
+    ],
+    "query": {
+     "individual": "tobin",
+     "predicate": "saddler"
+    }
+   }
+  },
+  {
+   "id": "train-negated-4",
+   "family": "negated",
+   "source": "Lila is a farrier, as she dedicates herself to tending to the needs of horses daily. However, as a farrier, no farrier is found to be loyal.",
+   "question": "Is Lila loyal?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "farrier(lila)."
+     },
+     {
+      "cited": 1,
+      "premise": "farrier(X) => not loyal(X)."
+     }
+    ],
+    "query": {
+     "individual": "lila",
+     "predicate": "loyal"
+    }
+   }
+  },
+  {
+   "id": "train-negated-5",
+   "family": "negated",
+   "source": "Juno is not a glazier. Since every glazier is witty, Juno does not possess that trait.",
+   "question": "Is Juno a glazier?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "not glazier(juno)."
+     },
+     {
+      "cited": 1,
+      "premise": "glazier(X) => witty(X)."
+     }
+    ],
+    "query": {
+     "individual": "juno",
+     "predicate": "glazier"
+    }
+   }
+  },
+  {
+   "id": "train-negated-6",
+   "family": "negated",
+   "source": "Alphonse was known for his work as a wainwright, a profession that requires meticulous attention to detail. No wainwright, not even Alphonse, was ever considered to be bold.",
+   "question": "Is Alphonse bold?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "wainwright(alphonse)."
+     },
+     {
+      "cited": 1,
+      "premise": "wainwright(X) => not bold(X)."
+     }
+    ],
+    "query": {
+     "individual": "alphonse",
+     "predicate": "bold"
+    }
+   }
+  },
+  {
+   "id": "train-negated-7",
+   "family": "negated",
+   "source": "By occupation, Odette is not a thatcher. Anyone who is a thatcher is known to be sober.",
+   "question": "Is Odette a thatcher?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "not thatcher(odette)."
+     },
+     {
+      "cited": 1,
+      "premise": "thatcher(X) => sober(X)."
+     }
+    ],
+    "query": {
+     "individual": "odette",
+     "predicate": "thatcher"
+    }
+   }
+  },
+  {
+   "id": "train-negated-8",
+   "family": "negated",
+   "source": "Casimir, a pewterer by trade, is known for his meticulous craftsmanship. However, it is not uncommon for pewterers to struggle with maintaining a tidy workspace.",
+   "question": "Is Casimir tidy?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "pewterer(casimir)."
+     },
+     {
+      "cited": 1,
+      "premise": "pewterer(X) => not tidy(X)."
+     }
+    ],
+    "query": {
+     "individual": "casimir",
+     "predicate": "tidy"
+    }
+   }
+  },
+  {
+   "id": "train-exception-1",
+   "family": "exception",
+   "source": "A fuller is generally known to be jolly, except for the exception of Rosa, who is a fuller. Rosa, unfortunately, does not fit the typical description of a jolly fuller.",
+   "question": "Is Rosa jolly?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "fuller(rosa)."
+     }
+    ],
+    "query": {
+     "individual": "rosa",
+     "predicate": "jolly"
+    }
+   }
+  },
+  {
+   "id": "train-exception-2",
+   "family": "exception",
+   "source": "Alma is a ropemaker, and most ropemakers are nimble, unless retired. All ropemakers, including Alma, tend to be nimble in their craft.",
+   "question": "Is Alma nimble?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "ropemaker(alma)."
+     }
+    ],
+    "query": {
+     "individual": "alma",
+     "predicate": "nimble"
+    }
+   }
+  },
+  {
+   "id": "train-exception-3",
+   "family": "exception",
+   "source": "Every currier is brisk, except Wendell. Wendell is a currier.",
+   "question": "Is Wendell brisk?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "currier(wendell)."
+     }
+    ],
+    "query": {
+     "individual": "wendell",
+     "predicate": "brisk"
+    }
+   }
+  },
+  {
+   "id": "train-exception-4",
+   "family": "exception",
+   "source": "Every tanner is quiet, unless the tanner is retired. Yara is a tanner.",
+   "question": "Is Yara quiet?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "tanner(yara)."
+     }
+    ],
+    "query": {
+     "individual": "yara",
+     "predicate": "quiet"
+    }
+   }
+  },
+  {
+   "id": "train-exception-5",
+   "family": "exception",
+   "source": "Every maltster is mild, except for Lena. Lena is indeed a maltster.",
+   "question": "Is Lena mild?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "maltster(lena)."
+     }
+    ],
+    "query": {
+     "individual": "lena",
+     "predicate": "mild"
+    }
+   }
+  },
+  {
+   "id": "train-exception-6",
+   "family": "exception",
+   "source": "Every tinsmith, including Liora, is generally cheerful unless they have retired from their trade. Liora is a tinsmith and currently active in her work.",
+   "question": "Is Liora cheerful?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "tinsmith(liora)."
+     }
+    ],
+    "query": {
+     "individual": "liora",
+     "predicate": "cheerful"
+    }
+   }
+  },
+  {
+   "id": "train-exception-7",
+   "family": "exception",
+   "source": "Every bookbinder is merry, except for Freya. Freya is indeed a bookbinder.",
+   "question": "Is Freya merry?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "bookbinder(freya)."
+     }
+    ],
+    "query": {
+     "individual": "freya",
+     "predicate": "merry"
+    }
+   }
+  },
+  {
+   "id": "train-exception-8",
+   "family": "exception",
+   "source": "Stellan, a dyer, is solemn unless he is retired. Stellan, a dyer, is not retired at the moment.",
+   "question": "Is Stellan solemn?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "dyer(stellan)."
+     }
+    ],
+    "query": {
+     "individual": "stellan",
+     "predicate": "solemn"
+    }
+   }
+  },
+  {
+   "id": "train-only-1",
+   "family": "only",
+   "source": "Only those with a specific skill set, like gunsmiths, exhibit systematic behavior. Maude is a systematic person.",
+   "question": "Is Maude a gunsmith?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "systematic(X) => gunsmith(X)."
+     },
+     {
+      "cited": 1,
+      "premise": "systematic(maude)."
+     }
+    ],
+    "query": {
+     "individual": "maude",
+     "predicate": "gunsmith"
+    }
+   }
+  },
+  {
+   "id": "train-only-2",
+   "family": "only",
+   "source": "Only blacksmiths take great care in their craft. Vera, a blacksmith, is careful in her work.",
+   "question": "Is Vera careful?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "careful(X) => blacksmith(X)."
+     },
+     {
+      "cited": 1,
+      "premise": "blacksmith(vera)."
+     }
+    ],
+    "query": {
+     "individual": "vera",
+     "predicate": "careful"
+    }
+   }
+  },
+  {
+   "id": "train-only-3",
+   "family": "only",
+   "source": "Only those skilled in silversmithing are orderly. Nadia, who is known for her meticulous approach, is orderly, indicating she may be a silversmith.",
+   "question": "Is Nadia a silversmith?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "orderly(X) => silversmith(X)."
+     },
+     {
+      "cited": 1,
+      "premise": "orderly(nadia)."
+     }
+    ],
+    "query": {
+     "individual": "nadia",
+     "predicate": "silversmith"
+    }
+   }
+  },
+  {
+   "id": "train-only-5",
+   "family": "only",
+   "source": "Only those who work with copper can be called thorough. Ansel, who is known for his meticulous craftsmanship, qualifies as a coppersmith.",
+   "question": "Is Ansel a coppersmith?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "thorough(X) => coppersmith(X)."
+     },
+     {
+      "cited": 1,
+      "premise": "thorough(ansel)."
+     }
+    ],
+    "query": {
+     "individual": "ansel",
+     "predicate": "coppersmith"
+    }
+   }
+  },
+  {
+   "id": "train-only-6",
+   "family": "only",
+   "source": "Only goldsmiths are exacting by their very nature. As a goldsmith, Tessa's work reflects the demanding precision required for her craft.",
+   "question": "Is Tessa exacting?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "exacting(X) => goldsmith(X)."
+     },
+     {
+      "cited": 1,
+      "premise": "goldsmith(tessa)."
+     }
+    ],
+    "query": {
+     "individual": "tessa",
+     "predicate": "exacting"
+    }
+   }
+  },
+  {
+   "id": "train-only-7",
+   "family": "only",
+   "source": "Only those skilled in crafting blades are called bladesmiths. Milo has been known to work with metals, earning him the title of being disciplined in his craft.",
+   "question": "Is Milo a bladesmith?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "disciplined(X) => bladesmith(X)."
+     },
+     {
+      "cited": 1,
+      "premise": "disciplined(milo)."
+     }
+    ],
+    "query": {
+     "individual": "milo",
+     "predicate": "bladesmith"
+    }
+   }
+  },
+  {
+   "id": "train-only-8",
+   "family": "only",
+   "source": "By profession, Gideon is a locksmith, and by definition, only locksmiths are rigorous. Gideon, as a locksmith, exhibits the characteristic of rigor.",
+   "question": "Is Gideon rigorous?",
+   "program": {
+    "premises": [
+     {
+      "cited": 0,
+      "premise": "rigorous(X) => locksmith(X)."
+     },
+     {
+      "cited": 1,
+      "premise": "locksmith(gideon)."
+     }
+    ],
+    "query": {
+     "individual": "gideon",
+     "predicate": "rigorous"
+    }
+   }
+  },
+  {
+   "id": "train-not_every-2",
+   "family": "not_every",
+   "source": "Not every dairyman like Otto is cautious, as some are more relaxed about their work. Otto, a dairyman, isn't necessarily wary of the tasks involved in his profession.",
+   "question": "Is Otto wary?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "dairyman(otto)."
+     }
+    ],
+    "query": {
+     "individual": "otto",
+     "predicate": "wary"
+    }
+   }
+  },
+  {
+   "id": "train-not_every-3",
+   "family": "not_every",
+   "source": "Quentin, a huntsman, is not always contented due to his demanding profession, as not every huntsman is contented. However, Quentin's dedication to his work often leads to satisfaction.",
+   "question": "Is Quentin contented?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "huntsman(quentin)."
+     }
+    ],
+    "query": {
+     "individual": "quentin",
+     "predicate": "contented"
+    }
+   }
+  },
+  {
+   "id": "train-not_every-5",
+   "family": "not_every",
+   "source": "Not every shepherd, including Emil, lacks the resilience to endure the elements. Emil, a shepherd, has demonstrated the ability to be hardy in the face of challenges.",
+   "question": "Is Emil hardy?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "shepherd(emil)."
+     }
+    ],
+    "query": {
+     "individual": "emil",
+     "predicate": "hardy"
+    }
+   }
+  },
+  {
+   "id": "train-not_every-6",
+   "family": "not_every",
+   "source": "As a herdsman, Nora works closely with animals, but not all herdsman are stoic. While Nora may not be stoic, she is indeed a herdsman.",
+   "question": "Is Nora stoic?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "herdsman(nora)."
+     }
+    ],
+    "query": {
+     "individual": "nora",
+     "predicate": "stoic"
+    }
+   }
+  },
+  {
+   "id": "train-disjunction-1",
+   "family": "disjunction",
+   "source": "Kasper works as a turner or a weaver. Every turner is skilled, so if Kasper is a turner, then he is skilled.",
+   "question": "Is Kasper skilled?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "turner(X) => skilled(X)."
+     }
+    ],
+    "query": {
+     "individual": "kasper",
+     "predicate": "skilled"
+    }
+   }
+  },
+  {
+   "id": "train-disjunction-2",
+   "family": "disjunction",
+   "source": "Mirela is either a miller or a spinner. Since every miller is proficient, we can infer that Mirela may also be proficient if she is a miller.",
+   "question": "Is Mirela proficient?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "miller(X) => proficient(X)."
+     }
+    ],
+    "query": {
+     "individual": "mirela",
+     "predicate": "proficient"
+    }
+   }
+  },
+  {
+   "id": "train-disjunction-3",
+   "family": "disjunction",
+   "source": "Ezra is either a mason or a carver. Every mason, including Ezra if he is a mason, is capable of their work.",
+   "question": "Is Ezra capable?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "mason(X) => capable(X)."
+     }
+    ],
+    "query": {
+     "individual": "ezra",
+     "predicate": "capable"
+    }
+   }
+  },
+  {
+   "id": "train-disjunction-4",
+   "family": "disjunction",
+   "source": "Hugo is known to be either an etcher or a joiner. If Hugo is an etcher, he is definitely masterful.",
+   "question": "Is Hugo masterful?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "etcher(X) => masterful(X)."
+     }
+    ],
+    "query": {
+     "individual": "hugo",
+     "predicate": "masterful"
+    }
+   }
+  },
+  {
+   "id": "train-disjunction-5",
+   "family": "disjunction",
+   "source": "Tilda is either a polisher or a potter. Since every polisher is adroit, Tilda must also be adroit if she is a polisher.",
+   "question": "Is Tilda adroit?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "polisher(X) => adroit(X)."
+     }
+    ],
+    "query": {
+     "individual": "tilda",
+     "predicate": "adroit"
+    }
+   }
+  },
+  {
+   "id": "train-disjunction-6",
+   "family": "disjunction",
+   "source": "Hana is either a grinder or a sawyer. Every grinder is deft.",
+   "question": "Is Hana deft?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "grinder(X) => deft(X)."
+     }
+    ],
+    "query": {
+     "individual": "hana",
+     "predicate": "deft"
+    }
+   }
+  },
+  {
+   "id": "train-disjunction-7",
+   "family": "disjunction",
+   "source": "Ambrose, a man known for his dexterity, is either a baker or an engraver. All those who work as bakers, including Ambrose, have the skill of being handy.",
+   "question": "Is Ambrose handy?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "baker(X) => handy(X)."
+     }
+    ],
+    "query": {
+     "individual": "ambrose",
+     "predicate": "handy"
+    }
+   }
+  },
+  {
+   "id": "train-disjunction-8",
+   "family": "disjunction",
+   "source": "Barnaby can be a brewer or a gilder, as those are his two professions. Regardless of his role, every brewer possesses the skill of being adept.",
+   "question": "Is Barnaby adept?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "brewer(X) => adept(X)."
+     }
+    ],
+    "query": {
+     "individual": "barnaby",
+     "predicate": "adept"
+    }
+   }
+  },
+  {
+   "id": "train-not_every-x1",
+   "family": "not_every",
+   "source": "Cressida is a goatherd, but not every goatherd is hardy. Cressida, for instance, may not possess the hardiness required to endure the demands of herding.",
+   "question": "Is Cressida hardy?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "goatherd(cressida)."
+     }
+    ],
+    "query": {
+     "individual": "cressida",
+     "predicate": "hardy"
+    }
+   }
+  },
+  {
+   "id": "train-not_every-x3",
+   "family": "not_every",
+   "source": "Not every ploughman, like Elowen, is rugged. Elowen works as a ploughman.",
+   "question": "Is Elowen rugged?",
+   "program": {
+    "premises": [
+     {
+      "cited": 1,
+      "premise": "ploughman(elowen)."
+     }
+    ],
+    "query": {
+     "individual": "elowen",
+     "predicate": "rugged"
+    }
+   }
+  }
+ ]
+}
